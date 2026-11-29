@@ -8,6 +8,7 @@ Kullanım:
     python evaluate.py data/test_set.jsonl
     python evaluate.py data/test_set.jsonl --models qwen2.5:3b llama3.2:3b qwen2.5:1.5b
     python evaluate.py data/test_set.jsonl --limit 5
+    python evaluate.py data/test_set.jsonl --modes prompt hybrid      # iki yöntemi karşılaştır
 
 Ana ölçütler (çoğu alan null olduğu için genel doğruluk tek başına yanıltıcı):
     Dolu alan doğruluğu : beklenen değeri OLAN alanlardan kaçını doğru çıkardı
@@ -27,7 +28,7 @@ from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
 
-from extract import FIELDS, VALIDATOR, extract_profile
+from extract import DEFAULT_MODE, FIELDS, MODES, VALIDATOR, extract_profile
 
 RESULTS_DIR = Path(__file__).parent / "results"
 
@@ -62,10 +63,10 @@ def pct(a: int, b: int) -> float:
     return round(a / b, 4) if b else 0.0
 
 
-def evaluate_model(model: str, items: list[dict]) -> dict:
-    print(f"\n=== {model} ===")
+def evaluate_model(model: str, items: list[dict], mode: str = DEFAULT_MODE) -> dict:
+    print(f"\n=== {model} [{mode}] ===")
     print("Isınma çağrısı (model yükleme süresi ölçüme katılmasın)...")
-    extract_profile("Tek başıma yaşıyorum.", model=model)
+    extract_profile("Tek başıma yaşıyorum.", model=model, mode=mode)
 
     # sayaçlar: genel, alan bazında, kategori bazında
     filled_total = filled_correct = 0          # beklenen dolu
@@ -77,7 +78,7 @@ def evaluate_model(model: str, items: list[dict]) -> dict:
     latencies, details, error_rows = [], [], []
 
     for i, item in enumerate(items, 1):
-        res = extract_profile(item["text"], model=model)
+        res = extract_profile(item["text"], model=model, mode=mode)
         latencies.append(res["latency_s"])
         pred = res["profile"] if res["valid"] else {}
         exp = item["expected"]
@@ -128,11 +129,13 @@ def evaluate_model(model: str, items: list[dict]) -> dict:
             "id": item["id"], "category": item["category"], "text": item["text"], "expected": exp,
             "predicted": res["profile"], "valid": res["valid"], "error": res["error"],
             "latency_s": res["latency_s"], "field_results": field_results, "warnings": res["warnings"],
+            "llm_output": res.get("llm_output"),
         })
 
     n = len(items)
     summary = {
         "model": model,
+        "mode": mode,
         "n_items": n,
         "json_valid_rate": pct(valid_count, n),
         "filled_field_accuracy": pct(filled_correct, filled_total),
@@ -168,10 +171,10 @@ def evaluate_model(model: str, items: list[dict]) -> dict:
     return {"summary": summary, "details": details, "error_rows": error_rows}
 
 
-def save_results(model: str, result: dict, test_path: Path) -> tuple[Path, Path]:
+def save_results(model: str, mode: str, result: dict, test_path: Path) -> tuple[Path, Path]:
     RESULTS_DIR.mkdir(exist_ok=True)
     stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    safe = model.replace(":", "-").replace("/", "-")
+    safe = model.replace(":", "-").replace("/", "-") + f"_{mode}"
     json_path = RESULTS_DIR / f"{safe}_{stamp}.json"
     csv_path = RESULTS_DIR / f"{safe}_{stamp}_errors.csv"
 
@@ -195,7 +198,7 @@ def fmt(x) -> str:
 
 def print_summary(s: dict):
     c = s["counts"]
-    print(f"\n--- Özet: {s['model']} ({s['n_items']} hane) ---")
+    print(f"\n--- Özet: {s['model']} [{s['mode']}] ({s['n_items']} hane) ---")
     print(f"Geçerli JSON           : {fmt(s['json_valid_rate'])}")
     print(f"Dolu alan doğruluğu    : {fmt(s['filled_field_accuracy'])}  ({c['filled_correct']}/{c['filled_fields']})   <- ANA ÖLÇÜT")
     print(f"Uydurma oranı          : {fmt(s['hallucination_rate'])}  ({c['hallucinations']}/{c['null_fields']})   <- ANA ÖLÇÜT (düşük = iyi)")
@@ -217,9 +220,9 @@ def print_comparison(summaries: list[dict]):
     if len(summaries) < 2:
         return
     print("\n=== Model karşılaştırma ===")
-    print(f"{'model':<16}{'json':>8}{'dolu doğr.':>12}{'uydurma':>10}{'tam':>8}{'ort s':>8}")
+    print(f"{'model [yöntem]':<24}{'json':>8}{'dolu doğr.':>12}{'uydurma':>10}{'tam':>8}{'ort s':>8}")
     for s in summaries:
-        print(f"{s['model']:<16}{fmt(s['json_valid_rate']):>8}{fmt(s['filled_field_accuracy']):>12}"
+        print(f"{s['model'] + ' [' + s['mode'] + ']':<24}{fmt(s['json_valid_rate']):>8}{fmt(s['filled_field_accuracy']):>12}"
               f"{fmt(s['hallucination_rate']):>10}{fmt(s['exact_match_rate']):>8}{s['latency_avg_s']:>8.2f}")
 
 
@@ -227,6 +230,8 @@ def main():
     parser = argparse.ArgumentParser(description="Hane profili çıkarma doğruluk testi.")
     parser.add_argument("test_set", type=Path)
     parser.add_argument("--models", nargs="+", default=["qwen2.5:3b"])
+    parser.add_argument("--modes", nargs="+", default=[DEFAULT_MODE], choices=MODES,
+                        help="prompt: sadece LLM, hybrid: LLM + kod (varsayılan).")
     parser.add_argument("--limit", type=int, default=None, help="Sadece ilk N haneyi test et.")
     args = parser.parse_args()
 
@@ -237,11 +242,12 @@ def main():
 
     summaries = []
     for model in args.models:
-        result = evaluate_model(model, items)
-        json_path, csv_path = save_results(model, result, args.test_set)
-        print_summary(result["summary"])
-        print(f"\nKaydedildi: {json_path}\n            {csv_path}")
-        summaries.append(result["summary"])
+        for mode in args.modes:
+            result = evaluate_model(model, items, mode)
+            json_path, csv_path = save_results(model, mode, result, args.test_set)
+            print_summary(result["summary"])
+            print(f"\nKaydedildi: {json_path}\n            {csv_path}")
+            summaries.append(result["summary"])
 
     print_comparison(summaries)
 

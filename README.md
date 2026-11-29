@@ -44,6 +44,9 @@ python extract.py "Eşim, ben ve 2 çocuğumuzla Kadıköy'de oturuyoruz"
 # Test seti
 python evaluate.py data/test_set.example.jsonl
 python evaluate.py data/test_set.jsonl --models qwen2.5:3b llama3.2:3b qwen2.5:1.5b
+
+# İki yöntemi karşılaştır: prompt (sadece LLM) vs hybrid (LLM kişileri listeler, kod hesaplar; varsayılan)
+python evaluate.py data/test_set.jsonl --modes prompt hybrid
 ```
 
 Test seti formatı için `llm/data/test_set.example.jsonl` dosyasına bakın:

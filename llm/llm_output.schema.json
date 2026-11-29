@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "depremhazir/llm_output.schema.json",
+  "title": "HouseholdLLMOutput",
+  "description": "Hibrit yöntemde LLM'in ürettiği ara çıktı. LLM kişileri listeler ve ihtiyaçları işaretler; metinde yazan kişi sayısı ve belirsizlik kelimeleri koddan okunur; household_size, has_infant, has_child, has_elderly ve has_occasional_members kodla hesaplanır (extract.py: derive_profile). Son profil household_profile.schema.json'a uyar.",
+  "type": "object",
+  "properties": {
+    "members": {
+      "type": "array",
+      "description": "Metinde adı geçen her kişi ayrı bir öğe. Anlatan kişi evde yaşıyorsa 'ben' olarak eklenir. 'İkizler', 'iki ev arkadaşım' gibi çoğullar ayrı ayrı yazılır.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "relation": {
+            "type": "string",
+            "enum": [
+              "ben",
+              "eş",
+              "anne",
+              "baba",
+              "kardeş",
+              "oğul",
+              "kız",
+              "çocuk",
+              "bebek",
+              "dede",
+              "nine",
+              "kayınvalide",
+              "kayınpeder",
+              "ev arkadaşı",
+              "yetişkin",
+              "yaşlı",
+              "akraba",
+              "diğer"
+            ]
+          },
+          "age": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 120,
+            "description": "Metinde yazan yaş. 'X aylık' -> 0. Yazmıyorsa null."
+          },
+          "lives": {
+            "type": "string",
+            "enum": [
+              "sürekli",
+              "ara sıra",
+              "başka evde"
+            ]
+          }
+        },
+        "required": [
+          "relation",
+          "age",
+          "lives"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "pregnant": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "mobility_impaired": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "sensory_impaired": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "other_special_needs": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "takes_medication": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "power_or_treatment_dependent": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "special_diet": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "pets": {
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": "string",
+        "enum": [
+          "cat",
+          "dog",
+          "bird",
+          "fish",
+          "other"
+        ]
+      }
+    },
+    "floor": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": -3,
+      "maximum": 60
+    }
+  },
+  "required": [
+    "members",
+    "pregnant",
+    "mobility_impaired",
+    "sensory_impaired",
+    "other_special_needs",
+    "takes_medication",
+    "power_or_treatment_dependent",
+    "special_diet",
+    "pets",
+    "floor"
+  ],
+  "additionalProperties": false
+}
