@@ -45,7 +45,11 @@ python evaluate.py data/test_set.jsonl --models qwen2.5:3b llama3.2:3b qwen2.5:1
 ```
 
 Test seti formatı için `llm/data/test_set.example.jsonl` dosyasına bakın:
-her satırda `id`, `text` ve 15 alanın hepsini içeren `expected` olmalı (bilinmeyen alan = `null`).
+her satırda `id`, `category`, `text` ve şemadaki tüm alanları içeren `expected` olmalı (bilinmeyen alan = `null`).
+Gerçek test seti: `llm/data/test_set.jsonl` (Begüm'ün 40 sentetik hanesi).
+
+Ana ölçütler: **dolu alan doğruluğu** (beklenen değeri olan alanlardan kaçı doğru) ve **uydurma oranı**
+(beklenen değeri null olan alanlardan kaçına değer yazıldı). Alanların çoğu null olduğu için genel doğruluk tek başına yanıltıcıdır.
 
 ## Ekip
 

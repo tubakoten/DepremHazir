@@ -2,98 +2,88 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "depremhazir/household_profile.schema.json",
   "title": "HouseholdProfile",
-  "description": "DepremHazır İstanbul — kullanıcının serbest metinle anlattığı haneden çıkarılan profil. null = metinde geçmiyor / bilinmiyor (uygulama bunu kullanıcıya soracak).",
+  "description": "DepremHazır İstanbul — kullanıcının serbest metinle anlattığı haneden çıkarılan ihtiyaç profili. İlke: tanı değil ihtiyaç; tahmin yok. null = metinde geçmiyor / belirsiz (uygulama kullanıcıya soracak). Yaş grubu ve ihtiyaç alanları evde sürekli yaşayanları VE ara sıra kalanları kapsar; household_size yalnızca sürekli yaşayanları sayar. Mahalle ve bina bilgisi bu şemada yok: harita ve formdan alınır.",
   "type": "object",
   "properties": {
-    "adults": {
+    "household_size": {
       "type": ["integer", "null"],
-      "minimum": 0,
-      "description": "18-64 yaş arası kişi sayısı (anlatan kişi dahil)."
+      "minimum": 1,
+      "description": "Evde sürekli yaşayan kişi sayısı. Anlatan kişi evde yaşıyorsa dahil. Ara sıra kalanlar ve başka evde yaşayanlar dahil değil. Kesin değilse null."
     },
-    "elderly": {
-      "type": ["integer", "null"],
-      "minimum": 0,
-      "description": "65 yaş ve üstü kişi sayısı."
+    "has_infant": {
+      "type": ["boolean", "null"],
+      "description": "0-2 yaş (2 dahil) ya da 'bebek' olarak anılan biri var mı?"
     },
-    "children": {
-      "type": ["integer", "null"],
-      "minimum": 0,
-      "description": "3-17 yaş arası kişi sayısı."
+    "has_child": {
+      "type": ["boolean", "null"],
+      "description": "3-17 yaş ya da 'çocuk/çocuklar' olarak anılan biri var mı?"
     },
-    "infants": {
-      "type": ["integer", "null"],
-      "minimum": 0,
-      "description": "0-2 yaş arası bebek sayısı."
+    "has_elderly": {
+      "type": ["boolean", "null"],
+      "description": "65+ yaşında ya da 'yaşlı', 'dede', 'nine', 'babaanne', 'anneanne' olarak anılan biri var mı?"
+    },
+    "has_occasional_members": {
+      "type": ["boolean", "null"],
+      "description": "Evde ara sıra kalan / gelip giden biri var mı?"
     },
     "pregnant": {
       "type": ["boolean", "null"],
-      "description": "Hanede hamile biri var mı?"
+      "description": "Hamile biri var mı?"
     },
     "mobility_impaired": {
       "type": ["boolean", "null"],
-      "description": "Yürüme güçlüğü, baston, tekerlekli sandalye veya yatağa bağlı biri var mı?"
+      "description": "Yürüme güçlüğü, yürümek için baston, yürüteç, tekerlekli sandalye, merdiven çıkamama, yatağa bağlılık."
     },
-    "chronic_illness": {
+    "sensory_impaired": {
       "type": ["boolean", "null"],
-      "description": "Kronik hastalığı olan biri var mı (diyabet, kalp, astım, böbrek vb.)?"
+      "description": "İşitme veya görme kaybı: işitme cihazı, işaret dili, görme engeli, iyi görememe."
     },
-    "regular_medication": {
+    "other_special_needs": {
       "type": ["boolean", "null"],
-      "description": "Düzenli ilaç / tıbbi cihaz kullanan biri var mı (insülin, tansiyon ilacı, oksijen vb.)?"
+      "description": "Kullanıcının belirttiği diğer özel gereksinim (gelişimsel, ses/kalabalık gibi uyaranlarla zorlanma). Tanı koyulmaz."
+    },
+    "takes_medication": {
+      "type": ["boolean", "null"],
+      "description": "İlaç, insülin, sprey kullanan biri var mı (düzenli ya da ara sıra)?"
+    },
+    "power_or_treatment_dependent": {
+      "type": ["boolean", "null"],
+      "description": "Oksijen cihazı, solunum cihazı, diyaliz gibi elektriğe veya tedavi merkezine bağımlı biri var mı?"
+    },
+    "special_diet": {
+      "type": ["boolean", "null"],
+      "description": "Gıda alerjisi, çölyak/glutensiz, özel mama veya özel beslenme ihtiyacı. Normal bebek maması ve evcil hayvan maması sayılmaz."
     },
     "pets": {
       "type": ["array", "null"],
       "items": {
         "type": "string",
-        "enum": ["cat", "dog", "bird", "other"]
+        "enum": ["cat", "dog", "bird", "fish", "other"]
       },
       "description": "Evcil hayvan türleri. Hiç değinilmemişse null; 'evcil hayvanımız yok' denmişse []."
-    },
-    "district": {
-      "type": ["string", "null"],
-      "description": "İstanbul ilçesi, ek olmadan (ör. 'Kadıköy')."
-    },
-    "neighborhood": {
-      "type": ["string", "null"],
-      "description": "Mahalle adı, 'Mahallesi' eki olmadan (ör. 'Moda')."
-    },
-    "building_floors": {
-      "type": ["integer", "null"],
-      "minimum": 1,
-      "description": "Binanın toplam kat sayısı."
     },
     "floor": {
       "type": ["integer", "null"],
       "minimum": -3,
-      "description": "Oturulan kat. Zemin/giriş = 0, bodrum = -1."
-    },
-    "building_year": {
-      "type": ["integer", "null"],
-      "minimum": 1800,
-      "maximum": 2030,
-      "description": "Binanın yapım yılı; yalnızca kesin yıl verilmişse."
-    },
-    "has_car": {
-      "type": ["boolean", "null"],
-      "description": "Hanenin aracı var mı?"
+      "maximum": 60,
+      "description": "Oturulan kat. Zemin/giriş = 0, bodrum = -1. '2+1' oda sayısıdır, kat değildir."
     }
   },
   "required": [
-    "adults",
-    "elderly",
-    "children",
-    "infants",
+    "household_size",
+    "has_infant",
+    "has_child",
+    "has_elderly",
+    "has_occasional_members",
     "pregnant",
     "mobility_impaired",
-    "chronic_illness",
-    "regular_medication",
+    "sensory_impaired",
+    "other_special_needs",
+    "takes_medication",
+    "power_or_treatment_dependent",
+    "special_diet",
     "pets",
-    "district",
-    "neighborhood",
-    "building_floors",
-    "floor",
-    "building_year",
-    "has_car"
+    "floor"
   ],
   "additionalProperties": false
 }
