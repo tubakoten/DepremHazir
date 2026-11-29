@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "depremhazir/household_profile.schema.json",
+  "title": "HouseholdProfile",
+  "description": "DepremHazır İstanbul — kullanıcının serbest metinle anlattığı haneden çıkarılan profil. null = metinde geçmiyor / bilinmiyor (uygulama bunu kullanıcıya soracak).",
+  "type": "object",
+  "properties": {
+    "adults": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "18-64 yaş arası kişi sayısı (anlatan kişi dahil)."
+    },
+    "elderly": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "65 yaş ve üstü kişi sayısı."
+    },
+    "children": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "3-17 yaş arası kişi sayısı."
+    },
+    "infants": {
+      "type": ["integer", "null"],
+      "minimum": 0,
+      "description": "0-2 yaş arası bebek sayısı."
+    },
+    "pregnant": {
+      "type": ["boolean", "null"],
+      "description": "Hanede hamile biri var mı?"
+    },
+    "mobility_impaired": {
+      "type": ["boolean", "null"],
+      "description": "Yürüme güçlüğü, baston, tekerlekli sandalye veya yatağa bağlı biri var mı?"
+    },
+    "chronic_illness": {
+      "type": ["boolean", "null"],
+      "description": "Kronik hastalığı olan biri var mı (diyabet, kalp, astım, böbrek vb.)?"
+    },
+    "regular_medication": {
+      "type": ["boolean", "null"],
+      "description": "Düzenli ilaç / tıbbi cihaz kullanan biri var mı (insülin, tansiyon ilacı, oksijen vb.)?"
+    },
+    "pets": {
+      "type": ["array", "null"],
+      "items": {
+        "type": "string",
+        "enum": ["cat", "dog", "bird", "other"]
+      },
+      "description": "Evcil hayvan türleri. Hiç değinilmemişse null; 'evcil hayvanımız yok' denmişse []."
+    },
+    "district": {
+      "type": ["string", "null"],
+      "description": "İstanbul ilçesi, ek olmadan (ör. 'Kadıköy')."
+    },
+    "neighborhood": {
+      "type": ["string", "null"],
+      "description": "Mahalle adı, 'Mahallesi' eki olmadan (ör. 'Moda')."
+    },
+    "building_floors": {
+      "type": ["integer", "null"],
+      "minimum": 1,
+      "description": "Binanın toplam kat sayısı."
+    },
+    "floor": {
+      "type": ["integer", "null"],
+      "minimum": -3,
+      "description": "Oturulan kat. Zemin/giriş = 0, bodrum = -1."
+    },
+    "building_year": {
+      "type": ["integer", "null"],
+      "minimum": 1800,
+      "maximum": 2030,
+      "description": "Binanın yapım yılı; yalnızca kesin yıl verilmişse."
+    },
+    "has_car": {
+      "type": ["boolean", "null"],
+      "description": "Hanenin aracı var mı?"
+    }
+  },
+  "required": [
+    "adults",
+    "elderly",
+    "children",
+    "infants",
+    "pregnant",
+    "mobility_impaired",
+    "chronic_illness",
+    "regular_medication",
+    "pets",
+    "district",
+    "neighborhood",
+    "building_floors",
+    "floor",
+    "building_year",
+    "has_car"
+  ],
+  "additionalProperties": false
+}

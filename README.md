@@ -1,0 +1,56 @@
+# DepremHazır İstanbul
+
+COME 491/492 bitirme projesi — Grup 37, Doğuş Üniversitesi
+Danışman: Elif Erçelik
+
+İstanbul'da yaşayan hanelerin depreme hazırlanmasına yardım eden mobil uygulama:
+mahalle risk haritası, haneye özel AFAD temelli hazırlık planı, toplanma alanı ve yürüyüş rotası.
+
+## Teknik yığın
+
+| Katman | Teknoloji |
+|---|---|
+| Mobil | React Native / Expo |
+| Backend | Python / FastAPI |
+| Veritabanı | PostgreSQL / PostGIS |
+| Veri işleme | pandas, GeoPandas, OSMnx |
+| Hane profili çıkarma | Açık kaynak LLM, Ollama (qwen2.5:3b) |
+| Kişisel plan + soru-cevap | Gemini, AFAD kaynaklarıyla RAG |
+
+## Klasörler
+
+```
+llm/    Hane profili çıkarma: şema, Ollama scripti, doğruluk testi
+```
+
+Diğer klasörler (mobile/, backend/, data/) ilerledikçe eklenecek.
+
+## LLM testi (llm/)
+
+Gereken: [Ollama](https://ollama.com) 0.5+, Python 3.10+
+
+```bash
+cd llm
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+ollama pull qwen2.5:3b
+
+# Tek metin
+python extract.py "Eşim, ben ve 2 çocuğumuzla Kadıköy'de oturuyoruz"
+
+# Test seti
+python evaluate.py data/test_set.example.jsonl
+python evaluate.py data/test_set.jsonl --models qwen2.5:3b llama3.2:3b qwen2.5:1.5b
+```
+
+Test seti formatı için `llm/data/test_set.example.jsonl` dosyasına bakın:
+her satırda `id`, `text` ve 15 alanın hepsini içeren `expected` olmalı (bilinmeyen alan = `null`).
+
+## Ekip
+
+- Tuba Köten
+- Fatma Işıl Belek
+- Rabia Güler
+- İrem Ceran
+- Begüm Karakoç

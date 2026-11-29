@@ -1,0 +1,13 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# LLM test çıktıları (her çalıştırmada yeni dosya üretir)
+llm/results/
+
+# macOS
+.DS_Store
+
+# Gizli anahtarlar (ileride Gemini API key vb.)
+.env
