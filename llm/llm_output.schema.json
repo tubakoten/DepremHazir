@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "depremhazir/llm_output.schema.json",
   "title": "HouseholdLLMOutput",
-  "description": "Hibrit yöntemde LLM'in ürettiği ara çıktı. LLM kişileri listeler ve ihtiyaçları işaretler; metinde yazan kişi sayısı ve belirsizlik kelimeleri koddan okunur; household_size, has_infant, has_child, has_elderly ve has_occasional_members kodla hesaplanır (extract.py: derive_profile). Son profil household_profile.schema.json'a uyar.",
+  "description": "Hibrit yöntemde LLM'in ürettiği ara çıktı. LLM kişileri listeler ve ihtiyaçları işaretler. Kod (extract.py): kişi listesini metne göre temizler (metinde geçmeyen ilişkiyi atar, 'X aylık' yaşını 0 yapar, anlatan kişiyi ekler / başka evdeyse düzeltir); metinde yazan kişi sayısını ve belirsizliği okur; household_size, has_infant, has_child, has_elderly ve has_occasional_members'ı hesaplar. Son profil household_profile.schema.json'a uyar.",
   "type": "object",
   "properties": {
     "members": {
@@ -58,7 +58,8 @@
           "lives"
         ],
         "additionalProperties": false
-      }
+      },
+      "maxItems": 20
     },
     "pregnant": {
       "type": [

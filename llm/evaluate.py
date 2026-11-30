@@ -130,6 +130,7 @@ def evaluate_model(model: str, items: list[dict], mode: str = DEFAULT_MODE) -> d
             "predicted": res["profile"], "valid": res["valid"], "error": res["error"],
             "latency_s": res["latency_s"], "field_results": field_results, "warnings": res["warnings"],
             "llm_output": res.get("llm_output"),
+            "clean_members": res.get("clean_members"), "corrections": res.get("corrections", []),
         })
 
     n = len(items)

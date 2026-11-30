@@ -47,6 +47,9 @@ python evaluate.py data/test_set.jsonl --models qwen2.5:3b llama3.2:3b qwen2.5:1
 
 # İki yöntemi karşılaştır: prompt (sadece LLM) vs hybrid (LLM kişileri listeler, kod hesaplar; varsayılan)
 python evaluate.py data/test_set.jsonl --modes prompt hybrid
+
+# İki sonucu karşılaştır (öncesi / sonrası)
+python compare_results.py results/ONCEKI.json results/SONRAKI.json
 ```
 
 Test seti formatı için `llm/data/test_set.example.jsonl` dosyasına bakın:

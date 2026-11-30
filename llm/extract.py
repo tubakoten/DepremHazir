@@ -168,6 +168,9 @@ pets: kedi -> "cat", köpek -> "dog", kuş -> "bird", balık -> "fish", diğer -
 floor: oturulan kat. Zemin/giriş = 0, bodrum = -1. "2+1" oda sayısıdır, kat değildir.
 """
 
+# Not (30 Kasım): Bu örneklerin yerine iki kısa örnek (teyze, yeğen, kayınbirader) denendi; model
+# kişi listelemede ve ihtiyaç alanlarında geriledi (dolu alan ~%75). Örnek kopyalama sorununu kod
+# (clean_members) çözdüğü için bu dört örneğe dönüldü.
 # Dört örnek (hibrit çıktı formatında). Bu metinler test setinde OLMAMALI.
 HYBRID_FEW_SHOT = [
     (
@@ -264,6 +267,14 @@ def age_class(member: dict):
     return RELATION_CLASS.get(member.get("relation"))
 
 
+_FOLD = str.maketrans("çğıöşü", "cgiosu")
+
+
+def fold(text: str) -> str:
+    """Türkçe küçük harf + aksansız ("Eşimle" -> "esimle", "KIZIM" -> "kizim"). Yazım hatalarına dayanıklı."""
+    return text.replace("İ", "i").replace("I", "ı").lower().translate(_FOLD)
+
+
 NUMBER_WORDS = {
     "bir": 1, "iki": 2, "üç": 3, "uc": 3, "dört": 4, "dort": 4, "beş": 5, "bes": 5, "altı": 6, "alti": 6,
     "yedi": 7, "sekiz": 8, "dokuz": 9, "on": 10,
@@ -281,8 +292,18 @@ PERSON_WORD_RE = re.compile(r"ki[sş]i(?!lik)", re.IGNORECASE)
 RANGE_SIZE_RE = re.compile(r"\d{1,2}\s*-\s*\d{1,2}\s*ki[sş]i", re.IGNORECASE)   # "5-6 kişi"
 
 
+# Tek başına yaşama: "yalnız yaşıyorum", "yalnızım", "tek başıma", "tek yaşıyorum" (aksansız aranır).
+# "Yalnız annem..." (= ama) eşleşmesin diye "yalnız" ardından fiil/ek istenir.
+SOLO_RE = re.compile(
+    r"(?<![a-z])(yalniz(im|\s*yas|\s*kal|\s*otur)|tek\s*(basima|basina|yas|kal|otur))"
+)
+
+
 def stated_size_from_text(text: str):
-    """Metinde açıkça yazan kişi sayısı. Birden fazla farklı sayı varsa ("5-6 kişi") güvenme -> None."""
+    """Metinde açıkça yazan kişi sayısı ("4 kişiyiz" ya da "yalnız yaşıyorum" = 1).
+    Birden fazla farklı sayı varsa ("5-6 kişi") güvenme -> None."""
+    if SOLO_RE.search(fold(text)) and not STATED_SIZE_RE.search(text):
+        return 1
     values = set()
     for m in STATED_SIZE_RE.finditer(text):
         tok = m.group(1).lower()
@@ -299,9 +320,92 @@ def size_uncertain_from_text(text: str) -> bool:
     )
 
 
-def derive_profile(llm: dict, text: str) -> dict:
-    """LLM ara çıktısı + metinden son profili (household_profile.schema.json) kodla üretir."""
-    members = llm.get("members") or []
+# ---------------------------------------------------------------------------
+# Kişi listesini metne göre temizleme (LLM kişi uydurabiliyor, "6 aylık"ı 6 yaş sanabiliyor,
+# anlatan kişiyi atlayabiliyor). Hepsi metne bakan, açıklanabilir kurallar.
+# ---------------------------------------------------------------------------
+
+# Bir ilişkinin metinde geçtiğine kanıt sayılan kelime başları (aksansız). Kelime başında aranır.
+# Çocuk ilişkileri ortak kanıt kullanır: model "Çocuk 5 yaşında" için "oğul" yazabilir; bu uydurma değil.
+_CHILD = [r"ogl", r"ogul", r"kiz(?!\s*kardes)", r"cocug", r"cocuk", r"bebe", r"ikiz", r"evlat", r"\d+\s*ayl[i]k"]
+RELATION_EVIDENCE = {
+    "eş": [r"es(?!ya)", r"kari", r"koca", r"sevgili", r"nisanli", r"partner", r"ebeveyn"],
+    "anne": [r"anne(?!anne)"],
+    "baba": [r"baba(?!anne|nne)"],
+    "kardeş": [r"kardes", r"abla", r"agabey", r"abi"],
+    "oğul": _CHILD, "kız": _CHILD, "çocuk": _CHILD, "bebek": _CHILD,
+    "dede": [r"dede"],
+    "nine": [r"nine", r"anneanne", r"babaanne", r"babanne"],
+    "kayınvalide": [r"kayinvalide", r"kaynana", r"kayin\s*anne"],
+    "kayınpeder": [r"kayinpeder", r"kaynata", r"kayin\s*baba"],
+    "ev arkadaşı": [r"arkadas"],
+    "yetişkin": [r"yetiskin", r"ebeveyn"],
+    "yaşlı": [r"yasli"],
+    "akraba": [r"akraba", r"kuzen", r"yegen", r"teyze", r"hala", r"amca", r"dayi", r"eniste", r"yenge", r"torun"],
+}
+# "ben" ve "diğer" her zaman kabul edilir.
+_EVIDENCE_RE = {
+    rel: re.compile(r"(?<![a-z0-9])(?:" + "|".join(stems) + r")") for rel, stems in RELATION_EVIDENCE.items()
+}
+
+_NUM = r"(\d{1,2}|" + "|".join(fold(w) for w in NUMBER_WORDS) + r")"
+MONTHS_RE = re.compile(r"(?<![a-z0-9])" + _NUM + r"\s*ayl[i]k")          # "6 aylık", "alti aylik"
+YEARS_RE = re.compile(r"(?<![a-z0-9])" + _NUM + r"\s*yas")                # "6 yaşında", "6 yasinda"
+# Anlatan kişi başka evde: "ben yakın sokaktayım", "ben ayrı evde oturuyorum"
+SPEAKER_ELSEWHERE_RE = re.compile(
+    r"(?<![a-z])ben\b[^.;]{0,25}(yakin|ayri|baska|karsi)\s*(sokak|ev|bina|daire|mahalle|apartman|sehir|semt)"
+)
+
+
+def _num(tok: str) -> int:
+    return int(tok) if tok.isdigit() else NUMBER_WORDS[next(k for k in NUMBER_WORDS if fold(k) == tok)]
+
+
+def clean_members(members: list[dict], text: str) -> tuple[list[dict], list[str]]:
+    """Dönüş: (temizlenmiş kişi listesi, yapılan düzeltmelerin açıklaması)."""
+    f = fold(text)
+    notes = []
+    months = {_num(m.group(1)) for m in MONTHS_RE.finditer(f)}
+    years = {_num(m.group(1)) for m in YEARS_RE.finditer(f)}
+
+    cleaned = []
+    for m in members:
+        m = dict(m)
+        rel = m.get("relation")
+        # Kural 2: metinde kanıtı olmayan ilişkiyi at
+        if rel in _EVIDENCE_RE and not _EVIDENCE_RE[rel].search(f):
+            notes.append(f"metinde geçmeyen kişi atıldı: {rel}")
+            continue
+        # Kural 3: "6 aylık" -> model 6 yazdıysa 0 yap (aynı sayı "6 yaşında" olarak da geçmiyorsa)
+        age = m.get("age")
+        if age is not None and age in months and age not in years and age != 0:
+            notes.append(f"yaş düzeltildi: {rel} {age} -> 0 ({age} aylık)")
+            m["age"] = 0
+        cleaned.append(m)
+
+    # Kural 4: anlatan kişi. Başka evde yaşadığı yazıyorsa "başka evde", listede yoksa ekle.
+    elsewhere = bool(SPEAKER_ELSEWHERE_RE.search(f))
+    speakers = [m for m in cleaned if m.get("relation") == "ben"]
+    if elsewhere:
+        for m in speakers:
+            if m.get("lives") != "başka evde":
+                notes.append("anlatan kişi başka evde olarak düzeltildi")
+                m["lives"] = "başka evde"
+    elif not speakers and not any(m.get("relation") == "yetişkin" for m in cleaned):
+        # "2 yetişkin 1 çocuk" gibi genel sayımda anlatan kişi zaten yetişkinlerden biri -> ekleme
+        notes.append("anlatan kişi (ben) eklendi")
+        cleaned.insert(0, {"relation": "ben", "age": None, "lives": "sürekli"})
+    if len(speakers) > 1:
+        notes.append("tekrarlanan 'ben' atıldı")
+        first = speakers[0]
+        cleaned = [m for m in cleaned if m.get("relation") != "ben" or m is first]
+    return cleaned, notes
+
+
+def derive_profile(llm: dict, text: str) -> tuple[dict, list[dict], list[str]]:
+    """LLM ara çıktısı + metinden son profili (household_profile.schema.json) kodla üretir.
+    Dönüş: (profil, temizlenmiş kişi listesi, düzeltme notları)."""
+    members, notes = clean_members(llm.get("members") or [], text)
     present = [m for m in members if m.get("lives") in ("sürekli", "ara sıra")]   # deprem anında evde olabilecekler
     permanent = [m for m in members if m.get("lives") == "sürekli"]
     uncertain = size_uncertain_from_text(text)
@@ -318,11 +422,17 @@ def derive_profile(llm: dict, text: str) -> dict:
         household_size = None
 
     # Hanedeki herkes listelenmiş mi? (değilse "yok" diyemeyiz)
-    complete = (
-        not uncertain
-        and bool(permanent)
-        and (stated is None or len(permanent) >= stated)
-    )
+    # Kod bir kişiyi attıysa liste eksik olabilir (model gerçek bir kişiyi yanlış ilişkiyle yazmış olabilir:
+    # "kız kardeşim" -> "kız"). Bu durumda sadece "var" denir, asla "yok" denmez.
+    dropped = any(n.startswith("metinde geçmeyen kişi atıldı") for n in notes)
+    if uncertain or not permanent:
+        complete = False
+    elif stated is not None:
+        complete = len(permanent) >= stated          # metindeki sayı listeyi teyit ediyor
+    else:
+        complete = not dropped                        # kişi atıldıysa ve sayı yoksa emin olamayız
+    # (Notlar: "kız kardeşim" -> model "kız" yazıp kod atarsa gerçek bir kişi kaybolmuş olabilir;
+    #  bu yüzden sayı teyidi yoksa sadece "var" denir, asla "yok" denmez.)
     classes = [age_class(m) for m in present]
 
     def group_flag(group: str, not_group: set):
@@ -341,7 +451,7 @@ def derive_profile(llm: dict, text: str) -> dict:
     }
     for f in NEED_FIELDS:
         profile[f] = llm.get(f)
-    return profile
+    return profile, members, notes
 
 
 # ---------------------------------------------------------------------------
@@ -390,6 +500,8 @@ def extract_profile(text: str, model: str = DEFAULT_MODEL, mode: str = DEFAULT_M
       {
         "profile": dict | None,      # son profil (household_profile.schema.json)
         "llm_output": dict | None,   # hibrit yöntemde LLM'in ara çıktısı (kişi listesi vb.)
+        "clean_members": list | None,# hibrit: metne göre temizlenmiş kişi listesi
+        "corrections": list[str],    # hibrit: kodun yaptığı düzeltmeler (atılan kişi, yaş düzeltmesi...)
         "valid": bool,
         "error": str | None,
         "latency_s": float,
@@ -410,11 +522,12 @@ def extract_profile(text: str, model: str = DEFAULT_MODEL, mode: str = DEFAULT_M
         "options": {
             "temperature": 0,       # tekrarlanabilir sonuç
             "num_ctx": 4096,        # 8 GB RAM için yeterli ve hafif
+            "num_predict": 512,     # cevap üst sınırı: model kişi listesini durmadan uzatıp donmasın (H023)
         },
     }
 
     result = {
-        "profile": None, "llm_output": None, "valid": False, "error": None,
+        "profile": None, "llm_output": None, "clean_members": None, "corrections": [], "valid": False, "error": None,
         "latency_s": 0.0, "missing_fields": [], "warnings": [], "raw": "",
     }
 
@@ -443,7 +556,9 @@ def extract_profile(text: str, model: str = DEFAULT_MODEL, mode: str = DEFAULT_M
             result["llm_output"] = parsed
             return result
         result["llm_output"] = parsed
-        profile = derive_profile(parsed, text)
+        profile, clean, notes = derive_profile(parsed, text)
+        result["clean_members"] = clean
+        result["corrections"] = notes
     else:
         profile = parsed
 
