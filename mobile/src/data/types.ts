@@ -1,0 +1,109 @@
+/**
+ * Uygulamanın veri sözleşmesi.
+ * Mock ve API (FastAPI) kaynakları aynı tipleri döndürür; ekranlar kaynağı bilmez.
+ * Alan adları repodaki veriyle hizalı:
+ *  - MahalleRisk      ← data/raw/deprem_senaryosu_ibb.csv + tuik_istanbul_mahalle_nufus_temiz.csv (UAVT ile birleşik)
+ *  - ToplanmaAlani    ← toplanma_alanlari.xlsx (+ OSM eşleştirme scripti)
+ *  - HouseholdProfile ← llm/household_profile.schema.json (v2)
+ */
+
+export type Coordinate = { latitude: number; longitude: number };
+
+export type Ilce = {
+  id: string; // slug, ör. "kadikoy"
+  ad: string; // "Kadıköy"
+  pilot: boolean; // risk + toplanma alanı verisi olan ilçe
+  merkez: Coordinate;
+};
+
+export type Mahalle = {
+  id: string; // slug, ör. "kadikoy-acibadem"
+  ilceId: string;
+  ad: string; // "Acıbadem"
+  /** İBB ve TÜİK'i birleştiren anahtar. Gerçek veri bağlanınca dolacak. */
+  uavtKodu: string | null;
+  /** Yaklaşık merkez. Mahalle sınırı (geometri) gelince poligon merkezinden hesaplanacak. */
+  merkez: Coordinate;
+};
+
+export type RiskSinifi = 1 | 2 | 3 | 4 | 5;
+
+/** İBB Deprem Senaryosu Analiz Sonuçları (2020) göstergeleri + TÜİK nüfusu. */
+export type MahalleRisk = {
+  mahalleId: string;
+  uavtKodu: string | null;
+  riskSinifi: RiskSinifi; // yöntem belgelenince backend hesaplayacak
+  gostergeler: {
+    cokAgirHasarliBina: number;
+    agirHasarliBina: number;
+    ortaHasarliBina: number;
+    hafifHasarliBina: number;
+    canKaybi: number;
+    agirYarali: number;
+    hastanedeTedavi: number;
+    hafifYarali: number;
+    geciciBarinma: number;
+  };
+  nufus: number | null; // TÜİK 2025
+  kaynaklar: { ad: string; yil: number }[];
+  /** true ise ekranda mutlaka "Demo değer" etiketi gösterilir. */
+  demo: boolean;
+};
+
+export type ToplanmaAlani = {
+  id: string;
+  ad: string;
+  ilceId: string;
+  mahalleId: string;
+  alanM2: number | null; // Kadıköy listesinde yok → null
+  konum: Coordinate | null; // OSM scripti doldurana kadar bazıları null
+  kaynak: string;
+  demo: boolean;
+};
+
+/* ---------- Hane profili (household_profile.schema.json v2) ---------- */
+
+export type PetType = 'cat' | 'dog' | 'bird' | 'fish' | 'other';
+
+/**
+ * null = metinde geçmiyor / belirsiz → uygulama kullanıcıya sorar.
+ * false = "yok" olarak kabul edilir ve SORULMAZ (en tehlikeli hata yanlış false'tur).
+ */
+export type HouseholdProfile = {
+  household_size: number | null;
+  has_infant: boolean | null;
+  has_child: boolean | null;
+  has_elderly: boolean | null;
+  has_occasional_members: boolean | null;
+  pregnant: boolean | null;
+  mobility_impaired: boolean | null;
+  sensory_impaired: boolean | null;
+  other_special_needs: boolean | null;
+  takes_medication: boolean | null;
+  power_or_treatment_dependent: boolean | null;
+  special_diet: boolean | null;
+  pets: PetType[] | null;
+  floor: number | null;
+};
+
+export type HouseholdBooleanField = {
+  [K in keyof HouseholdProfile]: HouseholdProfile[K] extends boolean | null ? K : never;
+}[keyof HouseholdProfile];
+
+/* ---------- Asistan ---------- */
+
+export type AsistanCevap = {
+  cevap: string;
+  kaynaklar: { baslik: string; kurum: string }[];
+  demo: boolean;
+};
+
+/* ---------- Veri kaynağı bilgisi (ekranlardaki "Veri kaynağı" kutusu) ---------- */
+
+export type VeriKaynagiBilgisi = {
+  ad: string;
+  url?: string;
+  aciklama: string;
+  surum: string;
+  guncelleme: string; // YYYY-MM-DD
+};
