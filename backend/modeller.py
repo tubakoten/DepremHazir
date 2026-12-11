@@ -1,0 +1,82 @@
+"""
+API cevap modelleri.
+
+Alan adları mobile/src/data/types.ts ile BİREBİR aynıdır (camelCase dahil).
+Birini değiştirirseniz diğerini de değiştirin; tests/test_api.py iki dosyanın uyumunu kontrol eder.
+"""
+
+from typing import Literal
+
+from pydantic import BaseModel, Field
+
+
+class Coordinate(BaseModel):
+    latitude: float
+    longitude: float
+
+
+class Ilce(BaseModel):
+    id: str = Field(description='Slug, ör. "kadikoy"')
+    ad: str = Field(description='TÜİK 2025 yazımı, ör. "Kadıköy"')
+    pilot: bool = Field(description="Toplanma alanı verisi olan pilot ilçe (Kadıköy, Maltepe)")
+    merkez: Coordinate = Field(description="YAKLAŞIK, elle girildi (data/manual/yaklasik_konumlar.json)")
+
+
+class Mahalle(BaseModel):
+    id: str = Field(description='Slug, ör. "kadikoy-acibadem"')
+    ilceId: str
+    ad: str = Field(description="TÜİK 2025 yazımı (güncel idari ad)")
+    uavtKodu: str | None
+    merkez: Coordinate | None = Field(
+        description="YAKLAŞIK; yalnızca pilot ilçelerde var, diğerlerinde null (mahalle sınırları gelince hesaplanacak)"
+    )
+
+
+class Gostergeler(BaseModel):
+    """İBB Deprem Senaryosu Analiz Sonuçları (2020) — ham değerler, değiştirilmeden."""
+
+    cokAgirHasarliBina: int
+    agirHasarliBina: int
+    ortaHasarliBina: int
+    hafifHasarliBina: int
+    canKaybi: int
+    agirYarali: int
+    hastanedeTedavi: int
+    hafifYarali: int
+    dogalgazBoruHasari: int
+    icmeSuyuBoruHasari: int
+    atikSuBoruHasari: int
+    geciciBarinma: int
+
+
+class Kaynak(BaseModel):
+    ad: str
+    yil: int
+
+
+class IbbKaydi(BaseModel):
+    """İBB dosyasındaki özgün satırın etiketleri. Ad, TÜİK 2025 adından farklı olabilir (ör. EYÜP → Eyüpsultan)."""
+
+    ilce: str
+    mahalle: str
+    uavtKodu: str
+
+
+class MahalleRisk(BaseModel):
+    mahalleId: str
+    uavtKodu: str | None
+    riskPuani: float | None = Field(description="Yöntem belgelenene kadar null")
+    riskSinifi: Literal[1, 2, 3, 4, 5] | None = Field(description="Yöntem belgelenene kadar null")
+    gostergeler: Gostergeler
+    nufus: int | None = Field(description="TÜİK 2025 (ADNKS), yalnızca tam UAVT eşleşmesiyle")
+    kaynaklar: list[Kaynak]
+    ibbKaydi: IbbKaydi
+    uyari: str
+    demo: bool = False
+
+
+class Saglik(BaseModel):
+    durum: str
+    ilceSayisi: int
+    mahalleSayisi: int
+    riskVerisiOlanMahalle: int

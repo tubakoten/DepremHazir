@@ -20,14 +20,17 @@ export default function Harita() {
   const app = useApp();
   const mahalle = app.mahalle!;
   const mapRef = useRef<MapView>(null);
+  // Mahalle merkezi yalnızca pilot ilçelerde var; yoksa ilçe merkezine odaklan
+  const odak: Coordinate = mahalle.merkez ?? app.ilce!.merkez;
+  const zoom = mahalle.merkez ? 0.018 : 0.06;
 
   const risk = useAsync(() => riskRepo.mahalleRiski(mahalle), [mahalle.id]);
   const alanlar = useAsync(() => toplanmaRepo.mahalledekiler(mahalle), [mahalle.id]);
 
   // Mahalle değişince haritayı ortala
   useEffect(() => {
-    mapRef.current?.animateToRegion({ ...mahalle.merkez, latitudeDelta: 0.018, longitudeDelta: 0.018 }, 400);
-  }, [mahalle.merkez]);
+    mapRef.current?.animateToRegion({ ...odak, latitudeDelta: zoom, longitudeDelta: zoom }, 400);
+  }, [odak, zoom]);
 
   const odakla = (c: Coordinate) =>
     mapRef.current?.animateToRegion({ ...c, latitudeDelta: 0.008, longitudeDelta: 0.008 }, 400);
@@ -55,15 +58,17 @@ export default function Harita() {
         <MapView
           ref={mapRef}
           style={StyleSheet.absoluteFill}
-          initialRegion={{ ...mahalle.merkez, latitudeDelta: 0.018, longitudeDelta: 0.018 }}
+          initialRegion={{ ...odak, latitudeDelta: zoom, longitudeDelta: zoom }}
           showsPointsOfInterests={false}
           toolbarEnabled={false}
         >
-          <Marker coordinate={mahalle.merkez} title={mahalle.ad} description="Mahalle merkezi (yaklaşık)">
-            <View style={styles.homePin}>
-              <Feather name="home" size={16} color={colors.textOnDark} />
-            </View>
-          </Marker>
+          {mahalle.merkez && (
+            <Marker coordinate={mahalle.merkez} title={mahalle.ad} description="Mahalle merkezi (yaklaşık)">
+              <View style={styles.homePin}>
+                <Feather name="home" size={16} color={colors.textOnDark} />
+              </View>
+            </Marker>
+          )}
           {(alanlar.data ?? [])
             .filter((a): a is ToplanmaAlani & { konum: Coordinate } => a.konum !== null)
             .map((a) => (
@@ -76,9 +81,9 @@ export default function Harita() {
               />
             ))}
         </MapView>
-        {app.ilce && !app.ilce.pilot && (
+        {!mahalle.merkez && (
           <View style={styles.mapNote}>
-            <AppText variant="caption">Bu ilçe pilot kapsamı dışında.</AppText>
+            <AppText variant="caption">Mahalle konumu henüz yok; ilçe gösteriliyor.</AppText>
           </View>
         )}
       </View>
@@ -103,9 +108,20 @@ export default function Harita() {
           </Card>
         )}
 
+        {alanlar.data?.length === 0 && (
+          <Card tone="info">
+            <AppText variant="body">
+              {app.ilce?.pilot
+                ? 'Bu mahalle için toplanma alanı verisi henüz yok.'
+                : 'Toplanma alanı verisi şimdilik yalnızca pilot ilçelerde (Kadıköy, Maltepe) var.'}
+            </AppText>
+          </Card>
+        )}
+
         {alanlar.data?.map((a) => {
           const seciliMi = secili?.id === a.id;
-          const mesafe = a.konum ? mesafeYazi(mesafeMetre(mahalle.merkez, a.konum)) : null;
+          const mesafe =
+            a.konum && mahalle.merkez ? mesafeYazi(mesafeMetre(mahalle.merkez, a.konum)) : null;
           return (
             <Card key={a.id} style={[styles.area, seciliMi ? styles.areaSecili : {}]}>
               <Pressable style={{ flex: 1 }} onPress={() => a.konum && odakla(a.konum)}>

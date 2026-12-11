@@ -1,0 +1,436 @@
+{
+  "_aciklama": "ELLE GİRİLMİŞ YAKLAŞIK KOORDİNATLAR. Resmi kaynak değildir. İlçe merkezleri ve yalnızca pilot ilçe (Kadıköy, Maltepe) mahalle merkezleri. Mahalle sınırları (OSM admin_level=8) gelince poligon merkezinden hesaplanıp bu dosya kaldırılacak.",
+  "ilceler": {
+    "adalar": {
+      "ad": "Adalar",
+      "latitude": 40.876,
+      "longitude": 29.091
+    },
+    "arnavutkoy": {
+      "ad": "Arnavutköy",
+      "latitude": 41.185,
+      "longitude": 28.74
+    },
+    "atasehir": {
+      "ad": "Ataşehir",
+      "latitude": 40.984,
+      "longitude": 29.106
+    },
+    "avcilar": {
+      "ad": "Avcılar",
+      "latitude": 40.979,
+      "longitude": 28.721
+    },
+    "bagcilar": {
+      "ad": "Bağcılar",
+      "latitude": 41.039,
+      "longitude": 28.856
+    },
+    "bahcelievler": {
+      "ad": "Bahçelievler",
+      "latitude": 41.0,
+      "longitude": 28.861
+    },
+    "bakirkoy": {
+      "ad": "Bakırköy",
+      "latitude": 40.98,
+      "longitude": 28.872
+    },
+    "basaksehir": {
+      "ad": "Başakşehir",
+      "latitude": 41.093,
+      "longitude": 28.802
+    },
+    "bayrampasa": {
+      "ad": "Bayrampaşa",
+      "latitude": 41.046,
+      "longitude": 28.903
+    },
+    "besiktas": {
+      "ad": "Beşiktaş",
+      "latitude": 41.043,
+      "longitude": 29.007
+    },
+    "beykoz": {
+      "ad": "Beykoz",
+      "latitude": 41.134,
+      "longitude": 29.092
+    },
+    "beylikduzu": {
+      "ad": "Beylikdüzü",
+      "latitude": 40.982,
+      "longitude": 28.64
+    },
+    "beyoglu": {
+      "ad": "Beyoğlu",
+      "latitude": 41.037,
+      "longitude": 28.977
+    },
+    "buyukcekmece": {
+      "ad": "Büyükçekmece",
+      "latitude": 41.02,
+      "longitude": 28.585
+    },
+    "catalca": {
+      "ad": "Çatalca",
+      "latitude": 41.143,
+      "longitude": 28.461
+    },
+    "cekmekoy": {
+      "ad": "Çekmeköy",
+      "latitude": 41.033,
+      "longitude": 29.178
+    },
+    "esenler": {
+      "ad": "Esenler",
+      "latitude": 41.043,
+      "longitude": 28.876
+    },
+    "esenyurt": {
+      "ad": "Esenyurt",
+      "latitude": 41.033,
+      "longitude": 28.677
+    },
+    "eyupsultan": {
+      "ad": "Eyüpsultan",
+      "latitude": 41.048,
+      "longitude": 28.934
+    },
+    "fatih": {
+      "ad": "Fatih",
+      "latitude": 41.017,
+      "longitude": 28.949
+    },
+    "gaziosmanpasa": {
+      "ad": "Gaziosmanpaşa",
+      "latitude": 41.067,
+      "longitude": 28.912
+    },
+    "gungoren": {
+      "ad": "Güngören",
+      "latitude": 41.022,
+      "longitude": 28.873
+    },
+    "kadikoy": {
+      "ad": "Kadıköy",
+      "latitude": 40.99,
+      "longitude": 29.03
+    },
+    "kagithane": {
+      "ad": "Kağıthane",
+      "latitude": 41.079,
+      "longitude": 28.973
+    },
+    "kartal": {
+      "ad": "Kartal",
+      "latitude": 40.906,
+      "longitude": 29.19
+    },
+    "kucukcekmece": {
+      "ad": "Küçükçekmece",
+      "latitude": 41.0,
+      "longitude": 28.78
+    },
+    "maltepe": {
+      "ad": "Maltepe",
+      "latitude": 40.935,
+      "longitude": 29.13
+    },
+    "pendik": {
+      "ad": "Pendik",
+      "latitude": 40.877,
+      "longitude": 29.235
+    },
+    "sancaktepe": {
+      "ad": "Sancaktepe",
+      "latitude": 41.002,
+      "longitude": 29.231
+    },
+    "sariyer": {
+      "ad": "Sarıyer",
+      "latitude": 41.168,
+      "longitude": 29.057
+    },
+    "silivri": {
+      "ad": "Silivri",
+      "latitude": 41.074,
+      "longitude": 28.246
+    },
+    "sultanbeyli": {
+      "ad": "Sultanbeyli",
+      "latitude": 40.966,
+      "longitude": 29.265
+    },
+    "sultangazi": {
+      "ad": "Sultangazi",
+      "latitude": 41.107,
+      "longitude": 28.868
+    },
+    "sile": {
+      "ad": "Şile",
+      "latitude": 41.176,
+      "longitude": 29.613
+    },
+    "sisli": {
+      "ad": "Şişli",
+      "latitude": 41.06,
+      "longitude": 28.987
+    },
+    "tuzla": {
+      "ad": "Tuzla",
+      "latitude": 40.816,
+      "longitude": 29.3
+    },
+    "umraniye": {
+      "ad": "Ümraniye",
+      "latitude": 41.016,
+      "longitude": 29.124
+    },
+    "uskudar": {
+      "ad": "Üsküdar",
+      "latitude": 41.023,
+      "longitude": 29.015
+    },
+    "zeytinburnu": {
+      "ad": "Zeytinburnu",
+      "latitude": 40.994,
+      "longitude": 28.904
+    }
+  },
+  "mahalleler_uavt": {
+    "40528": {
+      "ilce": "Kadıköy",
+      "mahalle": "19 Mayıs",
+      "latitude": 40.983,
+      "longitude": 29.07
+    },
+    "40509": {
+      "ilce": "Kadıköy",
+      "mahalle": "Acıbadem",
+      "latitude": 41.003,
+      "longitude": 29.047
+    },
+    "40523": {
+      "ilce": "Kadıköy",
+      "mahalle": "Bostancı",
+      "latitude": 40.96,
+      "longitude": 29.095
+    },
+    "40521": {
+      "ilce": "Kadıköy",
+      "mahalle": "Caddebostan",
+      "latitude": 40.97,
+      "longitude": 29.063
+    },
+    "40512": {
+      "ilce": "Kadıköy",
+      "mahalle": "Caferağa",
+      "latitude": 40.987,
+      "longitude": 29.026
+    },
+    "40518": {
+      "ilce": "Kadıköy",
+      "mahalle": "Dumlupınar",
+      "latitude": 40.997,
+      "longitude": 29.063
+    },
+    "40516": {
+      "ilce": "Kadıköy",
+      "mahalle": "Eğitim",
+      "latitude": 40.99,
+      "longitude": 29.048
+    },
+    "40524": {
+      "ilce": "Kadıköy",
+      "mahalle": "Erenköy",
+      "latitude": 40.973,
+      "longitude": 29.078
+    },
+    "40514": {
+      "ilce": "Kadıköy",
+      "mahalle": "Fenerbahçe",
+      "latitude": 40.974,
+      "longitude": 29.04
+    },
+    "40515": {
+      "ilce": "Kadıköy",
+      "mahalle": "Feneryolu",
+      "latitude": 40.978,
+      "longitude": 29.049
+    },
+    "40517": {
+      "ilce": "Kadıköy",
+      "mahalle": "Fikirtepe",
+      "latitude": 40.995,
+      "longitude": 29.04
+    },
+    "40520": {
+      "ilce": "Kadıköy",
+      "mahalle": "Göztepe",
+      "latitude": 40.977,
+      "longitude": 29.062
+    },
+    "40510": {
+      "ilce": "Kadıköy",
+      "mahalle": "Hasanpaşa",
+      "latitude": 40.995,
+      "longitude": 29.033
+    },
+    "40508": {
+      "ilce": "Kadıköy",
+      "mahalle": "Koşuyolu",
+      "latitude": 41.01,
+      "longitude": 29.035
+    },
+    "40529": {
+      "ilce": "Kadıköy",
+      "mahalle": "Kozyatağı",
+      "latitude": 40.976,
+      "longitude": 29.095
+    },
+    "40519": {
+      "ilce": "Kadıköy",
+      "mahalle": "Merdivenköy",
+      "latitude": 40.993,
+      "longitude": 29.069
+    },
+    "40511": {
+      "ilce": "Kadıköy",
+      "mahalle": "Osmanağa",
+      "latitude": 40.991,
+      "longitude": 29.027
+    },
+    "40507": {
+      "ilce": "Kadıköy",
+      "mahalle": "Rasimpaşa",
+      "latitude": 40.996,
+      "longitude": 29.023
+    },
+    "40525": {
+      "ilce": "Kadıköy",
+      "mahalle": "Sahrayıcedit",
+      "latitude": 40.983,
+      "longitude": 29.086
+    },
+    "40522": {
+      "ilce": "Kadıköy",
+      "mahalle": "Suadiye",
+      "latitude": 40.959,
+      "longitude": 29.08
+    },
+    "40513": {
+      "ilce": "Kadıköy",
+      "mahalle": "Zühtüpaşa",
+      "latitude": 40.982,
+      "longitude": 29.038
+    },
+    "40612": {
+      "ilce": "Maltepe",
+      "mahalle": "Altayçeşme",
+      "latitude": 40.942,
+      "longitude": 29.11
+    },
+    "40613": {
+      "ilce": "Maltepe",
+      "mahalle": "Altıntepe",
+      "latitude": 40.951,
+      "longitude": 29.099
+    },
+    "40617": {
+      "ilce": "Maltepe",
+      "mahalle": "Aydınevler",
+      "latitude": 40.935,
+      "longitude": 29.112
+    },
+    "40615": {
+      "ilce": "Maltepe",
+      "mahalle": "Bağlarbaşı",
+      "latitude": 40.937,
+      "longitude": 29.13
+    },
+    "40625": {
+      "ilce": "Maltepe",
+      "mahalle": "Başıbüyük",
+      "latitude": 40.95,
+      "longitude": 29.145
+    },
+    "40624": {
+      "ilce": "Maltepe",
+      "mahalle": "Büyükbakkalköy",
+      "latitude": 40.96,
+      "longitude": 29.185
+    },
+    "40614": {
+      "ilce": "Maltepe",
+      "mahalle": "Cevizli",
+      "latitude": 40.915,
+      "longitude": 29.155
+    },
+    "40608": {
+      "ilce": "Maltepe",
+      "mahalle": "Çınar",
+      "latitude": 40.929,
+      "longitude": 29.145
+    },
+    "40620": {
+      "ilce": "Maltepe",
+      "mahalle": "Esenkent",
+      "latitude": 40.945,
+      "longitude": 29.153
+    },
+    "40610": {
+      "ilce": "Maltepe",
+      "mahalle": "Feyzullah",
+      "latitude": 40.929,
+      "longitude": 29.129
+    },
+    "40619": {
+      "ilce": "Maltepe",
+      "mahalle": "Fındıklı",
+      "latitude": 40.945,
+      "longitude": 29.135
+    },
+    "40618": {
+      "ilce": "Maltepe",
+      "mahalle": "Girne",
+      "latitude": 40.949,
+      "longitude": 29.118
+    },
+    "40622": {
+      "ilce": "Maltepe",
+      "mahalle": "Gülensu",
+      "latitude": 40.94,
+      "longitude": 29.16
+    },
+    "40621": {
+      "ilce": "Maltepe",
+      "mahalle": "Gülsuyu",
+      "latitude": 40.933,
+      "longitude": 29.162
+    },
+    "40609": {
+      "ilce": "Maltepe",
+      "mahalle": "İdealtepe",
+      "latitude": 40.945,
+      "longitude": 29.105
+    },
+    "40611": {
+      "ilce": "Maltepe",
+      "mahalle": "Küçükyalı Merkez",
+      "latitude": 40.942,
+      "longitude": 29.118
+    },
+    "40616": {
+      "ilce": "Maltepe",
+      "mahalle": "Yalı",
+      "latitude": 40.93,
+      "longitude": 29.135
+    },
+    "40623": {
+      "ilce": "Maltepe",
+      "mahalle": "Zümrütevler",
+      "latitude": 40.945,
+      "longitude": 29.14
+    }
+  }
+}

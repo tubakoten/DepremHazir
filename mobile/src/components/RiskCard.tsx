@@ -1,4 +1,5 @@
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
+import { Feather } from '@expo/vector-icons';
 import type { MahalleRisk, RiskSinifi } from '@/data/types';
 import { sayiYazi } from '@/lib/utils';
 import { colors, radius, spacing } from '@/theme';
@@ -21,9 +22,11 @@ type Props = {
   error?: string | null;
 };
 
+const tr = (s: string) => s.toLocaleLowerCase('tr').replace(/\s+/g, '');
+
 /**
- * Mahalle risk kartı. Veri RiskRepository'den gelir (şimdi mock, sonra İBB/TÜİK).
- * Sınıf eşikleri ve hesap yöntemi backend'de belgelenecek; kart yalnızca gösterir.
+ * Mahalle deprem senaryosu kartı. Veri RiskRepository'den gelir (mock veya İBB/TÜİK API).
+ * Risk sınıfı yöntem belgelenene kadar null → kart yalnızca ham İBB göstergelerini gösterir.
  */
 export function RiskCard({ mahalleAdi, risk, loading, error }: Props) {
   if (loading || error || !risk) {
@@ -32,17 +35,22 @@ export function RiskCard({ mahalleAdi, risk, loading, error }: Props) {
         {loading ? (
           <ActivityIndicator color={colors.primary} />
         ) : (
-          <AppText variant="bodySm" color={colors.danger}>
-            {error ?? 'Risk verisi bulunamadı.'}
-          </AppText>
+          <View style={styles.errRow}>
+            <Feather name="info" size={18} color={colors.textMuted} />
+            <AppText variant="bodySm" color={colors.textMuted} style={{ flex: 1, marginLeft: 8 }}>
+              {error ?? 'Bu mahalle için senaryo verisi bulunamadı.'}
+            </AppText>
+          </View>
         )}
       </Card>
     );
   }
 
   const g = risk.gostergeler;
-  const renk = colors.risk[risk.riskSinifi];
   const agirToplam = g.cokAgirHasarliBina + g.agirHasarliBina;
+  const sinif = risk.riskSinifi;
+  // İBB 2020 kaydının adı güncel addan farklıysa göster (ör. EYÜP / AKŞEMSETTİN)
+  const adFarkli = tr(risk.ibbKaydi.mahalle) !== tr(mahalleAdi);
 
   return (
     <Card>
@@ -53,34 +61,45 @@ export function RiskCard({ mahalleAdi, risk, loading, error }: Props) {
           </AppText>
           <AppText variant="h3">{mahalleAdi}</AppText>
         </View>
-        {risk.demo && <Badge label="Demo değer" />}
+        {risk.demo ? <Badge label="Demo değer" /> : <Badge label="İBB 2020" tone="white" />}
       </View>
 
-      <View style={styles.levelRow}>
-        <View style={[styles.dot, { backgroundColor: renk }]} />
-        <AppText variant="bodyMedium">
-          Göreli risk: {RISK_ETIKET[risk.riskSinifi]} ({risk.riskSinifi}/5)
+      {sinif ? (
+        <>
+          <View style={styles.levelRow}>
+            <View style={[styles.dot, { backgroundColor: colors.risk[sinif] }]} />
+            <AppText variant="bodyMedium">
+              Göreli risk: {RISK_ETIKET[sinif]} ({sinif}/5)
+            </AppText>
+          </View>
+          <View style={styles.scale}>
+            {([1, 2, 3, 4, 5] as RiskSinifi[]).map((s) => (
+              <View
+                key={s}
+                style={[styles.scaleSeg, { backgroundColor: s <= sinif ? colors.risk[s] : '#E6EBE8' }]}
+              />
+            ))}
+          </View>
+        </>
+      ) : (
+        <AppText variant="bodySm" color={colors.textMuted} style={{ marginTop: spacing.xs }}>
+          Göreli risk sınıfı henüz hesaplanmadı; aşağıda senaryonun ham sonuçları var.
         </AppText>
-      </View>
-      <View style={styles.scale}>
-        {([1, 2, 3, 4, 5] as RiskSinifi[]).map((s) => (
-          <View
-            key={s}
-            style={[styles.scaleSeg, { backgroundColor: s <= risk.riskSinifi ? colors.risk[s] : '#E6EBE8' }]}
-          />
-        ))}
-      </View>
+      )}
 
       <View style={styles.grid}>
         <Stat label="Ağır / çok ağır hasarlı bina" value={sayiYazi(agirToplam)} />
         <Stat label="Geçici barınma ihtiyacı" value={`${sayiYazi(g.geciciBarinma)} kişi`} />
         <Stat label="Hastanede tedavi" value={sayiYazi(g.hastanedeTedavi)} />
-        <Stat label="Nüfus" value={risk.nufus ? sayiYazi(risk.nufus) : '—'} />
+        <Stat label="Nüfus (2025)" value={risk.nufus ? sayiYazi(risk.nufus) : '—'} />
       </View>
 
       <AppText variant="caption" color={colors.textMuted} style={{ marginTop: spacing.sm }}>
+        {risk.uyari}
+      </AppText>
+      <AppText variant="caption" color={colors.textSubtle} style={{ marginTop: 4 }}>
         Kaynak: {risk.kaynaklar.map((k) => `${k.ad} (${k.yil})`).join(' · ')}
-        {risk.demo ? '\nBu sayılar demo içindir; gerçek İBB/TÜİK verisi bağlanınca değişecek.' : ''}
+        {adFarkli ? `\nİBB 2020 kaydında: ${risk.ibbKaydi.ilce} / ${risk.ibbKaydi.mahalle}` : ''}
       </AppText>
     </Card>
   );
@@ -98,7 +117,8 @@ function Stat({ label, value }: { label: string; value: string }) {
 }
 
 const styles = StyleSheet.create({
-  center: { alignItems: 'center', justifyContent: 'center', minHeight: 120 },
+  center: { alignItems: 'center', justifyContent: 'center', minHeight: 100 },
+  errRow: { flexDirection: 'row', alignItems: 'flex-start' },
   headRow: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm },
   levelRow: { flexDirection: 'row', alignItems: 'center', marginTop: spacing.md, gap: spacing.xs },
   dot: { width: 12, height: 12, borderRadius: 6 },

@@ -79,7 +79,7 @@ const KADIKOY: Ham[] = [
   ['Zühtüpaşa', 40.982, 29.038],
 ];
 
-/** Maltepe — 18 mahalle. Koordinatlar yaklaşık. */
+/** Maltepe — 18 mahalle (TÜİK/İBB adlarıyla). Koordinatlar yaklaşık. */
 const MALTEPE: Ham[] = [
   ['Altayçeşme', 40.942, 29.11],
   ['Altıntepe', 40.951, 29.099],
@@ -96,7 +96,7 @@ const MALTEPE: Ham[] = [
   ['Gülensu', 40.94, 29.16],
   ['Gülsuyu', 40.933, 29.162],
   ['İdealtepe', 40.945, 29.105],
-  ['Küçükyalı', 40.942, 29.118],
+  ['Küçükyalı Merkez', 40.942, 29.118],
   ['Yalı', 40.93, 29.135],
   ['Zümrütevler', 40.945, 29.14],
 ];

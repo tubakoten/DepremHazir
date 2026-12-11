@@ -19,7 +19,12 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
       headers: { 'Content-Type': 'application/json', ...(init?.headers ?? {}) },
       signal: controller.signal,
     });
-    if (!res.ok) throw new ApiError(`Sunucu hatası (${res.status})`, res.status);
+    if (!res.ok) {
+      // FastAPI hataları { detail: "..." } döner; kullanıcıya o mesajı gösterelim
+      const body = (await res.json().catch(() => null)) as { detail?: unknown } | null;
+      const mesaj = typeof body?.detail === 'string' ? body.detail : `Sunucu hatası (${res.status})`;
+      throw new ApiError(mesaj, res.status);
+    }
     return (await res.json()) as T;
   } catch (e) {
     if (e instanceof ApiError) throw e;
@@ -48,6 +53,8 @@ export async function getWithOfflineCache<T>(path: string): Promise<T> {
     AsyncStorage.setItem(key, JSON.stringify(data)).catch(() => {});
     return data;
   } catch (e) {
+    // Sunucu cevap verdiyse (ör. 404) önbelleğe düşme; hatayı göster
+    if (e instanceof ApiError && e.status) throw e;
     const cached = await AsyncStorage.getItem(key).catch(() => null);
     if (cached) return JSON.parse(cached) as T;
     throw e;

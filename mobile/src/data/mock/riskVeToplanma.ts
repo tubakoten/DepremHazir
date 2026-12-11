@@ -1,9 +1,10 @@
-import type { Mahalle, MahalleRisk, RiskSinifi, ToplanmaAlani } from '../types';
+import type { Mahalle, MahalleRisk, ToplanmaAlani } from '../types';
 
 /**
  * DEMO DEĞERLER — gerçek İBB/TÜİK sayıları DEĞİLDİR.
  * Mahalle id'sinden deterministik üretilir ki her açılışta aynı görünsün.
- * Gerçek veri: data/raw/deprem_senaryosu_ibb.csv (backend /mahalleler/{uavt}/risk).
+ * Gerçek veri: backend GET /mahalleler/{id}/risk (data/raw/deprem_senaryosu_ibb.csv).
+ * Şekil, gerçek API cevabıyla aynıdır (riskPuani / riskSinifi henüz null).
  */
 function seeded(id: string) {
   let h = 2166136261;
@@ -22,11 +23,11 @@ function seeded(id: string) {
 export function mockRisk(mahalle: Mahalle): MahalleRisk {
   const r = seeded(mahalle.id);
   const n = (min: number, max: number) => Math.round(min + r() * (max - min));
-  const sinif = (1 + Math.floor(r() * 5)) as RiskSinifi;
   return {
     mahalleId: mahalle.id,
     uavtKodu: mahalle.uavtKodu,
-    riskSinifi: sinif,
+    riskPuani: null,
+    riskSinifi: null,
     gostergeler: {
       cokAgirHasarliBina: n(2, 40),
       agirHasarliBina: n(10, 120),
@@ -36,6 +37,9 @@ export function mockRisk(mahalle: Mahalle): MahalleRisk {
       agirYarali: n(0, 40),
       hastanedeTedavi: n(5, 150),
       hafifYarali: n(20, 500),
+      dogalgazBoruHasari: n(0, 2),
+      icmeSuyuBoruHasari: n(0, 2),
+      atikSuBoruHasari: n(0, 3),
       geciciBarinma: n(150, 1500),
     },
     nufus: n(8000, 45000),
@@ -43,12 +47,20 @@ export function mockRisk(mahalle: Mahalle): MahalleRisk {
       { ad: 'İBB Deprem Senaryosu Analiz Sonuçları', yil: 2020 },
       { ad: 'TÜİK ADNKS mahalle nüfusu', yil: 2025 },
     ],
+    ibbKaydi: {
+      ilce: mahalle.ilceId.toLocaleUpperCase('tr'),
+      mahalle: mahalle.ad.toLocaleUpperCase('tr'),
+      uavtKodu: mahalle.uavtKodu ?? '—',
+    },
+    uyari: 'Bu sayılar demo içindir; gerçek İBB/TÜİK verisi API modunda gelir.',
     demo: true,
   };
 }
 
-/** Her mahalle için 2 temsili toplanma alanı (gerçek alan adı/konumu DEĞİL). */
+/** Her mahalle için 2 temsili toplanma alanı (gerçek alan adı/konumu DEĞİL). Merkezi olmayan mahallede boş. */
 export function mockToplanmaAlanlari(mahalle: Mahalle): ToplanmaAlani[] {
+  const merkez = mahalle.merkez;
+  if (!merkez) return [];
   const r = seeded(mahalle.id + ':toplanma');
   return ['A', 'B'].map((harf, i) => {
     const dLat = (r() - 0.5) * 0.008;
@@ -60,10 +72,7 @@ export function mockToplanmaAlanlari(mahalle: Mahalle): ToplanmaAlani[] {
       mahalleId: mahalle.id,
       // Kadıköy listesinde m² yok; demo da bunu yansıtsın
       alanM2: mahalle.ilceId === 'kadikoy' ? null : Math.round(1500 + r() * 9000),
-      konum: {
-        latitude: mahalle.merkez.latitude + dLat,
-        longitude: mahalle.merkez.longitude + dLng,
-      },
+      konum: { latitude: merkez.latitude + dLat, longitude: merkez.longitude + dLng },
       kaynak: 'Demo — toplanma_alanlari.xlsx bağlanınca değişecek',
       demo: true,
     };

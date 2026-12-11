@@ -1,6 +1,6 @@
 /**
  * Ekranların veri aldığı TEK yer. Her repository'nin bir mock bir de api uygulaması var;
- * hangisinin kullanılacağı config.ts'deki DATA_SOURCE ile seçilir.
+ * hangisinin kullanılacağı config.ts'deki DATA_SOURCE ve aşağıdaki API_HAZIR ile seçilir.
  *
  * Önerilen FastAPI uçları (backend yazılırken bu sözleşmeye uyulursa mobil tarafta değişiklik gerekmez):
  *   GET  /ilceler                              → Ilce[]
@@ -110,11 +110,29 @@ const apiAsistan: AsistanRepository = {
 
 /* ---------------- Dışa aktarım ---------------- */
 
-const api = DATA_SOURCE === 'api';
+/**
+ * API modunda hangi uçların backend'de HAZIR olduğu. Hazır olmayanlar mock'ta kalır,
+ * böylece backend parça parça yazılırken uygulama hep çalışır.
+ * Backend'e yeni uç eklenince ilgili satırı true yapın.
+ */
+const API_HAZIR = {
+  konum: true, // GET /ilceler, /ilceler/{id}/mahalleler, /mahalleler/{id}   (issue #7)
+  risk: true, // GET /mahalleler/{id}/risk                                    (issue #7)
+  toplanma: false, // GET /mahalleler/{id}/toplanma-alanlari
+  hane: false, // POST /hane/cikar
+  asistan: false, // POST /asistan/sor
+} as const;
 
-export const konumRepo = api ? apiKonum : mockKonum;
-export const riskRepo = api ? apiRiskRepo : mockRiskRepo;
-export const toplanmaRepo = api ? apiToplanma : mockToplanma;
-export const haneRepo = api ? apiHane : mockHane;
-export const asistanRepo = api ? apiAsistan : mockAsistan;
-export const isDemoData = !api;
+const api = DATA_SOURCE === 'api';
+const kullan = (uc: keyof typeof API_HAZIR) => api && API_HAZIR[uc];
+
+export const konumRepo = kullan('konum') ? apiKonum : mockKonum;
+export const riskRepo = kullan('risk') ? apiRiskRepo : mockRiskRepo;
+export const toplanmaRepo = kullan('toplanma') ? apiToplanma : mockToplanma;
+export const haneRepo = kullan('hane') ? apiHane : mockHane;
+export const asistanRepo = kullan('asistan') ? apiAsistan : mockAsistan;
+
+/** Hane çıkarma ekranındaki "Demo analiz · Canlı AI kullanılmaz" notu için */
+export const isDemoData = !kullan('hane');
+/** Asistan ekranındaki "Demo · Canlı AI yok" rozeti için */
+export const isAsistanDemo = !kullan('asistan');

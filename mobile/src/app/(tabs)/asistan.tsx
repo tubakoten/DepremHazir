@@ -12,7 +12,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Feather } from '@expo/vector-icons';
 import { AppText, Badge, Card } from '@/components';
-import { asistanRepo, isDemoData } from '@/data/repositories';
+import { asistanRepo, isAsistanDemo } from '@/data/repositories';
 import { ORNEK_SORULAR } from '@/data/mock/asistan';
 import type { AsistanCevap } from '@/data/types';
 import { useApp } from '@/state/AppState';
@@ -60,7 +60,7 @@ export default function Asistan() {
       >
         <View style={styles.header}>
           <AppText variant="h2">Hazırlık asistanı</AppText>
-          {isDemoData && <Badge label="Demo · Canlı AI yok" />}
+          {isAsistanDemo && <Badge label="Demo · Canlı AI yok" />}
         </View>
 
         <FlatList

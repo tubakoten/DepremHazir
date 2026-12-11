@@ -22,8 +22,11 @@ export type Mahalle = {
   ad: string; // "Acıbadem"
   /** İBB ve TÜİK'i birleştiren anahtar. Gerçek veri bağlanınca dolacak. */
   uavtKodu: string | null;
-  /** Yaklaşık merkez. Mahalle sınırı (geometri) gelince poligon merkezinden hesaplanacak. */
-  merkez: Coordinate;
+  /**
+   * Yaklaşık merkez; şimdilik yalnızca pilot ilçelerde var, diğerlerinde null.
+   * Mahalle sınırı (geometri) gelince poligon merkezinden hesaplanacak.
+   */
+  merkez: Coordinate | null;
 };
 
 export type RiskSinifi = 1 | 2 | 3 | 4 | 5;
@@ -32,7 +35,10 @@ export type RiskSinifi = 1 | 2 | 3 | 4 | 5;
 export type MahalleRisk = {
   mahalleId: string;
   uavtKodu: string | null;
-  riskSinifi: RiskSinifi; // yöntem belgelenince backend hesaplayacak
+  /** Yöntem belgelenene kadar null; backend hesaplayacak. */
+  riskPuani: number | null;
+  riskSinifi: RiskSinifi | null;
+  /** İBB ham değerleri, değiştirilmeden. */
   gostergeler: {
     cokAgirHasarliBina: number;
     agirHasarliBina: number;
@@ -42,10 +48,17 @@ export type MahalleRisk = {
     agirYarali: number;
     hastanedeTedavi: number;
     hafifYarali: number;
+    dogalgazBoruHasari: number;
+    icmeSuyuBoruHasari: number;
+    atikSuBoruHasari: number;
     geciciBarinma: number;
   };
-  nufus: number | null; // TÜİK 2025
+  nufus: number | null; // TÜİK 2025, yalnızca tam UAVT eşleşmesiyle
   kaynaklar: { ad: string; yil: number }[];
+  /** İBB dosyasındaki özgün etiketler (TÜİK 2025 adından farklı olabilir, ör. EYÜP → Eyüpsultan). */
+  ibbKaydi: { ilce: string; mahalle: string; uavtKodu: string };
+  /** "Tahmin değildir" uyarısı — kartta gösterilir. */
+  uyari: string;
   /** true ise ekranda mutlaka "Demo değer" etiketi gösterilir. */
   demo: boolean;
 };

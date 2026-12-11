@@ -20,12 +20,13 @@ mahalle risk haritası, haneye özel AFAD temelli hazırlık planı, toplanma al
 ## Klasörler
 
 ```
-llm/    Hane profili çıkarma: şema, Ollama scripti, doğruluk testi
-data/raw/  Ham veri (değiştirilmez): İBB 2020 deprem senaryosu, TÜİK 2025 mahalle nüfusu,
-           KAYNAKLAR.md (link, tarih, lisans), VERI_KONTROL_RAPORU.md
+mobile/       Expo (React Native) uygulaması — bkz. mobile/README.md
+backend/      FastAPI: ilçe, mahalle ve İBB senaryo uçları — bkz. backend/README.md
+llm/          Hane profili çıkarma: şema, Ollama scripti, doğruluk testi
+data/raw/     Ham veri (değiştirilmez): İBB 2020 deprem senaryosu, TÜİK 2025 mahalle nüfusu,
+              KAYNAKLAR.md (link, tarih, lisans), VERI_KONTROL_RAPORU.md
+data/manual/  Elle girilmiş yardımcı veri (resmi değil): yaklaşık ilçe/pilot mahalle koordinatları
 ```
-
-Diğer klasörler (mobile/, backend/) ilerledikçe eklenecek.
 
 ## LLM testi (llm/)
 

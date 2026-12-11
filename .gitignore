@@ -2,6 +2,7 @@
 .venv/
 __pycache__/
 *.pyc
+.pytest_cache/
 
 # LLM test çıktıları (her çalıştırmada yeni dosya üretir)
 llm/results/

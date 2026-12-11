@@ -38,7 +38,7 @@ export default function KonumSec() {
     () =>
       [...(ilceler.data ?? [])]
         .sort((a, b) => a.ad.localeCompare(b.ad, 'tr'))
-        .map((i) => ({ value: i.id, label: i.ad, hint: i.pilot ? 'Pilot ilçe · risk verisi var' : undefined })),
+        .map((i) => ({ value: i.id, label: i.ad, hint: i.pilot ? 'Pilot ilçe · toplanma alanları var' : undefined })),
     [ilceler.data],
   );
   const mahalleSecenek = useMemo(
@@ -124,8 +124,8 @@ export default function KonumSec() {
       {mahalleYok && (
         <Card tone="info" style={{ marginBottom: spacing.lg }}>
           <AppText variant="body">
-            {ilce?.ad} için mahalle verisi bu prototipte henüz yok. Şimdilik pilot ilçelerden birini
-            seçin: <AppText variant="bodyMedium">Kadıköy</AppText> veya{' '}
+            {ilce?.ad} için mahalle listesi demo veride yok (gerçek veri API modunda gelir). Şimdilik
+            pilot ilçelerden birini seçin: <AppText variant="bodyMedium">Kadıköy</AppText> veya{' '}
             <AppText variant="bodyMedium">Maltepe</AppText>.
           </AppText>
         </Card>

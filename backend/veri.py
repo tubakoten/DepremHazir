@@ -1,0 +1,160 @@
+"""
+Veri yükleme: data/raw/ altındaki CSV'leri açılışta bir kez okuyup bellekte tutar.
+(İlk sürüm. PostGIS'e geçince bu modülün yerini veritabanı sorguları alacak.)
+
+Birleştirme kuralları — data/raw/VERI_KONTROL_RAPORU.md ile aynı:
+- Mahalle listesi TÜİK 2025'ten gelir (961 kayıt, güncel idari adlar).
+- İBB 2020 senaryo değerleri YALNIZCA tam UAVT kodu eşleşmesiyle bağlanır (950 kayıt).
+- UAVT'si farklı olup sadece adla eşleşen 8 kayıt bağlanMAZ (rapor: "nüfus/hasar dağıtımı
+  olarak kullanılmamalıdır"). Bu mahallelerde ve TÜİK'e yeni giren 3 mahallede risk ucu 404 döner.
+- Hiçbir değer tahmin edilmez, ham değerler değiştirilmez.
+"""
+
+from __future__ import annotations
+
+import csv
+import json
+import os
+import re
+from dataclasses import dataclass
+from pathlib import Path
+
+from modeller import Coordinate, Gostergeler, IbbKaydi, Ilce, Kaynak, Mahalle, MahalleRisk
+
+VERI_KLASORU = Path(
+    os.environ.get("DEPREMHAZIR_DATA_DIR", Path(__file__).resolve().parent.parent / "data")
+)
+IBB_CSV = VERI_KLASORU / "raw" / "deprem_senaryosu_ibb.csv"
+TUIK_CSV = VERI_KLASORU / "raw" / "tuik_istanbul_mahalle_nufus_temiz.csv"
+KONUM_JSON = VERI_KLASORU / "manual" / "yaklasik_konumlar.json"
+
+PILOT_ILCELER = {"kadikoy", "maltepe"}
+
+IBB_KAYNAK = Kaynak(ad="İBB Deprem Senaryosu Analiz Sonuçları", yil=2020)
+TUIK_KAYNAK = Kaynak(ad="TÜİK ADNKS mahalle nüfusu", yil=2025)
+
+UYARI = (
+    "Bu sayılar İBB'nin 2020 deprem senaryosu sonuçlarıdır; bir tahmin veya kesin hasar "
+    "beklentisi değildir. Binanızın durumu için uzman incelemesi gerekir."
+)
+
+# İBB CSV sütunu → API alanı
+IBB_SUTUNLARI = {
+    "cok_agir_hasarli_bina_sayisi": "cokAgirHasarliBina",
+    "agir_hasarli_bina_sayisi": "agirHasarliBina",
+    "orta_hasarli_bina_sayisi": "ortaHasarliBina",
+    "hafif_hasarli_bina_sayisi": "hafifHasarliBina",
+    "can_kaybi_sayisi": "canKaybi",
+    "agir_yarali_sayisi": "agirYarali",
+    "hastanede_tedavi_sayisi": "hastanedeTedavi",
+    "hafif_yarali_sayisi": "hafifYarali",
+    "dogalgaz_boru_hasari": "dogalgazBoruHasari",
+    "icme_suyu_boru_hasari": "icmeSuyuBoruHasari",
+    "atik_su_boru_hasari": "atikSuBoruHasari",
+    "gecici_barinma": "geciciBarinma",
+}
+
+_TR = str.maketrans("çğıöşü", "cgiosu")
+
+
+def tr_lower(s: str) -> str:
+    """Türkçe küçük harf: İ→i, I→ı (Python'un .lower()'ı 'İ'yi 'i̇' yapar)."""
+    return s.replace("İ", "i").replace("I", "ı").lower()
+
+
+def slug(s: str) -> str:
+    """mobile/src/data/mock/konum.ts içindeki slug() ile aynı sonucu verir."""
+    s = tr_lower(s).translate(_TR)
+    return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+
+
+def tr_sirala(s: str) -> list[int]:
+    """Türk alfabesine göre sıralama anahtarı (Ç, Ğ, I/İ, Ö, Ş, Ü doğru yerde)."""
+    alfabe = "0123456789 .-abcçdefgğhıijklmnoöprsştuüvyzqwx"
+    return [alfabe.find(c) if c in alfabe else 100 + ord(c) for c in tr_lower(s)]
+
+
+def _csv(yol: Path) -> list[dict[str, str]]:
+    with open(yol, encoding="utf-8-sig", newline="") as f:
+        return list(csv.DictReader(f, delimiter=";"))
+
+
+@dataclass
+class Veri:
+    ilceler: list[Ilce]
+    mahalleler: dict[str, Mahalle]  # mahalleId → Mahalle
+    ilce_mahalleleri: dict[str, list[Mahalle]]  # ilceId → sıralı liste
+    riskler: dict[str, MahalleRisk]  # mahalleId → MahalleRisk (yalnızca eşleşenler)
+    eslesmeyen: list[str]  # risk verisi olmayan mahalleler (rapor için)
+
+
+def yukle() -> Veri:
+    tuik = _csv(TUIK_CSV)
+    ibb = _csv(IBB_CSV)
+    konum = json.loads(KONUM_JSON.read_text(encoding="utf-8"))
+
+    ibb_uavt = {r["mahalle_koy_uavt"].strip(): r for r in ibb}
+    if len(ibb_uavt) != len(ibb):
+        raise ValueError("İBB dosyasında tekrarlanan UAVT kodu var")
+
+    # --- İlçeler ---
+    ilce_adlari = sorted({r["İlçe"].strip() for r in tuik}, key=tr_sirala)
+    ilceler: list[Ilce] = []
+    for ad in ilce_adlari:
+        iid = slug(ad)
+        m = konum["ilceler"].get(iid)
+        if not m:
+            raise ValueError(f"{ad} ({iid}) için yaklaşık merkez yok: {KONUM_JSON}")
+        ilceler.append(
+            Ilce(
+                id=iid,
+                ad=ad,
+                pilot=iid in PILOT_ILCELER,
+                merkez=Coordinate(latitude=m["latitude"], longitude=m["longitude"]),
+            )
+        )
+
+    # --- Mahalleler + risk ---
+    mahalleler: dict[str, Mahalle] = {}
+    ilce_mahalleleri: dict[str, list[Mahalle]] = {i.id: [] for i in ilceler}
+    riskler: dict[str, MahalleRisk] = {}
+    eslesmeyen: list[str] = []
+
+    for r in tuik:
+        ilce_ad, mah_ad, uavt = r["İlçe"].strip(), r["Mahalle"].strip(), r["UAVT Kodu"].strip()
+        iid = slug(ilce_ad)
+        mid = f"{iid}-{slug(mah_ad)}"
+        if mid in mahalleler:
+            raise ValueError(f"Aynı ilçede aynı slug'a düşen iki mahalle: {mid}")
+
+        k = konum["mahalleler_uavt"].get(uavt)
+        mahalle = Mahalle(
+            id=mid,
+            ilceId=iid,
+            ad=mah_ad,
+            uavtKodu=uavt,
+            merkez=Coordinate(latitude=k["latitude"], longitude=k["longitude"]) if k else None,
+        )
+        mahalleler[mid] = mahalle
+        ilce_mahalleleri[iid].append(mahalle)
+
+        satir = ibb_uavt.get(uavt)
+        if satir is None:
+            eslesmeyen.append(f"{ilce_ad} / {mah_ad} ({uavt})")
+            continue
+        riskler[mid] = MahalleRisk(
+            mahalleId=mid,
+            uavtKodu=uavt,
+            riskPuani=None,
+            riskSinifi=None,
+            gostergeler=Gostergeler(**{alan: int(satir[sutun]) for sutun, alan in IBB_SUTUNLARI.items()}),
+            nufus=int(r["Nüfus"]),
+            kaynaklar=[IBB_KAYNAK, TUIK_KAYNAK],
+            ibbKaydi=IbbKaydi(ilce=satir["ilce_adi"], mahalle=satir["mahalle_adi"], uavtKodu=uavt),
+            uyari=UYARI,
+        )
+
+    for liste in ilce_mahalleleri.values():
+        liste.sort(key=lambda m: tr_sirala(m.ad))
+
+    return Veri(ilceler, mahalleler, ilce_mahalleleri, riskler, eslesmeyen)

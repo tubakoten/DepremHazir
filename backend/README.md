@@ -1,0 +1,78 @@
+# DepremHazır İstanbul — Backend (FastAPI)
+
+İlk sürüm: veritabanı yok. `data/raw/` içindeki İBB ve TÜİK CSV'leri açılışta belleğe okunur
+(PostGIS'e geçince `veri.py` değişecek, uçlar aynı kalacak).
+
+## Çalıştırma
+
+Gereken: Python 3.10+
+
+```bash
+cd backend
+python3 -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+```
+
+- Belgeler ve deneme ekranı: http://localhost:8000/docs
+- Açılışta terminalde şu satır görünmeli:
+  `Veri yüklendi: 39 ilçe, 961 mahalle, 950 mahallede İBB senaryo verisi var.`
+
+`--host 0.0.0.0` telefonun bilgisayara bağlanabilmesi için gerekli. macOS "Python'un gelen
+bağlantıları kabul etmesine izin verilsin mi?" diye sorarsa **İzin Ver** deyin.
+
+## Testler
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest -q
+```
+
+Testler gerçek veriyi kontrol eder (ör. Kadıköy Acıbadem: geçici barınma 953, nüfus 28.143) ve
+API alan adlarının `mobile/src/data/types.ts` ile **birebir aynı** olduğunu doğrular.
+Birinde alan değiştirirseniz diğerini de değiştirin, yoksa test kırılır.
+
+## Uçlar
+
+| Uç | Döner | Not |
+|---|---|---|
+| `GET /` | sağlık + sayılar | |
+| `GET /ilceler` | `Ilce[]` (39) | `pilot: true` → Kadıköy, Maltepe |
+| `GET /ilceler/{ilceId}/mahalleler` | `Mahalle[]` | ör. `/ilceler/kadikoy/mahalleler` |
+| `GET /mahalleler/{mahalleId}` | `Mahalle` | ör. `kadikoy-acibadem` |
+| `GET /mahalleler/{mahalleId}/risk` | `MahalleRisk` | eşleşmeyen 11 mahallede 404 + açıklama |
+
+Kimlikler (`id`) Türkçe karakterleri sadeleştirilmiş adlardır: `kadikoy`, `kadikoy-acibadem`,
+`maltepe-kucukyali-merkez`. Mobil sahte veriyle aynı kimlikleri kullanır.
+
+## Veri kuralları
+
+`data/raw/VERI_KONTROL_RAPORU.md` ile aynıdır:
+
+- **Mahalle listesi ve adları TÜİK 2025'ten** gelir (961 mahalle, güncel idari adlar).
+  İBB'deki eski etiket `ibbKaydi` alanında ayrıca döner (ör. `EYÜP / AKŞEMSETTİN`).
+- **İBB 2020 senaryo değerleri yalnızca tam UAVT eşleşmesiyle** bağlanır (950 mahalle).
+  Değerler ham hâliyle döner, değiştirilmez.
+- UAVT'si farklı olup sadece adla eşleşen 8 kayıt (Beykoz, Silivri, Şile köyleri) **bağlanmaz**;
+  rapor bunların hasar ataması için kullanılmamasını söylüyor. TÜİK'e yeni giren 3 mahalle
+  (15 Temmuz, 5.Levent, Finanskent) İBB'de yok. Bu 11 mahallede risk ucu 404 döner.
+- `riskPuani` ve `riskSinifi` **null**: puanlama yöntemi henüz belgelenmedi.
+- Koordinatlar resmi değildir: `data/manual/yaklasik_konumlar.json` elle girilmiş yaklaşık ilçe
+  merkezleri ve yalnızca pilot ilçe mahalle merkezleri içerir. Diğer mahallelerde `merkez: null`.
+  Mahalle sınırları (OSM) gelince bu dosya kaldırılacak.
+
+## Mobil uygulamayı bu backend'e bağlamak
+
+1. Bilgisayarın yerel IP'sini bulun: `ipconfig getifaddr en0` (ör. `192.168.1.34`).
+2. `mobile/.env` dosyası (`.env.example`'dan kopyalayın):
+   ```
+   EXPO_PUBLIC_DATA_SOURCE=api
+   EXPO_PUBLIC_API_URL=http://192.168.1.34:8000
+   ```
+3. `cd mobile && npx expo start -c` (`-c` şart; `.env` değişince önbellek temizlenmeli).
+4. Telefon ve bilgisayar aynı Wi-Fi'da olmalı. Telefonun tarayıcısında
+   `http://192.168.1.34:8000/` açılıyorsa bağlantı tamamdır.
+
+API modunda konum ve risk sunucudan gelir. Toplanma alanı, hane çıkarma ve asistan uçları henüz
+yazılmadı; onlar sahte veride kalır (`mobile/src/data/repositories.ts` → `API_HAZIR`).
