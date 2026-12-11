@@ -10,13 +10,20 @@ import { cantaKalemleri, planOzeti, type AdimId } from '@/lib/plan';
 
 export type Kullanici = { adSoyad: string; eposta: string };
 
+/** Kontrol ekranına taşınan, henüz onaylanmamış hane profili */
+export type HaneTaslagi = {
+  profil: HouseholdProfile;
+  uyarilar: string[];
+  /** 'model': metinden çıkarıldı · 'form': yapay zekâ olmadan elle doldurulacak */
+  kaynak: 'model' | 'form';
+};
+
 type State = {
   kullanici: Kullanici | null;
   ilce: Ilce | null;
   mahalle: Mahalle | null;
   household: HouseholdProfile | null;
-  /** Kontrol ekranına taşınan, henüz onaylanmamış profil */
-  taslakHousehold: HouseholdProfile | null;
+  taslakHane: HaneTaslagi | null;
   kurulumTamam: boolean;
   cantaIsaretli: Record<string, boolean>;
   bulusmaNoktasi: ToplanmaAlani | null;
@@ -28,7 +35,7 @@ const BASLANGIC: State = {
   ilce: null,
   mahalle: null,
   household: null,
-  taslakHousehold: null,
+  taslakHane: null,
   kurulumTamam: false,
   cantaIsaretli: {},
   bulusmaNoktasi: null,
@@ -62,8 +69,8 @@ function useAppStateValue() {
           // mahalle değişince eski buluşma noktası geçersiz
           bulusmaNoktasi: p.mahalle?.id === mahalle.id ? p.bulusmaNoktasi : null,
         })),
-      taslakKaydet: (h: HouseholdProfile) => set((p) => ({ ...p, taslakHousehold: h })),
-      haneOnayla: (h: HouseholdProfile) => set((p) => ({ ...p, household: h, taslakHousehold: null })),
+      taslakKaydet: (t: HaneTaslagi) => set((p) => ({ ...p, taslakHane: t })),
+      haneOnayla: (h: HouseholdProfile) => set((p) => ({ ...p, household: h, taslakHane: null })),
       kurulumuBitir: () => set((p) => ({ ...p, kurulumTamam: true })),
       cantaToggle: (id: string) =>
         set((p) => ({ ...p, cantaIsaretli: { ...p.cantaIsaretli, [id]: !p.cantaIsaretli[id] } })),

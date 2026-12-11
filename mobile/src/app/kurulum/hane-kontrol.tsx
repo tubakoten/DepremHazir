@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Redirect, router, useLocalSearchParams, type Href } from 'expo-router';
+import { Feather } from '@expo/vector-icons';
 import { AppHeader, AppText, Badge, Button, Card, Screen, StepProgress } from '@/components';
 import type { HouseholdBooleanField, HouseholdProfile, PetType } from '@/data/types';
 import { eksikAlanSayisi, HANE_SORULARI, PET_ETIKET } from '@/lib/hane';
@@ -10,14 +11,17 @@ import { colors, radius, spacing } from '@/theme';
 /**
  * 2/3 · Hane kontrolü (Figma'da yok — çıkarılan bilgiyi kullanıcıya onaylatma adımı).
  * Şema ilkesi: null alan = "bilinmiyor" → burada sorulur. Kullanıcı "Emin değilim" derse null kalır.
+ * kaynak === 'form' ise yapay zekâ kullanılmadı; tüm alanlar boş gelir, kullanıcı doldurur.
  */
 export default function HaneKontrol() {
   const { donus } = useLocalSearchParams<{ donus?: string }>();
   const app = useApp();
-  const [p, setP] = useState<HouseholdProfile | null>(app.taslakHousehold);
+  const taslak = app.taslakHane;
+  const [p, setP] = useState<HouseholdProfile | null>(taslak?.profil ?? null);
 
-  if (!p) return <Redirect href="/kurulum/hane" />;
+  if (!p || !taslak) return <Redirect href="/kurulum/hane" />;
 
+  const formMu = taslak.kaynak === 'form';
   const eksik = eksikAlanSayisi(p);
   const setAlan = (alan: HouseholdBooleanField, v: boolean | null) => setP({ ...p, [alan]: v });
 
@@ -33,25 +37,39 @@ export default function HaneKontrol() {
     else router.push('/kurulum/ozet');
   };
 
-  // Önce sorulması gerekenler (null), sonra metinden bulunanlar
-  const sirali = [...HANE_SORULARI].sort((a, b) => Number(p[a.alan] !== null) - Number(p[b.alan] !== null));
+  // Model kullanıldıysa: önce sorulması gerekenler (null), sonra metinden bulunanlar
+  const sirali = formMu
+    ? HANE_SORULARI
+    : [...HANE_SORULARI].sort((a, b) => Number(p[a.alan] !== null) - Number(p[b.alan] !== null));
 
   return (
     <Screen footer={<Button title="Bilgileri onayla" arrow onPress={onayla} />}>
       <AppHeader back />
-      {!donus && <StepProgress step={2} label="Hane · Kontrol" />}
+      {!donus && <StepProgress step={2} label={formMu ? 'Hane · Form' : 'Hane · Kontrol'} />}
 
-      <AppText variant="h2">Doğru anlamış mıyız?</AppText>
+      <AppText variant="h2">{formMu ? 'Hanenizi tanıyalım.' : 'Doğru anlamış mıyız?'}</AppText>
       <AppText variant="body" color={colors.textMuted} style={{ marginTop: spacing.xs, marginBottom: spacing.lg }}>
-        Metninizden çıkardıklarımızı kontrol edin.{' '}
-        {eksik > 0
-          ? `${eksik} konu metinde geçmiyor; planınızın eksik kalmaması için yanıtlayın.`
-          : 'Gerekirse düzeltin.'}
+        {formMu
+          ? 'Soruları yanıtlayın. Emin olmadığınız soruyu "Emin değilim" olarak bırakabilirsiniz.'
+          : `Metninizden çıkardıklarımızı kontrol edin. ${
+              eksik > 0
+                ? `${eksik} konu metinde geçmiyor; planınızın eksik kalmaması için yanıtlayın.`
+                : 'Gerekirse düzeltin.'
+            }`}
       </AppText>
+
+      {taslak.uyarilar.map((u) => (
+        <Card key={u} tone="info" style={styles.uyari}>
+          <Feather name="alert-circle" size={18} color={colors.warning} />
+          <AppText variant="bodySm" style={{ flex: 1, marginLeft: spacing.xs }}>
+            {u}
+          </AppText>
+        </Card>
+      ))}
 
       {/* Kişi sayısı */}
       <Card style={styles.block}>
-        <Header label="Evde sürekli yaşayan kişi sayısı" bilinmiyor={p.household_size === null} />
+        <Header label="Evde sürekli yaşayan kişi sayısı" bilinmiyor={p.household_size === null} formMu={formMu} />
         <View style={styles.chips}>
           {[1, 2, 3, 4, 5, 6].map((n) => (
             <Chip
@@ -69,7 +87,7 @@ export default function HaneKontrol() {
         const v = p[s.alan];
         return (
           <Card key={s.alan} style={styles.block}>
-            <Header label={v === null ? s.soru : s.etiket} bilinmiyor={v === null} />
+            <Header label={v === null || formMu ? s.soru : s.etiket} bilinmiyor={v === null} formMu={formMu} />
             <View style={styles.chips}>
               <Chip label="Evet" secili={v === true} onPress={() => setAlan(s.alan, true)} />
               <Chip label="Hayır" secili={v === false} onPress={() => setAlan(s.alan, false)} />
@@ -81,7 +99,7 @@ export default function HaneKontrol() {
 
       {/* Evcil hayvan */}
       <Card style={styles.block}>
-        <Header label="Evcil hayvan" bilinmiyor={p.pets === null} />
+        <Header label="Evcil hayvan" bilinmiyor={p.pets === null} formMu={formMu} />
         <View style={styles.chips}>
           {(Object.keys(PET_ETIKET) as PetType[]).map((pet) => (
             <Chip key={pet} label={PET_ETIKET[pet]} secili={!!p.pets?.includes(pet)} onPress={() => togglePet(pet)} />
@@ -92,7 +110,7 @@ export default function HaneKontrol() {
 
       {/* Kat */}
       <Card style={styles.block}>
-        <Header label="Oturduğunuz kat" bilinmiyor={p.floor === null} />
+        <Header label="Oturduğunuz kat" bilinmiyor={p.floor === null} formMu={formMu} />
         <View style={styles.chips}>
           {[
             { l: 'Zemin', v: 0 },
@@ -120,13 +138,14 @@ function katGrubu(f: number) {
   return 8;
 }
 
-function Header({ label, bilinmiyor }: { label: string; bilinmiyor: boolean }) {
+function Header({ label, bilinmiyor, formMu }: { label: string; bilinmiyor: boolean; formMu: boolean }) {
   return (
     <View style={styles.header}>
       <AppText variant="label" style={{ flex: 1 }}>
         {label}
       </AppText>
-      {bilinmiyor ? <Badge label="Sorulacak" /> : <Badge label="Metinden" tone="white" />}
+      {/* Form modunda rozet yok: hepsi kullanıcıdan gelecek */}
+      {!formMu && (bilinmiyor ? <Badge label="Sorulacak" /> : <Badge label="Metinden" tone="white" />)}
     </View>
   );
 }
@@ -158,6 +177,7 @@ function Chip({
 
 const styles = StyleSheet.create({
   block: { marginBottom: spacing.sm, padding: spacing.md },
+  uyari: { flexDirection: 'row', alignItems: 'flex-start', marginBottom: spacing.sm, padding: spacing.md },
   header: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs, marginBottom: spacing.sm },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs },
   chip: {

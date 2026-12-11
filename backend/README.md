@@ -1,7 +1,8 @@
 # DepremHazır İstanbul — Backend (FastAPI)
 
 İlk sürüm: veritabanı yok. `data/raw/` içindeki İBB ve TÜİK CSV'leri açılışta belleğe okunur
-(PostGIS'e geçince `veri.py` değişecek, uçlar aynı kalacak).
+(PostGIS'e geçince `veri.py` değişecek, uçlar aynı kalacak). Hane profili çıkarma `llm/extract.py`'yi
+(hibrit v3) olduğu gibi çağırır.
 
 ## Çalıştırma
 
@@ -16,8 +17,20 @@ uvicorn main:app --host 0.0.0.0 --port 8000 --reload
 ```
 
 - Belgeler ve deneme ekranı: http://localhost:8000/docs
-- Açılışta terminalde şu satır görünmeli:
+- Açılışta terminalde şu satırlar görünmeli:
   `Veri yüklendi: 39 ilçe, 961 mahalle, 950 mahallede İBB senaryo verisi var.`
+  `Ollama hazır: qwen2.5:3b belleğe yüklendi.` (Ollama kapalıysa uyarı yazar; diğer uçlar yine çalışır)
+
+### Ollama (yalnızca hane profili ucu için)
+
+```bash
+ollama pull qwen2.5:3b      # bir kez
+ollama serve                # Ollama uygulaması açıksa gerekmez
+```
+
+Backend açılışta modeli arka planda belleğe yükler (ilk istek 20 sn sınırına takılmasın).
+Ayarlar (isteğe bağlı ortam değişkenleri): `DEPREMHAZIR_MODEL` (varsayılan `qwen2.5:3b`),
+`DEPREMHAZIR_LLM_TIMEOUT` (varsayılan 20 sn), `OLLAMA_URL` (varsayılan `http://localhost:11434`).
 
 `--host 0.0.0.0` telefonun bilgisayara bağlanabilmesi için gerekli. macOS "Python'un gelen
 bağlantıları kabul etmesine izin verilsin mi?" diye sorarsa **İzin Ver** deyin.
@@ -31,6 +44,8 @@ python -m pytest -q
 
 Testler gerçek veriyi kontrol eder (ör. Kadıköy Acıbadem: geçici barınma 953, nüfus 28.143) ve
 API alan adlarının `mobile/src/data/types.ts` ile **birebir aynı** olduğunu doğrular.
+Hane testleri Ollama'yı çalıştırmaz (cevabı taklit eder) ama `extract.py`'nin gerçek hibrit kodundan geçer;
+Ollama kapalı / zaman aşımı / bozuk çıktı durumlarını da dener.
 Birinde alan değiştirirseniz diğerini de değiştirin, yoksa test kırılır.
 
 ## Uçlar
@@ -42,6 +57,10 @@ Birinde alan değiştirirseniz diğerini de değiştirin, yoksa test kırılır.
 | `GET /ilceler/{ilceId}/mahalleler` | `Mahalle[]` | ör. `/ilceler/kadikoy/mahalleler` |
 | `GET /mahalleler/{mahalleId}` | `Mahalle` | ör. `kadikoy-acibadem` |
 | `GET /mahalleler/{mahalleId}/risk` | `MahalleRisk` | eşleşmeyen 11 mahallede 404 + açıklama |
+| `POST /hane/cikar` `{"metin": "..."}` | `HaneCikarimSonucu` | profil + `eksikAlanlar` + `uyarilar`; Ollama kapalı/yavaş → 503, bozuk çıktı → 502 |
+
+**Gizlilik:** Hane metni sağlık bilgisi içerebilir (KVKK özel nitelikli veri). Backend metni loglamaz,
+diske yazmaz; yalnızca aynı bilgisayardaki Ollama'ya gönderir. Log'da sadece hata türü görünür.
 
 Kimlikler (`id`) Türkçe karakterleri sadeleştirilmiş adlardır: `kadikoy`, `kadikoy-acibadem`,
 `maltepe-kucukyali-merkez`. Mobil sahte veriyle aynı kimlikleri kullanır.
@@ -74,5 +93,6 @@ Kimlikler (`id`) Türkçe karakterleri sadeleştirilmiş adlardır: `kadikoy`, `
 4. Telefon ve bilgisayar aynı Wi-Fi'da olmalı. Telefonun tarayıcısında
    `http://192.168.1.34:8000/` açılıyorsa bağlantı tamamdır.
 
-API modunda konum ve risk sunucudan gelir. Toplanma alanı, hane çıkarma ve asistan uçları henüz
+API modunda konum, risk ve hane çıkarma sunucudan gelir. Toplanma alanı ve asistan uçları henüz
 yazılmadı; onlar sahte veride kalır (`mobile/src/data/repositories.ts` → `API_HAZIR`).
+Hane çıkarma hata verirse mobilde "Formla doldur" seçeneği çıkar (yapay zekâsız aynı form).

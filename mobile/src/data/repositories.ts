@@ -18,6 +18,7 @@ import { ILCELER, KONUM_KAYNAGI, MAHALLELER } from './mock/konum';
 import { mockRisk, mockToplanmaAlanlari } from './mock/riskVeToplanma';
 import type {
   AsistanCevap,
+  HaneCikarimSonucu,
   HouseholdProfile,
   Ilce,
   Mahalle,
@@ -83,15 +84,20 @@ const apiToplanma: ToplanmaRepository = {
 /* ---------------- Hane profili ---------------- */
 
 export interface HaneRepository {
-  cikar(metin: string): Promise<HouseholdProfile>;
+  cikar(metin: string): Promise<HaneCikarimSonucu>;
 }
 
 const mockHane: HaneRepository = {
-  cikar: (metin) => wait(mockHaneCikar(metin)),
+  cikar: (metin) => {
+    const profil = mockHaneCikar(metin);
+    const eksikAlanlar = (Object.keys(profil) as (keyof HouseholdProfile)[]).filter((k) => profil[k] === null);
+    return wait({ profil, eksikAlanlar, uyarilar: [], sureSn: 0, model: 'demo-kurallar' });
+  },
 };
 
 const apiHane: HaneRepository = {
-  cikar: (metin) => http.post<HouseholdProfile>('/hane/cikar', { metin }),
+  // Backend Ollama'yı 20 sn bekliyor; ağ payıyla 25 sn
+  cikar: (metin) => http.post<HaneCikarimSonucu>('/hane/cikar', { metin }, 25000),
 };
 
 /* ---------------- Asistan ---------------- */
@@ -119,7 +125,7 @@ const API_HAZIR = {
   konum: true, // GET /ilceler, /ilceler/{id}/mahalleler, /mahalleler/{id}   (issue #7)
   risk: true, // GET /mahalleler/{id}/risk                                    (issue #7)
   toplanma: false, // GET /mahalleler/{id}/toplanma-alanlari
-  hane: false, // POST /hane/cikar
+  hane: true, // POST /hane/cikar → llm/extract.py (qwen2.5:3b)      (issue #12)
   asistan: false, // POST /asistan/sor
 } as const;
 

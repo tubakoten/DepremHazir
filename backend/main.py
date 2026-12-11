@@ -12,8 +12,9 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
+import hane
 import veri
-from modeller import Ilce, Mahalle, MahalleRisk, Saglik
+from modeller import HaneCikarimSonucu, HaneCikarIstek, Ilce, Mahalle, MahalleRisk, Saglik
 
 log = logging.getLogger("uvicorn.error")
 DB: veri.Veri
@@ -31,18 +32,19 @@ async def lifespan(_: FastAPI):
     )
     if DB.eslesmeyen:
         log.info("UAVT ile İBB'ye bağlanamayan %d mahalle: %s", len(DB.eslesmeyen), "; ".join(DB.eslesmeyen))
+    hane.modeli_isit()
     yield
 
 
 app = FastAPI(
     title="DepremHazır İstanbul API",
     version="0.1.0",
-    description="İlçe, mahalle ve İBB 2020 deprem senaryosu verileri. Alan adları mobile/src/data/types.ts ile aynıdır.",
+    description="İlçe, mahalle, İBB 2020 deprem senaryosu ve hane profili çıkarma. Alan adları mobile/src/data/types.ts ile aynıdır.",
     lifespan=lifespan,
 )
 
 # Geliştirme için her yerden erişime açık. Yayına çıkarken kısıtlanmalı.
-app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["GET"], allow_headers=["*"])
+app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["GET", "POST"], allow_headers=["*"])
 
 
 def _mahalle(mahalle_id: str) -> Mahalle:
@@ -90,3 +92,17 @@ def mahalle_riski(mahalleId: str):
             detail=f"{m.ad} için İBB 2020 senaryo kaydı UAVT koduyla eşleşmedi; senaryo verisi gösterilemiyor.",
         )
     return r
+
+
+@app.post(
+    "/hane/cikar",
+    response_model=HaneCikarimSonucu,
+    tags=["hane"],
+    responses={502: {"description": "Model geçersiz çıktı verdi"}, 503: {"description": "Ollama kapalı / zaman aşımı"}},
+)
+def hane_cikar(istek: HaneCikarIstek):
+    # Senkron "def": FastAPI bunu ayrı iş parçacığında çalıştırır, Ollama beklerken diğer istekler engellenmez.
+    try:
+        return hane.cikar(istek.metin)
+    except hane.HaneHatasi as e:
+        raise HTTPException(e.status, detail=e.mesaj) from None

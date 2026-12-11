@@ -9,6 +9,8 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
+PetType = Literal["cat", "dog", "bird", "fish", "other"]
+
 
 class Coordinate(BaseModel):
     latitude: float
@@ -73,6 +75,37 @@ class MahalleRisk(BaseModel):
     ibbKaydi: IbbKaydi
     uyari: str
     demo: bool = False
+
+
+class HouseholdProfile(BaseModel):
+    """llm/household_profile.schema.json (v2). null = metinde geçmiyor → uygulama sorar."""
+
+    household_size: int | None
+    has_infant: bool | None
+    has_child: bool | None
+    has_elderly: bool | None
+    has_occasional_members: bool | None
+    pregnant: bool | None
+    mobility_impaired: bool | None
+    sensory_impaired: bool | None
+    other_special_needs: bool | None
+    takes_medication: bool | None
+    power_or_treatment_dependent: bool | None
+    special_diet: bool | None
+    pets: list[PetType] | None
+    floor: int | None
+
+
+class HaneCikarIstek(BaseModel):
+    metin: str = Field(min_length=5, max_length=1000, description="Kullanıcının kendi cümleleriyle hane anlatımı")
+
+
+class HaneCikarimSonucu(BaseModel):
+    profil: HouseholdProfile
+    eksikAlanlar: list[str] = Field(description="null kalan alanlar → kullanıcıya sorulacak")
+    uyarilar: list[str] = Field(description="Kullanıcıya gösterilecek tutarlılık uyarıları")
+    sureSn: float
+    model: str
 
 
 class Saglik(BaseModel):

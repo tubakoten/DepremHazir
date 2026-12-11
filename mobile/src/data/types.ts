@@ -103,6 +103,17 @@ export type HouseholdBooleanField = {
   [K in keyof HouseholdProfile]: HouseholdProfile[K] extends boolean | null ? K : never;
 }[keyof HouseholdProfile];
 
+/** POST /hane/cikar cevabı (backend → llm/extract.py, hibrit v3). */
+export type HaneCikarimSonucu = {
+  profil: HouseholdProfile;
+  /** null kalan alanlar → kontrol ekranında "Sorulacak" */
+  eksikAlanlar: (keyof HouseholdProfile)[];
+  /** Kullanıcıya gösterilecek tutarlılık uyarıları (ör. tek kişilik hanede bebek) */
+  uyarilar: string[];
+  sureSn: number;
+  model: string;
+};
+
 /* ---------- Asistan ---------- */
 
 export type AsistanCevap = {
