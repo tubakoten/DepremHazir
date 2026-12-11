@@ -64,8 +64,24 @@ def test_kadikoy_acibadem_gercek_ibb_sayilari(client):
         "geciciBarinma": 953,
     }
     assert r["nufus"] == 28143  # TÜİK 2025
-    assert r["riskPuani"] is None and r["riskSinifi"] is None
-    assert r["demo"] is False and r["uyari"]
+    # data/scripts/risk_score.py --ornek Kadıköy Acıbadem → 49.96, sınıf 3 (belgeler/risk_yontemi.md'deki elle hesap)
+    assert r["riskPuani"] == 49.96 and r["riskSinifi"] == 3
+    assert r["demo"] is False and "gece" in r["uyari"]
+    assert any("risk yöntemi" in k["ad"] for k in r["kaynaklar"])
+
+
+def test_risk_siniflari_beste_bir(client):
+    import veri
+
+    siniflar = [r.riskSinifi for r in veri.yukle().riskler.values()]
+    assert len(siniflar) == 950 and None not in siniflar
+    assert {s: siniflar.count(s) for s in range(1, 6)} == {1: 190, 2: 190, 3: 190, 4: 190, 5: 190}
+
+
+def test_dusuk_nufus_uyarisi(client):
+    # Fatih / Tahtakale: 13 kişi → oranlar küçük sayılara dayanıyor
+    r = client.get("/mahalleler/fatih-tahtakale/risk").json()
+    assert "az kişi yaşadığı" in r["uyari"]
 
 
 def test_ad_farki_olan_kayit(client):

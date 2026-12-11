@@ -1,0 +1,2 @@
+# data/scripts/ için (backend bunlara ihtiyaç duymaz)
+pandas>=2.0

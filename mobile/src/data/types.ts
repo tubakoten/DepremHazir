@@ -35,7 +35,7 @@ export type RiskSinifi = 1 | 2 | 3 | 4 | 5;
 export type MahalleRisk = {
   mahalleId: string;
   uavtKodu: string | null;
-  /** Yöntem belgelenene kadar null; backend hesaplayacak. */
+  /** 0–100, göreli (belgeler/risk_yontemi.md). data/processed/mahalle_risk.csv yoksa null. */
   riskPuani: number | null;
   riskSinifi: RiskSinifi | null;
   /** İBB ham değerleri, değiştirilmeden. */
@@ -51,6 +51,7 @@ export type MahalleRisk = {
     dogalgazBoruHasari: number;
     icmeSuyuBoruHasari: number;
     atikSuBoruHasari: number;
+    /** Birim HANE (ilçe kitapçıklarıyla doğrulandı; İBB hane başına 3 kişi kabul ediyor). */
     geciciBarinma: number;
   };
   nufus: number | null; // TÜİK 2025, yalnızca tam UAVT eşleşmesiyle

@@ -1,0 +1,951 @@
+﻿ilce;mahalle;uavt;nufus;risk_puani;risk_sinifi;risk_etiketi;dusuk_nufus;g_can_guvenligi;g_barinma;g_yapi_hasari;yontem
+Adalar;Burgazada;40139;1713;98.32;5;Çok yüksek;False;8.1728;232.3409;0.2354;v1
+Adalar;Heybeliada;40142;4661;98.0;5;Çok yüksek;False;9.8691;163.6988;0.2527;v1
+Adalar;Kınalıada;40143;2044;94.42;5;Çok yüksek;False;3.9139;205.4795;0.203;v1
+Adalar;Maden;40140;5005;97.4;5;Çok yüksek;False;7.992;169.2308;0.2344;v1
+Adalar;Nizam;40141;4066;97.02;5;Çok yüksek;False;7.1323;168.9621;0.2448;v1
+Arnavutköy;Adnan Menderes;40490;4728;24.33;2;Düşük;False;0.0;18.824;0.0488;v1
+Arnavutköy;Anadolu;99359;49342;13.35;1;Çok düşük;False;0.0;13.3558;0.0304;v1
+Arnavutköy;Arnavutköy Merkez;40478;23571;11.6;1;Çok düşük;False;0.0;11.582;0.0272;v1
+Arnavutköy;Atatürk;40482;11063;19.98;1;Çok düşük;False;0.0;18.8918;0.0378;v1
+Arnavutköy;Baklalı;191981;873;35.63;2;Düşük;True;0.0;29.7824;0.0638;v1
+Arnavutköy;Balaban;191983;454;14.82;1;Çok düşük;True;0.0;15.4185;0.0303;v1
+Arnavutköy;Bolluca;40487;8496;21.56;1;Çok düşük;False;0.0;20.8333;0.0393;v1
+Arnavutköy;Boyalık;191985;856;32.09;2;Düşük;True;0.0;28.0374;0.0562;v1
+Arnavutköy;Boğazköy İstiklal;40483;13133;22.63;1;Çok düşük;False;0.0;18.7314;0.0444;v1
+Arnavutköy;Deliklikaya;40910;8983;23.37;1;Çok düşük;False;0.0;19.2586;0.0449;v1
+Arnavutköy;Dursunköy;40911;470;46.63;3;Orta;True;0.0;46.8085;0.087;v1
+Arnavutköy;Durusu;40915;743;25.74;2;Düşük;True;0.0;21.5343;0.0476;v1
+Arnavutköy;Fatih;40495;3995;23.84;2;Düşük;False;0.0;12.766;0.0588;v1
+Arnavutköy;Hacımaşlı;191975;693;29.96;2;Düşük;True;0.0;28.86;0.05;v1
+Arnavutköy;Hadımköy;40913;27984;13.42;1;Çok düşük;False;0.0;13.8293;0.0292;v1
+Arnavutköy;Haraççı;40489;12042;21.11;1;Çok düşük;False;0.0;17.3559;0.0429;v1
+Arnavutköy;Hastane;40912;11483;14.63;1;Çok düşük;False;0.0;12.8886;0.0352;v1
+Arnavutköy;Hicret;40486;4454;19.35;1;Çok düşük;False;0.0;20.4311;0.0341;v1
+Arnavutköy;Karaburun;191987;2018;13.44;1;Çok düşük;False;0.0;16.8484;0.0204;v1
+Arnavutköy;Karlıbayır;40488;11576;20.32;1;Çok düşük;False;0.0;16.2405;0.0428;v1
+Arnavutköy;Mareşal Fevzi Çakmak;40493;7423;16.58;1;Çok düşük;False;0.0;15.4924;0.0354;v1
+Arnavutköy;Mavigöl;40485;10633;14.61;1;Çok düşük;False;0.0;13.7308;0.034;v1
+Arnavutköy;Mehmet Akif Ersoy;40491;8132;22.16;1;Çok düşük;False;0.0;16.2322;0.0481;v1
+Arnavutköy;Mustafa Kemal Paşa;99358;18855;15.23;1;Çok düşük;False;0.0;13.4712;0.036;v1
+Arnavutköy;Nenehatun;99357;11868;15.95;1;Çok düşük;False;0.0;15.1668;0.0347;v1
+Arnavutköy;Sazlıbosna;40907;1096;35.16;2;Düşük;False;0.0;41.9708;0.0505;v1
+Arnavutköy;Tayakadın;191977;3688;33.18;2;Düşük;False;0.0;24.9458;0.0641;v1
+Arnavutköy;Taşoluk;40492;12382;15.25;1;Çok düşük;False;0.0;9.6915;0.0405;v1
+Arnavutköy;Terkos;40914;933;31.49;2;Düşük;True;0.0;23.5798;0.061;v1
+Arnavutköy;Yassıören;191989;1057;9.04;1;Çok düşük;False;0.0;10.4068;0.0185;v1
+Arnavutköy;Yavuz Selim;40480;13655;21.77;1;Çok düşük;False;0.0;18.3083;0.0431;v1
+Arnavutköy;Yeniköy;191979;1585;23.79;1;Çok düşük;False;0.0;27.1293;0.0361;v1
+Arnavutköy;Yeşilbayır;40908;631;35.96;2;Düşük;True;0.0;45.9588;0.0495;v1
+Arnavutköy;Yunus Emre;40484;20759;18.4;1;Çok düşük;False;0.0;19.4133;0.0321;v1
+Arnavutköy;Çilingir;40494;1174;33.32;2;Düşük;False;0.0;32.368;0.0545;v1
+Arnavutköy;Ömerli;40906;7619;26.09;2;Düşük;False;0.0;24.8064;0.0442;v1
+Arnavutköy;İmrahor;40481;12184;29.47;2;Düşük;False;0.0;24.7045;0.0539;v1
+Arnavutköy;İslambey;40479;27838;15.49;1;Çok düşük;False;0.0;14.1892;0.0352;v1
+Ataşehir;Atatürk;99749;33451;31.74;2;Düşük;False;0.0598;21.1055;0.0468;v1
+Ataşehir;Aşıkveysel;98687;12389;51.44;3;Orta;False;0.565;37.5333;0.0588;v1
+Ataşehir;Barbaros;40527;30487;58.81;4;Yüksek;False;0.656;42.0179;0.079;v1
+Ataşehir;Esatpaşa;40793;32949;29.26;2;Düşük;False;0.1214;18.1493;0.0426;v1
+Ataşehir;Ferhatpaşa;40577;20310;30.86;2;Düşük;False;0.0;38.6017;0.042;v1
+Ataşehir;Fetih;40795;11476;23.75;1;Çok düşük;False;0.0871;17.6891;0.0303;v1
+Ataşehir;Kayışdağı;40533;41203;46.77;3;Orta;False;0.2184;46.8412;0.0517;v1
+Ataşehir;Küçükbakkalköy;40531;29413;57.16;4;Yüksek;False;0.578;43.6542;0.0715;v1
+Ataşehir;Mevlana;99516;17403;30.54;2;Düşük;False;0.1149;27.0068;0.0345;v1
+Ataşehir;Mimar Sinan;99519;9591;41.44;3;Orta;False;0.1043;38.5778;0.0502;v1
+Ataşehir;Mustafa Kemal;40740;13509;58.46;4;Yüksek;False;0.7402;47.5979;0.0684;v1
+Ataşehir;Yeni Çamlıca;40746;12583;51.79;3;Orta;False;0.3179;50.0676;0.058;v1
+Ataşehir;Yenisahra;40526;9361;74.49;4;Yüksek;False;2.0297;71.6804;0.1015;v1
+Ataşehir;Yenişehir;99517;10958;8.93;1;Çok düşük;False;0.0;12.2285;0.0119;v1
+Ataşehir;Örnek;40816;27070;48.49;3;Orta;False;0.4064;35.6853;0.0585;v1
+Ataşehir;İnönü;40534;30860;30.91;2;Düşük;False;0.0648;25.1134;0.0398;v1
+Ataşehir;İçerenköy;40530;69112;49.3;3;Orta;False;0.3907;40.3982;0.0568;v1
+Avcılar;Ambarlı;40146;32888;83.51;5;Çok yüksek;False;3.1014;112.4726;0.1136;v1
+Avcılar;Cihangir;40148;60632;77.47;5;Çok yüksek;False;2.1936;90.1174;0.0998;v1
+Avcılar;Denizköşkler;40147;39439;81.82;5;Çok yüksek;False;2.8652;103.603;0.1118;v1
+Avcılar;Firuzköy;40152;24099;71.68;4;Yüksek;False;1.0374;86.0202;0.0914;v1
+Avcılar;Gümüşpala;40151;36857;80.67;5;Çok yüksek;False;2.6318;103.9965;0.1061;v1
+Avcılar;Merkez;40145;26592;79.47;5;Çok yüksek;False;2.5196;103.4522;0.1006;v1
+Avcılar;Mustafa Kemalpaşa;40150;45252;71.82;4;Yüksek;False;1.5911;85.3664;0.083;v1
+Avcılar;Tahtakale;40154;68599;40.21;3;Orta;False;0.0583;32.7556;0.055;v1
+Avcılar;Yeşilkent;40153;74003;65.61;4;Yüksek;False;0.8513;71.7268;0.0799;v1
+Avcılar;Üniversite;40149;32302;64.63;4;Yüksek;False;0.8668;50.0588;0.0913;v1
+Bahçelievler;Bahçelievler;40177;56928;88.95;5;Çok yüksek;False;4.9888;108.7865;0.1553;v1
+Bahçelievler;Cumhuriyet;40181;37961;83.47;5;Çok yüksek;False;3.9514;105.0815;0.1139;v1
+Bahçelievler;Fevzi Çakmak;40185;22087;88.81;5;Çok yüksek;False;4.7992;128.9446;0.1265;v1
+Bahçelievler;Hürriyet;40187;42183;86.39;5;Çok yüksek;False;4.6701;116.3028;0.1193;v1
+Bahçelievler;Kocasinan Merkez;40182;69725;82.28;5;Çok yüksek;False;3.313;99.9498;0.1156;v1
+Bahçelievler;Siyavuşpaşa;40179;53704;90.35;5;Çok yüksek;False;6.2751;126.2662;0.138;v1
+Bahçelievler;Soğanlı;40180;61359;85.09;5;Çok yüksek;False;4.7263;111.6381;0.1114;v1
+Bahçelievler;Yenibosna Merkez;40183;36301;84.91;5;Çok yüksek;False;3.0853;98.8403;0.1489;v1
+Bahçelievler;Zafer;40186;76701;85.93;5;Çok yüksek;False;4.2503;118.3166;0.1167;v1
+Bahçelievler;Çobançeşme;40184;30107;87.02;5;Çok yüksek;False;4.2183;114.1595;0.1329;v1
+Bahçelievler;Şirinevler;40178;51979;91.51;5;Çok yüksek;False;6.772;126.2625;0.1522;v1
+Bakırköy;Ataköy 1. Kısım;40202;1550;96.63;5;Çok yüksek;False;11.6129;131.6129;0.2222;v1
+Bakırköy;Ataköy 2-5-6. Kısım;40194;14158;94.91;5;Çok yüksek;False;7.3457;124.3113;0.2376;v1
+Bakırköy;Ataköy 3-4-11. Kısım;40201;7685;97.02;5;Çok yüksek;False;8.5882;147.1698;0.2264;v1
+Bakırköy;Ataköy 7-8-9-10. Kısım;40196;25967;84.42;5;Çok yüksek;False;3.697;91.3082;0.1425;v1
+Bakırköy;Basınköy;40200;5789;99.12;5;Çok yüksek;False;14.1648;192.4339;0.2969;v1
+Bakırköy;Cevizlik;40192;5074;95.02;5;Çok yüksek;False;8.8687;130.6661;0.1818;v1
+Bakırköy;Kartaltepe;40197;34375;94.42;5;Çok yüksek;False;7.4182;129.7455;0.1823;v1
+Bakırköy;Osmaniye;40188;22271;92.18;5;Çok yüksek;False;6.0168;124.1974;0.1728;v1
+Bakırköy;Sakızağacı;40191;8550;95.16;5;Çok yüksek;False;7.4854;127.7193;0.2148;v1
+Bakırköy;Yenimahalle;40190;6364;96.77;5;Çok yüksek;False;10.2137;140.4777;0.209;v1
+Bakırköy;Yeşilköy;40189;24813;97.96;5;Çok yüksek;False;10.1963;152.1783;0.2795;v1
+Bakırköy;Yeşilyurt;40195;8257;94.39;5;Çok yüksek;False;6.5399;124.1371;0.2451;v1
+Bakırköy;Zeytinlik;40193;5170;94.32;5;Çok yüksek;False;8.1238;131.1412;0.1721;v1
+Bakırköy;Zuhuratbaba;40198;20191;94.35;5;Çok yüksek;False;7.8748;123.4709;0.1993;v1
+Bakırköy;Şenlikköy;40199;27990;96.63;5;Çok yüksek;False;6.7881;160.1643;0.2414;v1
+Bayrampaşa;Altıntepsi;40207;29996;83.58;5;Çok yüksek;False;3.2338;94.646;0.1343;v1
+Bayrampaşa;Cevatpaşa;40203;18739;71.72;4;Yüksek;False;1.6009;64.7847;0.0984;v1
+Bayrampaşa;Kartaltepe;40211;43635;77.96;5;Çok yüksek;False;2.5667;70.0355;0.1197;v1
+Bayrampaşa;Kocatepe;40212;20553;77.23;5;Çok yüksek;False;2.2868;80.4262;0.1036;v1
+Bayrampaşa;Muratpaşa;40213;33119;88.63;5;Çok yüksek;False;4.7103;102.4789;0.1661;v1
+Bayrampaşa;Orta;40204;15778;87.4;5;Çok yüksek;False;4.2464;100.6465;0.1591;v1
+Bayrampaşa;Terazidere;40206;15437;85.65;5;Çok yüksek;False;3.7572;97.7522;0.1517;v1
+Bayrampaşa;Vatan;40205;9674;87.47;5;Çok yüksek;False;3.9281;108.8485;0.1536;v1
+Bayrampaşa;Yenidoğan;40208;18545;85.65;5;Çok yüksek;False;4.0442;95.1739;0.148;v1
+Bayrampaşa;Yıldırım;40210;52454;73.79;4;Yüksek;False;2.1161;66.401;0.1005;v1
+Bayrampaşa;İsmet Paşa;40209;15048;87.86;5;Çok yüksek;False;4.5853;100.3456;0.1623;v1
+Bağcılar;100. Yıl;40176;44925;32.42;2;Düşük;False;0.2226;27.4457;0.0319;v1
+Bağcılar;15 Temmuz;40169;49634;72.6;4;Yüksek;False;2.1759;65.1972;0.0948;v1
+Bağcılar;Barbaros;40157;19786;88.56;5;Çok yüksek;False;3.9422;133.7309;0.1316;v1
+Bağcılar;Bağlar;40155;17077;89.68;5;Çok yüksek;False;3.045;191.3099;0.1368;v1
+Bağcılar;Demirkapı;40171;54601;70.84;4;Yüksek;False;2.0146;63.0575;0.0903;v1
+Bağcılar;Fatih;40172;39414;64.88;4;Yüksek;False;1.5477;59.1668;0.0708;v1
+Bağcılar;Fevzi Çakmak;40173;32776;72.84;4;Yüksek;False;2.0747;79.1128;0.0847;v1
+Bağcılar;Göztepe;40175;40178;59.96;4;Yüksek;False;0.9956;48.0362;0.0691;v1
+Bağcılar;Güneşli;40168;44175;78.21;5;Çok yüksek;False;2.4901;94.8274;0.0988;v1
+Bağcılar;Hürriyet;40156;24973;86.91;5;Çok yüksek;False;4.0043;112.2012;0.1364;v1
+Bağcılar;Kazım Karabekir;40158;26441;86.18;5;Çok yüksek;False;3.9333;115.7672;0.1265;v1
+Bağcılar;Kemalpaşa;40174;31131;64.56;4;Yüksek;False;1.4776;65.6901;0.0676;v1
+Bağcılar;Kirazlı;40166;39023;81.68;5;Çok yüksek;False;3.0239;105.0406;0.1081;v1
+Bağcılar;Mahmutbey;40170;25535;72.7;4;Yüksek;False;2.428;68.1418;0.0901;v1
+Bağcılar;Merkez;40162;26590;79.82;5;Çok yüksek;False;3.0086;87.3637;0.1064;v1
+Bağcılar;Sancaktepe;40164;18984;78.67;5;Çok yüksek;False;2.8445;85.335;0.102;v1
+Bağcılar;Yavuz Selim;40165;26892;79.05;5;Çok yüksek;False;2.7146;90.4358;0.1026;v1
+Bağcılar;Yenigün;40161;20552;82.35;5;Çok yüksek;False;4.0385;100.6228;0.107;v1
+Bağcılar;Yenimahalle;40167;34524;75.61;4;Yüksek;False;2.1434;81.7113;0.0955;v1
+Bağcılar;Yıldıztepe;40160;35528;88.91;5;Çok yüksek;False;4.8131;122.9171;0.1351;v1
+Bağcılar;Çınar;40163;32526;79.93;5;Çok yüksek;False;3.9046;78.3373;0.1082;v1
+Bağcılar;İnönü;40159;22370;88.56;5;Çok yüksek;False;4.5597;121.502;0.1378;v1
+Başakşehir;Altınşehir;40598;29367;54.28;3;Orta;False;0.4767;32.179;0.0832;v1
+Başakşehir;Bahçeşehir 1. Kısım;40871;37997;39.12;2;Düşük;False;0.0263;30.2919;0.0559;v1
+Başakşehir;Bahçeşehir 2. Kısım;40872;63770;44.35;3;Orta;False;0.3607;25.294;0.0609;v1
+Başakşehir;Başak;40357;71065;19.58;1;Çok düşük;False;0.0141;14.0716;0.03;v1
+Başakşehir;Başakşehir;40581;72735;16.25;1;Çok düşük;False;0.0137;7.1767;0.0286;v1
+Başakşehir;Güvercintepe;40597;79017;55.68;3;Orta;False;0.4683;40.3457;0.0747;v1
+Başakşehir;Kayabaşı;40583;118479;30.04;2;Düşük;False;0.0253;13.3357;0.0588;v1
+Başakşehir;Ziya Gökalp;40585;31877;52.07;3;Orta;False;0.5333;30.2726;0.0723;v1
+Başakşehir;Şahintepe;40584;31117;65.4;4;Yüksek;False;0.6106;76.4855;0.0797;v1
+Başakşehir;Şamlar;191991;1245;39.42;2;Düşük;False;0.0;42.5703;0.0606;v1
+Beykoz;Acarlar;40250;9488;10.37;1;Çok düşük;False;0.0;11.4882;0.0229;v1
+Beykoz;Akbaba;191701;2762;10.7;1;Çok düşük;False;0.0;11.9479;0.0233;v1
+Beykoz;Alibahadır;191703;767;28.88;2;Düşük;True;0.0;24.7718;0.0526;v1
+Beykoz;Anadolu Hisarı;40243;2474;22.26;1;Çok düşük;False;0.0;10.9135;0.0578;v1
+Beykoz;Anadolu Kavağı;40256;1466;43.46;3;Orta;False;0.0;69.5771;0.058;v1
+Beykoz;Anadolufeneri;191705;741;20.56;1;Çok düşük;True;0.0;24.2915;0.0308;v1
+Beykoz;Baklacı;40257;3260;25.0;2;Düşük;False;0.0;29.1411;0.0369;v1
+Beykoz;Bozhane;191725;470;39.16;2;Düşük;True;0.0;31.9149;0.0755;v1
+Beykoz;Cumhuriyetköy;191727;1989;26.05;2;Düşük;False;0.0;20.6134;0.0508;v1
+Beykoz;Dereseki;191709;1647;11.91;1;Çok düşük;False;0.0;13.9648;0.023;v1
+Beykoz;Elmalı;191711;3133;15.93;1;Çok düşük;False;0.0;15.3208;0.0345;v1
+Beykoz;Fatih;40260;4296;18.25;1;Çok düşük;False;0.0;19.3203;0.0317;v1
+Beykoz;Göksu;40244;2317;60.77;4;Yüksek;False;0.4316;60.423;0.0803;v1
+Beykoz;Göllü;191729;246;26.68;2;Düşük;True;0.0;32.5203;0.037;v1
+Beykoz;Görele;191713;2029;23.6;1;Çok düşük;False;0.0;24.6427;0.0391;v1
+Beykoz;Göztepe;40246;9983;41.82;3;Orta;False;0.1002;29.5502;0.0597;v1
+Beykoz;Gümüşsuyu;40237;12968;42.77;3;Orta;False;0.1542;27.5293;0.0625;v1
+Beykoz;Kanlıca;40242;3885;22.61;1;Çok düşük;False;0.0;24.9678;0.0359;v1
+Beykoz;Kavacık;40247;22383;37.91;2;Düşük;False;0.134;24.3488;0.055;v1
+Beykoz;Kaynarca;191715;772;14.77;1;Çok düşük;True;0.0;15.544;0.0294;v1
+Beykoz;Kılıçlı;191733;547;15.81;1;Çok düşük;True;0.0;20.1097;0.0208;v1
+Beykoz;Mahmutşevketpaşa;191723;1827;25.6;2;Düşük;False;0.0;21.8938;0.0462;v1
+Beykoz;Merkez;40251;5785;8.47;1;Çok düşük;False;0.0;10.8902;0.0127;v1
+Beykoz;Ortaçeşme;40254;7723;43.07;3;Orta;False;0.3885;25.3787;0.0563;v1
+Beykoz;Paşabahçe;40239;3659;51.67;3;Orta;False;0.2733;44.0011;0.0652;v1
+Beykoz;Paşamandıra;191737;1373;37.81;2;Düşük;False;0.0;28.405;0.0762;v1
+Beykoz;Polonezköy;191717;388;46.58;3;Orta;True;0.0;69.5876;0.0684;v1
+Beykoz;Riva;191707;3978;8.37;1;Çok düşük;False;0.0;9.3012;0.0172;v1
+Beykoz;Rüzgarlıbahçe;40248;7879;41.84;3;Orta;False;0.2538;21.0687;0.067;v1
+Beykoz;Soğuksu;40249;10668;7.91;1;Çok düşük;False;0.0;8.8114;0.0155;v1
+Beykoz;Tokatköy;40255;13719;42.74;3;Orta;False;0.3645;23.6169;0.0593;v1
+Beykoz;Yalıköy;40252;5102;56.84;3;Orta;False;0.784;32.3403;0.0839;v1
+Beykoz;Yavuz Selim;40261;5552;18.68;1;Çok düşük;False;0.0;20.5331;0.0309;v1
+Beykoz;Yeni Mahalle;40245;18933;47.44;3;Orta;False;0.2113;34.6485;0.0656;v1
+Beykoz;Zerzavatçı;191739;1078;21.51;1;Çok düşük;False;0.0;20.4082;0.04;v1
+Beykoz;Çamlıbahçe;40253;6036;68.0;4;Yüksek;False;1.1597;58.9795;0.0942;v1
+Beykoz;Çavuşbaşı Çiftlik;40259;5702;19.63;1;Çok düşük;False;0.0;21.0452;0.0332;v1
+Beykoz;Çengeldere;40258;5407;19.02;1;Çok düşük;False;0.0;19.9741;0.0336;v1
+Beykoz;Çiğdem;40240;10849;12.84;1;Çok düşük;False;0.0;14.0105;0.0264;v1
+Beykoz;Çubuklu;40241;20137;42.07;3;Orta;False;0.298;23.9857;0.0595;v1
+Beykoz;Örnekköy;191721;4345;17.32;1;Çok düşük;False;0.0;15.8803;0.0366;v1
+Beykoz;Öğümce;191735;474;37.77;2;Düşük;True;0.0;42.1941;0.0563;v1
+Beykoz;İncirköy;40238;16348;31.96;2;Düşük;False;0.1223;22.5104;0.0424;v1
+Beykoz;İshaklı;191731;1367;25.04;2;Düşük;False;0.0;21.2143;0.0459;v1
+Beylikdüzü;Adnan Kahveci;40869;111164;71.05;4;Yüksek;False;1.4573;55.7285;0.1072;v1
+Beylikdüzü;Barış;40875;55725;73.68;4;Yüksek;False;2.297;58.9323;0.1056;v1
+Beylikdüzü;Büyükşehir;40877;21125;70.28;4;Yüksek;False;1.7988;50.9349;0.0985;v1
+Beylikdüzü;Cumhuriyet;40874;26174;67.98;4;Yüksek;False;2.1013;40.1544;0.1;v1
+Beylikdüzü;Dereağzı;40870;21965;82.0;5;Çok yüksek;False;1.5479;81.2656;0.1815;v1
+Beylikdüzü;Gürpınar;40867;20388;87.75;5;Çok yüksek;False;2.7958;117.7163;0.163;v1
+Beylikdüzü;Kavaklı;40873;67292;70.95;4;Yüksek;False;1.1443;43.3038;0.1495;v1
+Beylikdüzü;Marmara;40893;31850;82.56;5;Çok yüksek;False;2.6374;78.6813;0.1524;v1
+Beylikdüzü;Sahil;40876;8374;84.81;5;Çok yüksek;False;2.1495;81.6814;0.2133;v1
+Beylikdüzü;Yakuplu;40894;58863;81.72;5;Çok yüksek;False;2.5483;81.1206;0.1379;v1
+Beyoğlu;Arap Cami;40299;89;67.21;4;Yüksek;True;0.0;134.8315;0.1592;v1
+Beyoğlu;Asmalı Mescit;40281;438;52.32;3;Orta;True;0.0;255.7078;0.055;v1
+Beyoğlu;Bedrettin;40300;594;83.33;5;Çok yüksek;True;1.6835;378.7879;0.101;v1
+Beyoğlu;Bereketzade;40298;369;57.74;4;Yüksek;True;0.0;111.1111;0.0949;v1
+Beyoğlu;Bostan;40291;1788;88.91;5;Çok yüksek;False;7.2707;110.7383;0.1349;v1
+Beyoğlu;Bülbül;40292;2657;60.32;4;Yüksek;False;0.7527;51.9383;0.0709;v1
+Beyoğlu;Camiikebir;40301;2475;89.09;5;Çok yüksek;False;9.2929;73.5354;0.1873;v1
+Beyoğlu;Cihangir;40275;3190;41.81;3;Orta;False;0.0;78.0564;0.0486;v1
+Beyoğlu;Emekyemez;40269;168;41.6;3;Orta;True;0.0;17.8571;0.1435;v1
+Beyoğlu;Evliya Çelebi;40282;258;58.32;4;Yüksek;True;0.0;178.2946;0.0789;v1
+Beyoğlu;Fetihtepe;40262;12301;38.46;2;Düşük;False;0.8942;6.0971;0.0598;v1
+Beyoğlu;Firuzağa;40276;3675;46.75;3;Orta;False;0.5442;22.3129;0.067;v1
+Beyoğlu;Gümüşsuyu;40278;1954;35.86;2;Düşük;False;0.0;41.9652;0.0526;v1
+Beyoğlu;Hacıahmet;40280;14999;55.05;3;Orta;False;1.2001;15.9344;0.1127;v1
+Beyoğlu;Hacımimi;40285;1136;72.28;4;Yüksek;False;2.6408;28.169;0.197;v1
+Beyoğlu;Halıcıoğlu;40304;12420;82.49;5;Çok yüksek;False;1.5298;146.6184;0.1115;v1
+Beyoğlu;Hüseyinağa;40272;483;51.37;3;Orta;True;0.0;175.9834;0.0543;v1
+Beyoğlu;Kadımehmet Efendi;40267;8877;47.93;3;Orta;False;1.2392;6.8717;0.0952;v1
+Beyoğlu;Kalyoncu Kulluğu;40270;2304;62.33;4;Yüksek;False;1.7361;33.8542;0.087;v1
+Beyoğlu;Kamer Hatun;40271;662;67.91;4;Yüksek;True;3.0211;58.9124;0.0706;v1
+Beyoğlu;Kaptanpaşa;40264;18630;52.46;3;Orta;False;1.0199;25.6039;0.0709;v1
+Beyoğlu;Katipmustafa Çelebi;40274;699;31.02;2;Düşük;True;0.0;34.3348;0.0455;v1
+Beyoğlu;Kemankeş Karamustafapaşa;40297;128;79.93;5;Çok yüksek;True;23.4375;31.25;0.2353;v1
+Beyoğlu;Keçeci Piri;40302;13462;48.88;3;Orta;False;1.2628;8.7654;0.0979;v1
+Beyoğlu;Kocatepe;40277;1401;71.49;4;Yüksek;False;1.4276;126.3383;0.0652;v1
+Beyoğlu;Kulaksız;40266;8650;79.33;5;Çok yüksek;False;2.3121;73.6416;0.1294;v1
+Beyoğlu;Kuloğlu;40288;1349;44.33;3;Orta;False;0.0;75.6116;0.056;v1
+Beyoğlu;Küçük Piyale;40268;8330;65.86;4;Yüksek;False;2.2809;23.8896;0.1402;v1
+Beyoğlu;Kılıçali Paşa;40296;2132;53.18;3;Orta;False;0.0;140.7129;0.0619;v1
+Beyoğlu;Müeyyetzade;40286;491;43.67;3;Orta;True;0.0;50.9165;0.0686;v1
+Beyoğlu;Piripaşa;40303;15303;66.88;4;Yüksek;False;2.2871;29.7327;0.1165;v1
+Beyoğlu;Piyalepaşa;40263;20512;34.4;2;Düşük;False;0.7313;9.0191;0.0505;v1
+Beyoğlu;Pürtelaş Hasan Efendi;40295;1738;76.11;4;Yüksek;False;0.5754;168.5846;0.096;v1
+Beyoğlu;Sururi Mehmet Efendi;40289;3886;72.95;4;Yüksek;False;4.1173;29.3361;0.161;v1
+Beyoğlu;Sütlüce;40306;13750;80.53;5;Çok yüksek;False;2.4727;72.1455;0.1488;v1
+Beyoğlu;Tomtom;40287;2410;64.09;4;Yüksek;False;0.8299;95.0207;0.0608;v1
+Beyoğlu;Yahya Kahya;40290;3382;95.75;5;Çok yüksek;False;5.9137;191.0112;0.192;v1
+Beyoğlu;Yenişehir;40265;5118;71.12;4;Yüksek;False;0.9769;109.4177;0.0798;v1
+Beyoğlu;Çatma Mescit;40283;2046;68.53;4;Yüksek;False;0.9775;82.6002;0.08;v1
+Beyoğlu;Çukur;40293;1746;58.07;4;Yüksek;False;1.1455;33.7915;0.0786;v1
+Beyoğlu;Ömer Avni;40294;1884;60.53;4;Yüksek;False;0.5308;48.3015;0.084;v1
+Beyoğlu;Örnektepe;40305;11201;55.47;3;Orta;False;2.3212;7.7672;0.1232;v1
+Beyoğlu;İstiklal;40279;5048;60.32;4;Yüksek;False;3.7639;8.9144;0.1557;v1
+Beyoğlu;Şahkulu;40284;680;54.96;3;Orta;True;0.0;304.4118;0.0614;v1
+Beyoğlu;Şehit Muhtar;40273;1178;53.84;3;Orta;False;0.0;254.6689;0.0588;v1
+Beşiktaş;Abbasağa;40219;4054;47.07;3;Orta;False;0.4933;33.5471;0.0533;v1
+Beşiktaş;Akat;40234;12089;36.84;2;Düşük;False;0.1654;27.2148;0.0456;v1
+Beşiktaş;Arnavutköy;40231;3371;23.35;1;Çok düşük;False;0.0;26.6983;0.0357;v1
+Beşiktaş;Balmumcu;40223;3044;26.44;2;Düşük;False;0.0;27.5953;0.0421;v1
+Beşiktaş;Bebek;40232;4935;23.35;1;Çok düşük;False;0.0;23.1003;0.0406;v1
+Beşiktaş;Cihannüma;40217;3405;54.07;3;Orta;False;0.8811;34.9486;0.0645;v1
+Beşiktaş;Dikilitaş;40221;14642;25.21;2;Düşük;False;0.2049;14.1374;0.0361;v1
+Beşiktaş;Etiler;40233;10290;17.0;1;Çok düşük;False;0.0;19.5335;0.0269;v1
+Beşiktaş;Gayrettepe;40222;12701;22.18;1;Çok düşük;False;0.0787;14.0146;0.0351;v1
+Beşiktaş;Konaklar;40236;15699;15.98;1;Çok düşük;False;0.0;14.6506;0.036;v1
+Beşiktaş;Kuruçeşme;40228;2791;26.61;2;Düşük;False;0.0;26.5138;0.0435;v1
+Beşiktaş;Kültür;40229;4485;12.42;1;Çok düşük;False;0.0;14.2698;0.0238;v1
+Beşiktaş;Levazım;40226;6049;10.33;1;Çok düşük;False;0.0;12.2334;0.0208;v1
+Beşiktaş;Levent;40235;2831;25.56;2;Düşük;False;0.0;37.0894;0.0283;v1
+Beşiktaş;Mecidiye;40224;9486;66.77;4;Yüksek;False;1.0542;55.3447;0.0929;v1
+Beşiktaş;Muradiye;40216;4493;26.84;2;Düşük;False;0.2226;15.3572;0.037;v1
+Beşiktaş;Nisbetiye;40230;11004;11.49;1;Çok düşük;False;0.0;12.9953;0.0236;v1
+Beşiktaş;Ortaköy;40225;9031;55.47;3;Orta;False;0.4429;40.5271;0.0746;v1
+Beşiktaş;Sinanpaşa;40215;2207;74.49;4;Yüksek;False;2.7186;66.6063;0.0977;v1
+Beşiktaş;Türkali;40218;9618;54.81;3;Orta;False;0.6238;34.6226;0.0735;v1
+Beşiktaş;Ulus;40227;6715;18.54;1;Çok düşük;False;0.0;18.615;0.0348;v1
+Beşiktaş;Vişnezade;40214;8320;44.04;3;Orta;False;0.1202;25.7212;0.0744;v1
+Beşiktaş;Yıldız;40220;4635;47.44;3;Orta;False;0.2157;36.4617;0.063;v1
+Büyükçekmece;19 Mayıs;40850;8483;81.61;5;Çok yüksek;False;2.3577;96.4282;0.1237;v1
+Büyükçekmece;Ahmediye;40891;1075;78.46;5;Çok yüksek;False;0.9302;108.8372;0.1273;v1
+Büyükçekmece;Alkent 2000;40844;8400;56.95;3;Orta;False;0.119;48.3333;0.0972;v1
+Büyükçekmece;Atatürk;40845;17157;83.72;5;Çok yüksek;False;2.448;112.6654;0.1234;v1
+Büyükçekmece;Bahçelievler;40882;4600;62.82;4;Yüksek;False;0.0;125.8696;0.119;v1
+Büyükçekmece;Celaliye;40928;8562;44.75;3;Orta;False;0.0;55.0105;0.0703;v1
+Büyükçekmece;Cumhuriyet;40846;8632;75.44;4;Yüksek;False;1.506;73.1001;0.1159;v1
+Büyükçekmece;Dizdariye;40847;6426;91.89;5;Çok yüksek;False;4.9798;127.2954;0.168;v1
+Büyükçekmece;Ekinoba;40886;14594;74.07;4;Yüksek;False;1.4389;72.7011;0.1104;v1
+Büyükçekmece;Fatih;40848;17857;83.82;5;Çok yüksek;False;2.632;107.5209;0.1302;v1
+Büyükçekmece;Güzelce;40883;10765;77.4;5;Çok yüksek;False;0.7431;99.9536;0.1357;v1
+Büyükçekmece;Hürriyet;40889;22881;77.54;5;Çok yüksek;False;1.5734;83.1257;0.1165;v1
+Büyükçekmece;Kamiloba;40929;9506;44.47;3;Orta;False;0.0;57.753;0.0677;v1
+Büyükçekmece;Karaağaç;40849;6480;37.81;2;Düşük;False;0.0;35.0309;0.0648;v1
+Büyükçekmece;Kumburgaz;40884;9799;70.53;4;Yüksek;False;0.4082;81.743;0.1157;v1
+Büyükçekmece;Mimaroba;140376;20010;73.72;4;Yüksek;False;1.6992;72.6137;0.0993;v1
+Büyükçekmece;Mimarsinan;40887;9502;86.6;5;Çok yüksek;False;3.5782;101.768;0.1598;v1
+Büyükçekmece;Murat Çesme;40888;19532;73.23;4;Yüksek;False;1.1264;72.8548;0.1129;v1
+Büyükçekmece;Pınartepe;40868;23435;76.91;5;Çok yüksek;False;1.5362;78.8991;0.1192;v1
+Büyükçekmece;Sinanoba;140374;15778;83.05;5;Çok yüksek;False;2.0915;106.5408;0.1361;v1
+Büyükçekmece;Türkoba;40892;15138;66.7;4;Yüksek;False;0.3303;80.3277;0.0986;v1
+Büyükçekmece;Ulus;40890;16280;83.4;5;Çok yüksek;False;2.5184;106.3882;0.1314;v1
+Büyükçekmece;Yenimahalle;40885;2569;59.42;4;Yüksek;False;0.0;92.6431;0.1196;v1
+Büyükçekmece;Çakmaklı;99334;5778;79.16;5;Çok yüksek;False;2.0768;74.4202;0.1328;v1
+Esenler;Atışalanı;40354;33142;58.18;4;Yüksek;False;0.9354;47.6435;0.0634;v1
+Esenler;Birlik;40348;25740;43.02;3;Orta;False;1.3986;9.0521;0.068;v1
+Esenler;Davutpaşa;40342;15278;85.16;5;Çok yüksek;False;3.7309;112.122;0.1218;v1
+Esenler;Fatih;40350;40022;77.33;5;Çok yüksek;False;2.7735;93.0738;0.0922;v1
+Esenler;Fevzi Çakmak;40345;30328;80.04;5;Çok yüksek;False;3.1654;91.9283;0.1043;v1
+Esenler;Kazım Karabekir;40346;33364;72.42;4;Yüksek;False;2.3678;73.8221;0.0837;v1
+Esenler;Kemer;40352;21230;80.39;5;Çok yüksek;False;3.0617;91.2859;0.1075;v1
+Esenler;Menderes;40347;30138;80.63;5;Çok yüksek;False;3.6167;93.835;0.1052;v1
+Esenler;Mimar Sinan;40341;13116;85.19;5;Çok yüksek;False;4.2696;102.3178;0.1267;v1
+Esenler;Namık Kemal;40344;15605;84.98;5;Çok yüksek;False;3.3323;107.6578;0.1332;v1
+Esenler;Nine Hatun;40343;38711;83.37;5;Çok yüksek;False;4.0557;104.9314;0.112;v1
+Esenler;Oruçreis;40355;33090;42.32;3;Orta;False;0.5138;37.7455;0.0368;v1
+Esenler;Tuna;40351;30674;73.96;4;Yüksek;False;2.3799;80.6546;0.0851;v1
+Esenler;Turgut Reis;40353;41823;36.56;2;Düşük;False;0.4065;28.8358;0.0345;v1
+Esenler;Yavuz Selim;40349;3517;84.32;5;Çok yüksek;False;4.265;98.948;0.1217;v1
+Esenler;Çifte Havuzlar;40340;2088;85.72;5;Çok yüksek;False;9.0996;56.9923;0.1832;v1
+Esenyurt;Akevler;181498;12761;55.19;3;Orta;False;0.7053;30.0133;0.0825;v1
+Esenyurt;Akçaburgaz;40880;27530;55.23;3;Orta;False;0.4359;42.3538;0.0714;v1
+Esenyurt;Akşemseddin;181504;8093;79.58;5;Çok yüksek;False;2.3477;79.5749;0.1216;v1
+Esenyurt;Ardıçlı;40861;8322;72.95;4;Yüksek;False;1.5621;68.0125;0.1029;v1
+Esenyurt;Atatürk;40881;15875;70.91;4;Yüksek;False;1.1339;67.9055;0.1027;v1
+Esenyurt;Aşık Veysel;181518;15543;57.51;4;Yüksek;False;1.2868;40.4684;0.0636;v1
+Esenyurt;Balıkyolu;181510;29640;74.53;4;Yüksek;False;1.5182;82.861;0.0985;v1
+Esenyurt;Barbaros Hayrettin Paşa;181488;28385;63.75;4;Yüksek;False;1.374;39.6688;0.0918;v1
+Esenyurt;Battalgazi;181526;17733;69.09;4;Yüksek;False;1.297;73.0277;0.0841;v1
+Esenyurt;Cumhuriyet;40865;14447;62.32;4;Yüksek;False;1.4536;36.2705;0.0896;v1
+Esenyurt;Esenkent;40862;9351;65.23;4;Yüksek;False;1.1763;68.1211;0.0728;v1
+Esenyurt;Fatih;40851;27695;76.42;5;Çok yüksek;False;2.1303;81.9281;0.0992;v1
+Esenyurt;Gökevler;181490;17691;52.6;3;Orta;False;0.9609;18.3709;0.0941;v1
+Esenyurt;Güzelyurt;40895;17956;69.05;4;Yüksek;False;1.5594;65.2707;0.0851;v1
+Esenyurt;Hürriyet;181482;28342;74.77;4;Yüksek;False;1.5525;79.0346;0.1016;v1
+Esenyurt;Koza;181522;10025;50.39;3;Orta;False;0.5985;19.8504;0.0885;v1
+Esenyurt;Mehmet Akif Ersoy;181494;26809;65.33;4;Yüksek;False;1.3055;62.2925;0.0759;v1
+Esenyurt;Mehterçeşme;40854;37697;70.77;4;Yüksek;False;1.7243;74.6213;0.082;v1
+Esenyurt;Merkez;40855;33174;72.77;4;Yüksek;False;1.7785;77.7416;0.0888;v1
+Esenyurt;Mevlana;181492;14560;70.53;4;Yüksek;False;2.3352;49.6566;0.0963;v1
+Esenyurt;Namık Kemal;40856;23674;82.56;5;Çok yüksek;False;2.6189;97.4487;0.1293;v1
+Esenyurt;Necip Fazıl Kısakürek;181484;20015;76.21;4;Yüksek;False;1.6987;84.2868;0.1024;v1
+Esenyurt;Orhan Gazi;40863;19205;56.7;3;Orta;False;0.4686;36.3447;0.0864;v1
+Esenyurt;Osmangazi;181480;30709;72.39;4;Yüksek;False;1.27;85.5775;0.0905;v1
+Esenyurt;Piri Reis;181486;17057;56.04;3;Orta;False;1.1725;31.7758;0.0727;v1
+Esenyurt;Pınar;40864;42721;71.86;4;Yüksek;False;1.7322;72.8916;0.0892;v1
+Esenyurt;Saadetdere;40858;24511;82.35;5;Çok yüksek;False;2.8559;93.0195;0.1256;v1
+Esenyurt;Selahaddin Eyyubi;181516;29837;63.93;4;Yüksek;False;0.8714;59.1547;0.0806;v1
+Esenyurt;Sultaniye;181508;23330;68.35;4;Yüksek;False;1.4574;61.4231;0.089;v1
+Esenyurt;Süleymaniye;181512;34649;68.14;4;Yüksek;False;1.443;69.2949;0.0828;v1
+Esenyurt;Talatpaşa;40859;29151;72.04;4;Yüksek;False;1.7838;73.9597;0.0876;v1
+Esenyurt;Turgut Özal;181502;28564;77.65;5;Çok yüksek;False;1.8555;79.6457;0.1143;v1
+Esenyurt;Yenikent;40860;23452;72.98;4;Yüksek;False;1.7909;76.2408;0.0899;v1
+Esenyurt;Yeşilkent;40866;37410;66.81;4;Yüksek;False;1.4969;48.0887;0.0911;v1
+Esenyurt;Yunus Emre;181506;22691;78.0;5;Çok yüksek;False;1.895;85.849;0.1081;v1
+Esenyurt;Zafer;181500;24513;60.84;4;Yüksek;False;1.0607;32.7989;0.0951;v1
+Esenyurt;Çınar;181514;31971;67.23;4;Yüksek;False;1.2511;69.0939;0.0807;v1
+Esenyurt;Örnek;40857;20518;72.98;4;Yüksek;False;1.6571;77.0056;0.0927;v1
+Esenyurt;Üçevler;181496;27861;69.54;4;Yüksek;False;1.6511;72.8976;0.0801;v1
+Esenyurt;İncirtepe;40852;28130;78.42;5;Çok yüksek;False;2.0974;88.091;0.1071;v1
+Esenyurt;İnönü;40853;26737;74.67;4;Yüksek;False;1.7579;82.3204;0.0947;v1
+Esenyurt;İstiklal;40879;18702;69.26;4;Yüksek;False;1.4437;72.1313;0.0841;v1
+Esenyurt;Şehitler;181524;16868;72.84;4;Yüksek;False;1.5414;85.5466;0.0885;v1
+Eyüpsultan;Akpınar;191743;1155;51.32;3;Orta;False;0.0;41.5584;0.1284;v1
+Eyüpsultan;Akşemsettin;40358;38460;30.26;2;Düşük;False;0.13;19.9688;0.0414;v1
+Eyüpsultan;Alibeyköy;40359;13888;66.28;4;Yüksek;False;1.0801;44.6429;0.1018;v1
+Eyüpsultan;Ağaçlı;191741;815;34.93;2;Düşük;True;0.0;28.2209;0.0649;v1
+Eyüpsultan;Defterdar;40361;4601;89.16;5;Çok yüksek;False;5.4336;111.9322;0.1507;v1
+Eyüpsultan;Düğmeciler;40362;17587;69.33;4;Yüksek;False;1.3078;69.8812;0.0889;v1
+Eyüpsultan;Emniyettepe;40363;10968;61.02;4;Yüksek;False;0.7294;39.752;0.0914;v1
+Eyüpsultan;Esentepe;40364;22059;54.42;3;Orta;False;0.408;37.2637;0.0772;v1
+Eyüpsultan;Göktürk Merkez;40379;39863;49.33;3;Orta;False;0.1756;39.2344;0.069;v1
+Eyüpsultan;Güzeltepe;40366;33813;53.23;3;Orta;False;0.4436;34.7499;0.0736;v1
+Eyüpsultan;Işıklar;191747;604;40.98;3;Orta;True;0.0;39.7351;0.0706;v1
+Eyüpsultan;Karadolap;40368;31766;45.58;3;Orta;False;0.2833;26.1915;0.0685;v1
+Eyüpsultan;Merkez;40365;11858;79.79;5;Çok yüksek;False;2.1926;75.1391;0.1344;v1
+Eyüpsultan;Mimar Sinan;40369;7449;48.84;3;Orta;False;0.2685;28.0575;0.0802;v1
+Eyüpsultan;Mithatpaşa;40370;9663;55.58;3;Orta;False;0.414;33.53;0.0896;v1
+Eyüpsultan;Nişancı;40371;14854;76.04;4;Yüksek;False;2.087;77.0163;0.1024;v1
+Eyüpsultan;Odayeri;191751;247;34.46;2;Düşük;True;0.0;40.4858;0.05;v1
+Eyüpsultan;Pirinççi;191753;3514;36.54;2;Düşük;False;0.0;31.8725;0.065;v1
+Eyüpsultan;Rami Cuma;40372;14639;67.93;4;Yüksek;False;1.2296;62.231;0.0902;v1
+Eyüpsultan;Rami Yeni;40373;14843;71.16;4;Yüksek;False;1.2127;65.4854;0.1028;v1
+Eyüpsultan;Sakarya;40374;10915;51.61;3;Orta;False;0.4581;31.9743;0.0711;v1
+Eyüpsultan;Silahtarağa;40375;10166;50.56;3;Orta;False;0.4918;33.6416;0.0625;v1
+Eyüpsultan;Topçular;40376;5324;81.09;5;Çok yüksek;False;2.6296;85.4621;0.1232;v1
+Eyüpsultan;Yeşilpınar;40378;39140;29.61;2;Düşük;False;0.2299;18.5743;0.0382;v1
+Eyüpsultan;Çiftalan;191745;193;56.37;3;Orta;True;0.0;56.9948;0.1481;v1
+Eyüpsultan;Çırçır;40360;37389;32.32;2;Düşük;False;0.0802;18.7488;0.0521;v1
+Eyüpsultan;İhsaniye;191749;171;48.84;3;Orta;True;0.0;52.6316;0.0909;v1
+Eyüpsultan;İslambey;40367;16014;69.54;4;Yüksek;False;1.686;52.7039;0.0957;v1
+Fatih;Aksaray;99127;8008;96.14;5;Çok yüksek;False;8.3666;141.8581;0.197;v1
+Fatih;Akşemsettin;99137;18729;88.11;5;Çok yüksek;False;5.7665;107.3202;0.1441;v1
+Fatih;Alemdar;40307;246;63.28;4;Yüksek;True;0.0;134.1463;0.1148;v1
+Fatih;Ali Kuşçu;99141;9665;93.54;5;Çok yüksek;False;7.2426;129.85;0.171;v1
+Fatih;Atikali;99140;13329;92.81;5;Çok yüksek;False;6.302;131.0676;0.166;v1
+Fatih;Ayvansaray;99146;14799;95.26;5;Çok yüksek;False;6.9599;146.2261;0.1867;v1
+Fatih;Balabanağa;40308;142;59.11;4;Yüksek;True;0.0;70.4225;0.1532;v1
+Fatih;Balat;99145;10855;95.65;5;Çok yüksek;False;8.4754;149.0557;0.1763;v1
+Fatih;Beyazıt;40309;45;69.98;4;Yüksek;True;0.0;177.7778;0.1821;v1
+Fatih;Binbirdirek;40310;612;95.72;5;Çok yüksek;True;8.1699;179.7386;0.1675;v1
+Fatih;Cankurtaran;40311;1003;95.82;5;Çok yüksek;False;7.9761;173.4796;0.1749;v1
+Fatih;Cerrahpaşa;99128;7459;96.42;5;Çok yüksek;False;8.8484;145.5959;0.2006;v1
+Fatih;Cibali;99143;6721;93.47;5;Çok yüksek;False;6.1003;143.431;0.1689;v1
+Fatih;Demirtaş;40312;305;92.95;5;Çok yüksek;True;6.5574;114.7541;0.2069;v1
+Fatih;Derviş Ali;40422;16606;90.0;5;Çok yüksek;False;5.0584;111.7668;0.1631;v1
+Fatih;Emin Sinan;40313;808;95.02;5;Çok yüksek;True;7.4257;175.7426;0.1652;v1
+Fatih;Hacı Kadın;40314;217;97.75;5;Çok yüksek;True;18.4332;267.2811;0.1761;v1
+Fatih;Haseki Sultan;99129;8945;94.14;5;Çok yüksek;False;8.0492;128.5634;0.1758;v1
+Fatih;Hobyar;40315;72;64.12;4;Yüksek;True;0.0;125.0;0.1319;v1
+Fatih;Hoca Gıyasettin;40316;420;97.96;5;Çok yüksek;True;11.9048;252.381;0.185;v1
+Fatih;Hocapaşa;40317;256;58.33;4;Yüksek;True;0.0;70.3125;0.1434;v1
+Fatih;Hırka-İ Şerif;99138;20502;93.72;5;Çok yüksek;False;6.5847;132.3773;0.1748;v1
+Fatih;Kalenderhane;40319;2053;62.91;4;Yüksek;False;0.9742;24.3546;0.1548;v1
+Fatih;Karagümrük;99139;10383;92.0;5;Çok yüksek;False;6.5492;114.9957;0.1789;v1
+Fatih;Katip Kasım;40320;1318;97.68;5;Çok yüksek;False;9.1047;188.9226;0.1995;v1
+Fatih;Kemalpaşa;40318;448;81.23;5;Çok yüksek;True;4.4643;80.3571;0.1106;v1
+Fatih;Koca Mustafapaşa;40390;18099;97.86;5;Çok yüksek;False;10.9398;164.7052;0.2252;v1
+Fatih;Küçük Ayasofya;40321;1418;96.6;5;Çok yüksek;False;9.1678;236.2482;0.1681;v1
+Fatih;Mercan;40322;128;51.49;3;Orta;True;0.0;39.0625;0.1423;v1
+Fatih;Mesihpaşa;40323;109;88.46;5;Çok yüksek;True;9.1743;110.0917;0.1205;v1
+Fatih;Mevlanakapı;99134;17451;96.46;5;Çok yüksek;False;7.9079;150.1347;0.2059;v1
+Fatih;Mimar Hayrettin;40324;472;97.37;5;Çok yüksek;True;19.0678;192.7966;0.1751;v1
+Fatih;Mimar Kemalettin;40325;184;95.54;5;Çok yüksek;True;16.3043;157.6087;0.1623;v1
+Fatih;Molla Fenari;40326;92;67.63;4;Yüksek;True;0.0;141.3043;0.1628;v1
+Fatih;Molla Gürani;99136;11701;91.12;5;Çok yüksek;False;6.5806;120.0752;0.1564;v1
+Fatih;Molla Hüsrev;40327;1291;82.32;5;Çok yüksek;False;3.0984;73.5864;0.152;v1
+Fatih;Muhsine Hatun;40328;1290;96.0;5;Çok yüksek;False;7.7519;213.9535;0.1711;v1
+Fatih;Nişanca;40329;4034;92.28;5;Çok yüksek;False;4.9579;133.6143;0.1649;v1
+Fatih;Rüstempaşa;40330;19;63.25;4;Yüksek;True;0.0;105.2632;0.1513;v1
+Fatih;Saraç İshak;40331;798;94.11;5;Çok yüksek;True;6.2657;157.8947;0.169;v1
+Fatih;Sarıdemir;40332;11;72.16;4;Yüksek;True;0.0;272.7273;0.2791;v1
+Fatih;Seyyid Ömer;40387;23592;92.91;5;Çok yüksek;False;6.1462;126.2716;0.1767;v1
+Fatih;Silivrikapı;99132;14780;94.7;5;Çok yüksek;False;7.1042;136.1299;0.1828;v1
+Fatih;Sultan Ahmet;40333;444;98.39;5;Çok yüksek;True;15.7658;288.2883;0.1868;v1
+Fatih;Sururi;40334;46;61.72;4;Yüksek;True;0.0;86.9565;0.1518;v1
+Fatih;Süleymaniye;40335;598;87.82;5;Çok yüksek;True;3.3445;127.0903;0.1388;v1
+Fatih;Sümbül Efendi;99131;15202;95.68;5;Çok yüksek;False;6.7754;146.0334;0.2097;v1
+Fatih;Tahtakale;40337;13;68.33;4;Yüksek;True;0.0;307.6923;0.1456;v1
+Fatih;Taya Hatun;40338;79;68.65;4;Yüksek;True;0.0;164.557;0.1667;v1
+Fatih;Topkapı;99135;10195;93.89;5;Çok yüksek;False;7.5527;117.0181;0.2109;v1
+Fatih;Yavuz Sinan;40339;211;98.21;5;Çok yüksek;True;14.218;218.0095;0.1955;v1
+Fatih;Yavuz Sultan Selim;99144;15723;89.37;5;Çok yüksek;False;4.3885;117.5984;0.1585;v1
+Fatih;Yedikule;99130;14847;98.6;5;Çok yüksek;False;13.5381;174.3113;0.2729;v1
+Fatih;Zeyrek;99142;12360;90.11;5;Çok yüksek;False;4.6926;121.521;0.1571;v1
+Fatih;İskenderpaşa;40397;11551;85.93;5;Çok yüksek;False;4.6749;99.7316;0.1347;v1
+Fatih;Şehremini;99133;19595;91.19;5;Çok yüksek;False;6.124;118.3976;0.1647;v1
+Fatih;Şehsuvar Bey;40336;1507;94.7;5;Çok yüksek;False;7.2993;155.2754;0.1707;v1
+Gaziosmanpaşa;Barbaros Hayrettin Paşa;40459;47603;35.65;2;Düşük;False;0.3781;24.7884;0.0389;v1
+Gaziosmanpaşa;Bağlarbaşı;40454;29058;46.7;3;Orta;False;0.5506;31.592;0.0536;v1
+Gaziosmanpaşa;Fevzi Çakmak;40457;23032;42.35;3;Orta;False;0.3908;28.8295;0.0506;v1
+Gaziosmanpaşa;Hürriyet;40458;27191;50.95;3;Orta;False;0.7355;36.924;0.0552;v1
+Gaziosmanpaşa;Karadeniz;40464;71482;31.75;2;Düşük;False;0.3078;21.9776;0.0345;v1
+Gaziosmanpaşa;Karayolları;40463;38294;32.95;2;Düşük;False;0.2089;24.5208;0.0393;v1
+Gaziosmanpaşa;Karlıtepe;40451;18845;45.86;3;Orta;False;0.3715;32.9;0.0554;v1
+Gaziosmanpaşa;Kazım Karabekir;40461;42091;27.51;2;Düşük;False;0.2376;18.7926;0.0309;v1
+Gaziosmanpaşa;Merkez;40455;30237;56.67;3;Orta;False;0.7937;40.8109;0.0684;v1
+Gaziosmanpaşa;Mevlana;40462;22139;16.0;1;Çok düşük;False;0.0452;12.1053;0.0185;v1
+Gaziosmanpaşa;Pazariçi;40450;11408;56.91;3;Orta;False;0.8766;40.8485;0.0676;v1
+Gaziosmanpaşa;Sarıgöl;40453;25213;59.96;4;Yüksek;False;0.8329;44.1836;0.078;v1
+Gaziosmanpaşa;Yeni Mahalle;40460;35415;52.3;3;Orta;False;0.6212;36.8206;0.0608;v1
+Gaziosmanpaşa;Yenidoğan;40452;7636;61.89;4;Yüksek;False;1.1786;45.5736;0.0764;v1
+Gaziosmanpaşa;Yıldıztabya;40449;23758;57.89;4;Yüksek;False;0.6735;40.4916;0.0761;v1
+Gaziosmanpaşa;Şemsipaşa;40456;24993;34.28;2;Düşük;False;0.4001;23.2065;0.0367;v1
+Güngören;Abdurrahman Nafiz Gürman;40504;18585;90.84;5;Çok yüksek;False;5.5959;122.6258;0.1586;v1
+Güngören;Akıncılar;40497;17737;84.21;5;Çok yüksek;False;4.6795;107.7409;0.1092;v1
+Güngören;Gençosman;40498;39756;76.21;4;Yüksek;False;2.5405;78.5039;0.0971;v1
+Güngören;Güneştepe;40499;45667;79.89;5;Çok yüksek;False;3.4379;101.7146;0.0973;v1
+Güngören;Güven;40500;13147;90.84;5;Çok yüksek;False;7.302;133.4145;0.1288;v1
+Güngören;Haznedar;40501;16757;88.98;5;Çok yüksek;False;6.5644;119.1741;0.1289;v1
+Güngören;Mareşal Çakmak;40502;26737;83.89;5;Çok yüksek;False;4.6378;108.6883;0.1066;v1
+Güngören;Mehmet Nesih Özmen;40506;7552;93.47;5;Çok yüksek;False;8.8718;139.036;0.1501;v1
+Güngören;Merkez;40496;39468;84.67;5;Çok yüksek;False;4.3833;114.8779;0.1077;v1
+Güngören;Sanayi;40503;11204;88.49;5;Çok yüksek;False;6.0693;123.9736;0.1226;v1
+Güngören;Tozkoparan;40505;14632;93.58;5;Çok yüksek;False;5.8775;129.3056;0.1859;v1
+Kadıköy;19 Mayıs;40528;31515;29.11;2;Düşük;False;0.2221;15.2943;0.0428;v1
+Kadıköy;Acıbadem;40509;28143;49.96;3;Orta;False;0.6396;33.8628;0.057;v1
+Kadıköy;Bostancı;40523;32478;45.49;3;Orta;False;0.4619;25.0631;0.0597;v1
+Kadıköy;Caddebostan;40521;20234;43.54;3;Orta;False;0.3954;24.1672;0.0592;v1
+Kadıköy;Caferağa;40512;21261;54.14;3;Orta;False;0.8937;37.0161;0.0612;v1
+Kadıköy;Dumlupınar;40518;10158;73.37;4;Yüksek;False;1.6736;70.191;0.1011;v1
+Kadıköy;Erenköy;40524;33740;37.6;2;Düşük;False;0.326;17.2199;0.0563;v1
+Kadıköy;Eğitim;40516;13008;72.28;4;Yüksek;False;1.845;63.9606;0.098;v1
+Kadıköy;Fenerbahçe;40514;20734;38.88;2;Düşük;False;0.2411;21.5106;0.056;v1
+Kadıköy;Feneryolu;40515;24750;38.67;2;Düşük;False;0.3232;20.8889;0.0536;v1
+Kadıköy;Fikirtepe;40517;12308;70.21;4;Yüksek;False;1.3;58.011;0.1029;v1
+Kadıköy;Göztepe;40520;38335;34.25;2;Düşük;False;0.2609;16.3558;0.0529;v1
+Kadıköy;Hasanpaşa;40510;16034;67.54;4;Yüksek;False;1.6216;49.894;0.0899;v1
+Kadıköy;Kozyatağı;40529;36361;27.09;2;Düşük;False;0.1925;13.2835;0.0426;v1
+Kadıköy;Koşuyolu;40508;6648;57.3;4;Yüksek;False;0.6017;46.9314;0.0682;v1
+Kadıköy;Merdivenköy;40519;30728;63.23;4;Yüksek;False;0.8461;49.8894;0.0863;v1
+Kadıköy;Osmanağa;40511;7451;63.61;4;Yüksek;False;2.0132;46.8394;0.0703;v1
+Kadıköy;Rasimpaşa;40507;12082;64.56;4;Yüksek;False;1.4898;51.0677;0.077;v1
+Kadıköy;Sahrayıcedit;40525;29451;36.25;2;Düşük;False;0.3056;20.271;0.0494;v1
+Kadıköy;Suadiye;40522;25584;34.0;2;Düşük;False;0.2736;17.7455;0.0486;v1
+Kadıköy;Zühtüpaşa;40513;7570;74.46;4;Yüksek;False;1.7173;64.0687;0.1152;v1
+Kartal;Atalar;40554;31567;43.68;3;Orta;False;0.5385;31.2035;0.0453;v1
+Kartal;Cevizli;40555;24093;47.89;3;Orta;False;0.5811;37.9363;0.0487;v1
+Kartal;Cumhuriyet;40556;23545;35.23;2;Düşük;False;0.0849;27.7341;0.0453;v1
+Kartal;Esentepe;40559;32087;38.53;2;Düşük;False;0.2182;26.584;0.0504;v1
+Kartal;Gümüşpınar;40560;26581;45.47;3;Orta;False;0.3762;34.3855;0.0531;v1
+Kartal;Hürriyet;40561;50968;51.89;3;Orta;False;0.3924;40.9669;0.0632;v1
+Kartal;Karlıktepe;40562;33598;49.72;3;Orta;False;0.506;36.2224;0.0577;v1
+Kartal;Kordonboyu;40563;12489;63.86;4;Yüksek;False;1.2011;44.8395;0.0865;v1
+Kartal;Orhantepe;40564;27510;65.26;4;Yüksek;False;0.9451;63.6859;0.0831;v1
+Kartal;Orta;40565;18220;32.25;2;Düşük;False;0.2195;23.326;0.0382;v1
+Kartal;Petrol İş;40566;28935;44.49;3;Orta;False;0.553;31.277;0.0471;v1
+Kartal;Soğanlık Yeni;40567;27806;40.95;3;Orta;False;0.2877;30.1733;0.0485;v1
+Kartal;Topselvi;40568;12435;62.54;4;Yüksek;False;0.965;56.4536;0.0734;v1
+Kartal;Uğur Mumcu;40569;39210;43.51;3;Orta;False;0.6121;24.6111;0.0522;v1
+Kartal;Yakacık Yeni;40570;19851;59.65;4;Yüksek;False;0.5541;46.3453;0.0809;v1
+Kartal;Yakacık Çarşı;40557;18637;56.84;3;Orta;False;0.4293;41.5303;0.0818;v1
+Kartal;Yalı;40571;12051;70.11;4;Yüksek;False;1.4937;64.31;0.0934;v1
+Kartal;Yukarı;40572;7333;62.49;4;Yüksek;False;1.2273;49.5023;0.0745;v1
+Kartal;Yunus;40573;13768;66.04;4;Yüksek;False;1.0895;65.8774;0.0801;v1
+Kartal;Çavuşoğlu;40558;14946;59.51;4;Yüksek;False;0.6691;45.3633;0.0765;v1
+Kağıthane;Emniyet Evleri;40537;8480;20.21;1;Çok düşük;False;0.1179;12.5;0.0291;v1
+Kağıthane;Gültepe;40538;13941;25.02;2;Düşük;False;0.2152;16.0677;0.0304;v1
+Kağıthane;Gürsel;40539;29476;39.82;3;Orta;False;0.3053;26.2587;0.0503;v1
+Kağıthane;Hamidiye;40541;41128;32.09;2;Düşük;False;0.1216;20.3025;0.0455;v1
+Kağıthane;Harmantepe;40540;21234;23.93;2;Düşük;False;0.1413;15.4469;0.0317;v1
+Kağıthane;Hürriyet;40542;20205;33.51;2;Düşük;False;0.297;19.5001;0.0431;v1
+Kağıthane;Mehmet Akif Ersoy;40544;12274;69.89;4;Yüksek;False;1.1406;73.9775;0.0897;v1
+Kağıthane;Merkez;40543;34163;44.14;3;Orta;False;0.4391;21.134;0.0633;v1
+Kağıthane;Nurtepe;40545;26360;52.42;3;Orta;False;0.4932;32.8149;0.0704;v1
+Kağıthane;Ortabayır;40546;21968;24.6;2;Düşük;False;0.1821;15.5681;0.0311;v1
+Kağıthane;Seyrantepe;40548;24056;23.79;2;Düşük;False;0.0416;17.0436;0.0351;v1
+Kağıthane;Sultan Selim;40547;35245;19.79;1;Çok düşük;False;0.1135;12.5408;0.0271;v1
+Kağıthane;Talatpaşa;40550;33119;48.7;3;Orta;False;0.5435;31.6737;0.0586;v1
+Kağıthane;Telsizler;40551;11304;26.18;2;Düşük;False;0.2654;15.9236;0.0317;v1
+Kağıthane;Yahya Kemal;40552;16801;51.72;3;Orta;False;0.6547;36.1288;0.0592;v1
+Kağıthane;Yeşilce;40553;11965;21.16;1;Çok düşük;False;0.0836;14.7096;0.0292;v1
+Kağıthane;Çağlayan;40535;30787;33.44;2;Düşük;False;0.2598;23.2891;0.0401;v1
+Kağıthane;Çeliktepe;40536;31991;23.05;1;Çok düşük;False;0.1563;15.0042;0.0298;v1
+Kağıthane;Şirintepe;40549;21923;25.54;2;Düşük;False;0.1825;15.9194;0.034;v1
+Küçükçekmece;Atakent;40582;107266;46.44;3;Orta;False;0.317;28.4806;0.0651;v1
+Küçükçekmece;Atatürk;40591;41483;70.18;4;Yüksek;False;1.591;74.9223;0.0813;v1
+Küçükçekmece;Beşyol;40603;3865;75.47;4;Yüksek;False;2.0699;49.9353;0.1437;v1
+Küçükçekmece;Cennet;40607;26920;96.49;5;Çok yüksek;False;7.838;146.0996;0.2308;v1
+Küçükçekmece;Cumhuriyet;40601;52310;91.61;5;Çok yüksek;False;4.5307;123.2078;0.182;v1
+Küçükçekmece;Fatih;40606;10834;96.7;5;Çok yüksek;False;8.1226;137.4377;0.2667;v1
+Küçükçekmece;Fevzi Çakmak;40596;26584;92.42;5;Çok yüksek;False;5.2663;124.5862;0.1812;v1
+Küçükçekmece;Gültepe;40589;28757;86.84;5;Çok yüksek;False;3.7208;111.5207;0.1461;v1
+Küçükçekmece;Halkalı Merkez;40590;81277;73.58;4;Yüksek;False;1.784;71.8284;0.098;v1
+Küçükçekmece;Kanarya;40604;68195;86.07;5;Çok yüksek;False;3.446;107.002;0.1485;v1
+Küçükçekmece;Kartaltepe;40588;14748;92.81;5;Çok yüksek;False;5.8313;118.7958;0.2021;v1
+Küçükçekmece;Kemalpaşa;40594;14002;89.96;5;Çok yüksek;False;4.8564;118.1974;0.1562;v1
+Küçükçekmece;Mehmet Akif;40586;51978;61.65;4;Yüksek;False;1.0004;65.2199;0.0631;v1
+Küçükçekmece;Sultan Murat;40595;15551;91.79;5;Çok yüksek;False;4.8228;121.5999;0.1769;v1
+Küçükçekmece;Söğütlü Çeşme;40587;32646;88.74;5;Çok yüksek;False;4.2884;119.3408;0.1461;v1
+Küçükçekmece;Tevfikbey;40593;34864;91.68;5;Çok yüksek;False;4.7614;126.3194;0.1705;v1
+Küçükçekmece;Yarımburgaz;40599;8774;68.63;4;Yüksek;False;0.5699;85.4798;0.09;v1
+Küçükçekmece;Yeni Mahalle;40600;19789;92.35;5;Çok yüksek;False;6.064;116.0746;0.1949;v1
+Küçükçekmece;Yeşilova;40602;32076;92.91;5;Çok yüksek;False;4.8634;129.0685;0.1819;v1
+Küçükçekmece;İnönü;40592;69800;84.18;5;Çok yüksek;False;3.2378;105.616;0.127;v1
+Küçükçekmece;İstasyon;40605;43551;77.19;5;Çok yüksek;False;1.7221;76.9213;0.1187;v1
+Maltepe;Altayçeşme;40612;32318;42.32;3;Orta;False;0.4023;27.1366;0.0519;v1
+Maltepe;Altıntepe;40613;30716;51.75;3;Orta;False;0.879;35.0632;0.057;v1
+Maltepe;Aydınevler;40617;21185;39.11;2;Düşük;False;0.1416;27.0474;0.0539;v1
+Maltepe;Bağlarbaşı;40615;41204;64.32;4;Yüksek;False;1.3106;54.0482;0.0763;v1
+Maltepe;Başıbüyük;40625;25659;61.89;4;Yüksek;False;0.7015;46.1437;0.0878;v1
+Maltepe;Büyükbakkalköy;40624;13311;22.47;1;Çok düşük;False;0.0;6.0101;0.0614;v1
+Maltepe;Cevizli;40614;41005;64.67;4;Yüksek;False;1.0974;54.2373;0.0836;v1
+Maltepe;Esenkent;40620;17949;73.86;4;Yüksek;False;1.6714;78.3331;0.0955;v1
+Maltepe;Feyzullah;40610;19597;68.39;4;Yüksek;False;1.5308;59.703;0.0885;v1
+Maltepe;Fındıklı;40619;63722;22.98;1;Çok düşük;False;0.0942;18.1413;0.0254;v1
+Maltepe;Girne;40618;19579;33.09;2;Düşük;False;0.1022;22.1155;0.0458;v1
+Maltepe;Gülensu;40622;13625;73.96;4;Yüksek;False;1.9083;71.633;0.0992;v1
+Maltepe;Gülsuyu;40621;14593;68.56;4;Yüksek;False;1.439;64.8941;0.0872;v1
+Maltepe;Küçükyalı Merkez;40611;25245;44.91;3;Orta;False;0.515;32.3232;0.0482;v1
+Maltepe;Yalı;40616;12277;82.88;5;Çok yüksek;False;2.525;98.3954;0.1336;v1
+Maltepe;Zümrütevler;40623;88023;39.58;2;Düşük;False;0.2954;27.7655;0.0474;v1
+Maltepe;Çınar;40608;20616;42.26;3;Orta;False;0.4366;29.2006;0.0468;v1
+Maltepe;İdealtepe;40609;24420;40.35;3;Orta;False;0.4095;28.7469;0.0432;v1
+Pendik;Ahmet Yesevi;40632;31296;47.4;3;Orta;False;0.2556;40.9637;0.0561;v1
+Pendik;Bahçelievler;40628;12627;57.44;4;Yüksek;False;0.7128;48.23;0.0644;v1
+Pendik;Ballıca;191755;591;38.75;2;Düşük;True;0.0;47.3773;0.0556;v1
+Pendik;Batı;40633;13891;59.72;4;Yüksek;False;0.8639;53.0559;0.0671;v1
+Pendik;Doğu;40627;14941;62.25;4;Yüksek;False;1.0039;54.414;0.072;v1
+Pendik;Dumlupınar;40626;26965;61.33;4;Yüksek;False;0.7046;51.845;0.0772;v1
+Pendik;Emirli;191757;267;33.72;2;Düşük;True;0.0;52.4345;0.04;v1
+Pendik;Ertuğrul Gazi;40635;12271;70.0;4;Yüksek;False;1.3039;58.6749;0.1017;v1
+Pendik;Esenler;40638;33574;29.19;2;Düşük;False;0.0894;23.2918;0.0364;v1
+Pendik;Esenyalı;40643;13957;44.89;3;Orta;False;0.7165;25.5786;0.0526;v1
+Pendik;Fatih;40647;21096;48.67;3;Orta;False;0.4266;42.8991;0.0509;v1
+Pendik;Fevzi Çakmak;40629;38271;38.32;2;Düşük;False;0.2352;29.6047;0.0441;v1
+Pendik;Göçbeyli;191759;1466;28.96;2;Düşük;False;0.0;34.1064;0.0412;v1
+Pendik;Güllü Bağlar;40640;19301;37.37;2;Düşük;False;0.0518;28.5996;0.053;v1
+Pendik;Güzelyalı;40634;33231;43.33;3;Orta;False;0.3912;29.7313;0.0514;v1
+Pendik;Harmandere;40636;10294;63.72;4;Yüksek;False;0.5829;42.8405;0.1055;v1
+Pendik;Kavakpınar;40646;65885;51.54;3;Orta;False;0.4098;43.1206;0.0587;v1
+Pendik;Kaynarca;40631;46198;45.44;3;Orta;False;0.4329;36.3869;0.0481;v1
+Pendik;Kurna;191761;1181;43.54;3;Orta;False;0.0;55.0381;0.0651;v1
+Pendik;Kurtdoğmuş;191763;604;13.6;1;Çok düşük;True;0.0;16.5563;0.0217;v1
+Pendik;Kurtköy;40654;39477;20.23;1;Çok düşük;False;0.0;18.8211;0.039;v1
+Pendik;Orhangazi;40650;27865;49.4;3;Orta;False;0.4665;44.4644;0.0503;v1
+Pendik;Orta;40645;3224;81.93;5;Çok yüksek;False;2.7916;128.7221;0.0955;v1
+Pendik;Ramazanoğlu;40639;2429;67.96;4;Yüksek;False;0.4117;90.5723;0.0929;v1
+Pendik;Sanayi;40651;2997;70.88;4;Yüksek;False;1.6683;71.7384;0.0881;v1
+Pendik;Sapan Bağları;40637;12225;65.26;4;Yüksek;False;1.0634;56.2781;0.0845;v1
+Pendik;Sülüntepe;40655;25750;47.54;3;Orta;False;0.233;37.9029;0.06;v1
+Pendik;Velibaba;40642;42505;44.18;3;Orta;False;0.1882;32.7256;0.0584;v1
+Pendik;Yayalar;40641;13500;45.61;3;Orta;False;0.0741;36.7407;0.066;v1
+Pendik;Yeni;40652;16122;70.63;4;Yüksek;False;1.3646;70.0285;0.0948;v1
+Pendik;Yenişehir;40653;65458;31.3;2;Düşük;False;0.0306;23.3127;0.0444;v1
+Pendik;Yeşilbağlar;40648;7093;63.68;4;Yüksek;False;0.8459;54.2789;0.0842;v1
+Pendik;Çamlık;40656;21548;39.3;2;Düşük;False;0.0464;28.5873;0.058;v1
+Pendik;Çamçeşme;40649;32389;41.37;3;Orta;False;0.3705;32.2949;0.0442;v1
+Pendik;Çınardere;40644;21816;59.05;4;Yüksek;False;0.6417;43.9127;0.0787;v1
+Pendik;Şeyhli;40630;19728;52.49;3;Orta;False;0.3041;42.1736;0.0692;v1
+Sancaktepe;Abdurrahmangazi;40579;49460;30.74;2;Düşük;False;0.0809;18.8233;0.0464;v1
+Sancaktepe;Akpınar;40575;25286;62.35;4;Yüksek;False;0.7119;52.9938;0.0813;v1
+Sancaktepe;Atatürk;98781;31919;9.53;1;Çok düşük;False;0.0;11.2472;0.0194;v1
+Sancaktepe;Emek;40759;27320;38.46;2;Düşük;False;0.1464;30.8931;0.0461;v1
+Sancaktepe;Eyüp Sultan;40578;24066;34.39;2;Düşük;False;0.0416;26.0949;0.0482;v1
+Sancaktepe;Fatih;40576;38699;40.84;3;Orta;False;0.1292;32.4815;0.053;v1
+Sancaktepe;Hilal;40776;6277;23.56;1;Çok düşük;False;0.0;25.0119;0.0381;v1
+Sancaktepe;Kemal Türkler;40761;22647;13.28;1;Çok düşük;False;0.0;14.5273;0.0266;v1
+Sancaktepe;Meclis;40762;27568;17.6;1;Çok düşük;False;0.0363;14.2557;0.0196;v1
+Sancaktepe;Merve;40775;21451;20.65;1;Çok düşük;False;0.0;21.3044;0.0354;v1
+Sancaktepe;Mevlana;40773;22651;29.58;2;Düşük;False;0.0883;19.1603;0.0428;v1
+Sancaktepe;Osmangazi;40580;54014;53.33;3;Orta;False;0.3147;40.2303;0.0746;v1
+Sancaktepe;Paşaköy;192001;1769;34.61;2;Düşük;False;0.0;36.7439;0.0538;v1
+Sancaktepe;Safa;40771;25062;28.77;2;Düşük;False;0.0399;20.6288;0.0418;v1
+Sancaktepe;Sarıgazi;40763;23865;38.11;2;Düşük;False;0.1676;29.4993;0.046;v1
+Sancaktepe;Veysel Karani;40574;26847;56.35;3;Orta;False;0.4842;45.2565;0.0703;v1
+Sancaktepe;Yenidoğan;40774;25082;11.18;1;Çok düşük;False;0.0;12.4791;0.0236;v1
+Sancaktepe;Yunus Emre;40772;29360;30.58;2;Düşük;False;0.0681;19.7548;0.0455;v1
+Sancaktepe;İnönü;40760;24157;9.07;1;Çok düşük;False;0.0;11.2183;0.0178;v1
+Sarıyer;Ayazağa;40686;34528;31.25;2;Düşük;False;0.0869;20.6789;0.0446;v1
+Sarıyer;Bahçeköy Kemer;40684;2258;11.75;1;Çok düşük;False;0.0;15.0576;0.0189;v1
+Sarıyer;Bahçeköy Merkez;40682;3558;11.12;1;Çok düşük;False;0.0;13.7718;0.0196;v1
+Sarıyer;Bahçeköy Yeni;40683;5041;9.51;1;Çok düşük;False;0.0;12.2991;0.0164;v1
+Sarıyer;Baltalimanı;40657;4978;29.96;2;Düşük;False;0.0;25.1105;0.0543;v1
+Sarıyer;Büyükdere;40658;8192;49.82;3;Orta;False;0.3662;36.0107;0.0644;v1
+Sarıyer;Cumhuriyet;40659;10677;20.68;1;Çok düşük;False;0.0;16.484;0.0432;v1
+Sarıyer;Darüşşafaka;40662;8877;26.35;2;Düşük;False;0.0;15.7711;0.0597;v1
+Sarıyer;Demirciköy;191765;1732;18.26;1;Çok düşük;False;0.0;19.6305;0.0315;v1
+Sarıyer;Emirgan;40663;7924;10.26;1;Çok düşük;False;0.0;10.9793;0.0231;v1
+Sarıyer;Fatih Sultan Mehmet;40664;15653;19.04;1;Çok düşük;False;0.0;18.5907;0.0361;v1
+Sarıyer;Ferahevler;40665;15013;10.88;1;Çok düşük;False;0.0;9.9913;0.0264;v1
+Sarıyer;Garipçe;191767;400;19.16;1;Çok düşük;True;0.0;17.5;0.0385;v1
+Sarıyer;Gümüşdere;191769;2423;22.77;1;Çok düşük;False;0.0;22.2864;0.04;v1
+Sarıyer;Huzur;40700;8568;17.4;1;Çok düşük;False;0.0;14.4725;0.04;v1
+Sarıyer;Kazım Karabekir Paşa;40667;7709;21.35;1;Çok düşük;False;0.0;20.4955;0.0395;v1
+Sarıyer;Kireçburnu;40668;6676;9.0;1;Çok düşük;False;0.0;5.692;0.0234;v1
+Sarıyer;Kocataş;40669;4417;19.28;1;Çok düşük;False;0.0;18.1118;0.0374;v1
+Sarıyer;Kumköy (Kilyos);191773;3949;18.51;1;Çok düşük;False;0.0;21.018;0.0295;v1
+Sarıyer;Kısırkaya;191771;439;37.61;2;Düşük;True;0.0;63.7813;0.0444;v1
+Sarıyer;Maden;40670;14064;29.79;2;Düşük;False;0.1422;19.0557;0.041;v1
+Sarıyer;Maslak;40704;14281;21.82;1;Çok düşük;False;0.14;1.8206;0.0398;v1
+Sarıyer;Poligon;40673;6220;15.95;1;Çok düşük;False;0.0;15.7556;0.0325;v1
+Sarıyer;Ptt Evleri;40674;5133;54.37;3;Orta;False;0.5845;34.0931;0.0734;v1
+Sarıyer;Pınar;40672;10922;30.04;2;Düşük;False;0.1831;17.8539;0.042;v1
+Sarıyer;Reşitpaşa;40675;16743;28.75;2;Düşük;False;0.1195;18.336;0.0414;v1
+Sarıyer;Rumelifeneri;191775;4679;12.19;1;Çok düşük;False;0.0;8.9763;0.0331;v1
+Sarıyer;Rumelihisarı;40676;9176;24.49;2;Düşük;False;0.0;21.2511;0.0446;v1
+Sarıyer;Rumelikavağı;40677;3562;35.56;2;Düşük;False;0.0;33.4082;0.0591;v1
+Sarıyer;Sarıyer Merkez;40671;11362;64.14;4;Yüksek;False;1.1442;48.0549;0.0851;v1
+Sarıyer;Tarabya;40678;17546;7.7;1;Çok düşük;False;0.0;8.264;0.0154;v1
+Sarıyer;Uskumruköy;191777;10520;15.28;1;Çok düşük;False;0.0;17.4905;0.026;v1
+Sarıyer;Yeni;40679;3122;60.86;4;Yüksek;False;0.9609;46.4446;0.0755;v1
+Sarıyer;Yeniköy;40680;14587;16.3;1;Çok düşük;False;0.0;17.1385;0.0307;v1
+Sarıyer;Zekeriyaköy;191779;24291;8.93;1;Çok düşük;False;0.0;9.5097;0.0191;v1
+Sarıyer;Çamlıtepe;40660;5645;17.11;1;Çok düşük;False;0.0;14.7033;0.0388;v1
+Sarıyer;Çayırbaşı;40661;4613;75.47;4;Yüksek;False;1.7342;61.9987;0.1287;v1
+Sarıyer;İstinye;40666;15405;60.04;4;Yüksek;False;0.8439;38.4291;0.088;v1
+Silivri;Akören;191835;1395;46.72;3;Orta;False;0.0;68.1004;0.0693;v1
+Silivri;Alibey;40920;16914;61.16;4;Yüksek;False;0.6503;60.0095;0.072;v1
+Silivri;Alipaşa;40927;1085;58.44;4;Yüksek;False;0.0;107.8341;0.1008;v1
+Silivri;Bekirli;191845;237;62.3;4;Yüksek;True;0.0;118.1435;0.1205;v1
+Silivri;Beyciler;191847;1380;46.79;3;Orta;False;0.0;50.0;0.0837;v1
+Silivri;Büyük Çavuşlu;40941;3268;47.39;3;Orta;False;0.0;44.3696;0.0933;v1
+Silivri;Cumhuriyet;40922;9598;73.68;4;Yüksek;False;0.9377;73.3486;0.1205;v1
+Silivri;Danamandıra;191853;1128;37.49;2;Düşük;False;0.0;28.3688;0.0753;v1
+Silivri;Değirmenköy Fevzipaşa;40933;3706;62.07;4;Yüksek;False;0.5397;50.7285;0.0887;v1
+Silivri;Değirmenköy İsmetpaşa;40934;3453;65.72;4;Yüksek;False;0.5792;64.0023;0.093;v1
+Silivri;Fatih;40918;6667;72.7;4;Yüksek;False;1.4999;68.0966;0.1039;v1
+Silivri;Gazitepe;40925;1212;59.18;4;Yüksek;False;0.0;102.3102;0.1094;v1
+Silivri;Gümüşyaka;40935;9930;65.72;4;Yüksek;False;0.1007;95.2669;0.107;v1
+Silivri;Kadıköy;40939;1405;81.51;5;Çok yüksek;False;1.4235;120.9964;0.1244;v1
+Silivri;Kavaklı Hürriyet;40937;1743;49.74;3;Orta;False;0.0;184.739;0.0499;v1
+Silivri;Kavaklı İstiklal;40936;2115;42.96;3;Orta;False;0.0;72.3404;0.0548;v1
+Silivri;Kurfallı;191855;552;55.89;3;Orta;True;0.0;86.9565;0.0979;v1
+Silivri;Küçük Kılıçlı;40924;312;56.86;3;Orta;True;0.0;96.1538;0.0989;v1
+Silivri;Mimar Sinan;40923;30443;62.81;4;Yüksek;False;0.3942;44.3123;0.113;v1
+Silivri;Ortaköy;40938;4773;68.28;4;Yüksek;False;0.419;73.9577;0.1058;v1
+Silivri;Piri Mehmet Paşa;40919;7741;71.3;4;Yüksek;False;1.2918;75.4424;0.0926;v1
+Silivri;Sayalar;191859;919;51.49;3;Orta;True;0.0;46.79;0.1157;v1
+Silivri;Selimpaşa;40940;25813;58.91;4;Yüksek;False;0.2712;58.6914;0.0842;v1
+Silivri;Semizkumlar;40926;37159;51.12;3;Orta;False;0.0807;29.4141;0.1055;v1
+Silivri;Seymen;191841;1049;52.65;3;Orta;False;0.0;83.8894;0.0839;v1
+Silivri;Yeni;40921;48526;56.35;3;Orta;False;0.2679;40.4731;0.0928;v1
+Silivri;Yolçatı;40932;382;63.42;4;Yüksek;True;0.0;167.5393;0.1065;v1
+Silivri;Çanta Balaban;40930;4885;59.46;4;Yüksek;False;0.0;99.8976;0.115;v1
+Silivri;Çanta Sancaktepe;40931;6448;63.93;4;Yüksek;False;0.1551;70.2543;0.1108;v1
+Silivri;Çayırdere;191851;1418;59.0;4;Yüksek;False;0.0;73.3427;0.1429;v1
+Silivri;Çeltik;191837;1080;61.84;4;Yüksek;False;0.0;131.4815;0.1054;v1
+Sultanbeyli;Abdurrahmangazi;40949;27559;60.18;4;Yüksek;False;0.6531;63.9718;0.0655;v1
+Sultanbeyli;Adil;40943;37789;17.14;1;Çok düşük;False;0.0;15.2955;0.0373;v1
+Sultanbeyli;Ahmet Yesevi;40942;29924;46.6;3;Orta;False;0.2673;43.6105;0.0519;v1
+Sultanbeyli;Akşemsettin;40956;14346;47.33;3;Orta;False;0.2091;43.9844;0.0557;v1
+Sultanbeyli;Battalgazi;40944;41182;43.12;3;Orta;False;0.1457;35.6952;0.0547;v1
+Sultanbeyli;Fatih;40951;21081;51.86;3;Orta;False;0.3321;52.7489;0.0561;v1
+Sultanbeyli;Hamidiye;40952;26424;59.93;4;Yüksek;False;0.6055;62.4811;0.0681;v1
+Sultanbeyli;Hasanpaşa;40948;17528;53.68;3;Orta;False;0.3994;54.4843;0.0583;v1
+Sultanbeyli;Mecidiye;40945;21900;50.77;3;Orta;False;0.3196;49.0868;0.0559;v1
+Sultanbeyli;Mehmet Akif;40950;29092;56.39;3;Orta;False;0.5156;54.3448;0.0612;v1
+Sultanbeyli;Mimar Sinan;40946;28524;25.18;2;Düşük;False;0.0;21.9464;0.0451;v1
+Sultanbeyli;Necip Fazıl;40954;24476;53.02;3;Orta;False;0.286;44.2066;0.07;v1
+Sultanbeyli;Orhangazi;40955;18477;57.61;4;Yüksek;False;0.4871;49.6834;0.0705;v1
+Sultanbeyli;Turgut Reis;40947;19889;37.12;2;Düşük;False;0.0503;37.3071;0.0426;v1
+Sultanbeyli;Yavuz Selim;40953;20717;54.39;3;Orta;False;0.3379;55.3169;0.062;v1
+Sultangazi;50. Yıl;40471;68529;32.68;2;Düşük;False;0.3064;25.9598;0.0308;v1
+Sultangazi;75. Yıl;40467;31720;17.09;1;Çok düşük;False;0.0631;12.2005;0.0222;v1
+Sultangazi;Cebeci;40474;59603;27.4;2;Düşük;False;0.1174;22.5995;0.0304;v1
+Sultangazi;Cumhuriyet;40465;13942;17.44;1;Çok düşük;False;0.0717;13.5562;0.0185;v1
+Sultangazi;Esentepe;40470;62645;22.39;1;Çok düşük;False;0.0639;17.7827;0.0265;v1
+Sultangazi;Eski Habipler;40356;14336;16.3;1;Çok düşük;False;0.0;9.6959;0.0427;v1
+Sultangazi;Gazi;40469;35135;39.16;2;Düşük;False;0.2846;22.5701;0.0541;v1
+Sultangazi;Habibler;40477;8163;25.81;2;Düşük;False;0.0;16.783;0.0567;v1
+Sultangazi;Malkoçoğlu;40476;13007;9.25;1;Çok düşük;False;0.0;12.5317;0.0123;v1
+Sultangazi;Sultançiftliği;40472;37094;22.6;1;Çok düşük;False;0.1348;17.2804;0.0228;v1
+Sultangazi;Uğur Mumcu;40473;41107;36.39;2;Düşük;False;0.3892;29.3624;0.0347;v1
+Sultangazi;Yayla;40377;7945;25.0;2;Düşük;False;0.0;23.6627;0.0432;v1
+Sultangazi;Yunus Emre;40466;51770;19.05;1;Çok düşük;False;0.0966;12.8839;0.0247;v1
+Sultangazi;Zübeyde Hanım;40468;30922;41.93;3;Orta;False;0.194;25.6452;0.0604;v1
+Sultangazi;İsmetpaşa;40475;53388;23.12;1;Çok düşük;False;0.1311;18.3562;0.0222;v1
+Tuzla;Akfırat;40725;3002;41.11;3;Orta;False;0.0;47.3018;0.0619;v1
+Tuzla;Anadolu;40730;832;38.77;2;Düşük;True;0.0;51.6827;0.0533;v1
+Tuzla;Aydınlı;40720;77407;59.09;4;Yüksek;False;0.4392;44.7892;0.0861;v1
+Tuzla;Aydıntepe;40717;27506;56.35;3;Orta;False;0.6544;40.682;0.0702;v1
+Tuzla;Cami;40724;6070;87.72;5;Çok yüksek;False;2.8007;120.0988;0.1579;v1
+Tuzla;Evliya Çelebi;40718;14855;70.39;4;Yüksek;False;0.8751;62.6725;0.1144;v1
+Tuzla;Fatih;40731;1201;34.54;2;Düşük;False;0.0;35.8035;0.0545;v1
+Tuzla;Mescit;40732;5760;62.54;4;Yüksek;False;0.3472;64.4097;0.0909;v1
+Tuzla;Mimar Sinan;40721;29105;88.0;5;Çok yüksek;False;3.4358;107.9883;0.1748;v1
+Tuzla;Orhanlı;40728;2023;69.65;4;Yüksek;False;0.9886;77.6075;0.0892;v1
+Tuzla;Orta;40729;12054;44.25;3;Orta;False;0.083;35.5898;0.0615;v1
+Tuzla;Postane;40719;22776;76.39;4;Yüksek;False;1.1855;82.4552;0.1209;v1
+Tuzla;Tepeören;40726;8028;38.96;2;Düşük;False;0.0;41.3553;0.0607;v1
+Tuzla;Yayla;40715;32127;66.81;4;Yüksek;False;0.9649;56.4945;0.0943;v1
+Tuzla;İstasyon;40723;26825;79.89;5;Çok yüksek;False;1.7894;71.9478;0.1589;v1
+Tuzla;İçmeler;40716;11908;68.35;4;Yüksek;False;1.0917;60.8834;0.096;v1
+Tuzla;Şifa;40722;32299;92.28;5;Çok yüksek;False;4.0559;128.8894;0.1952;v1
+Zeytinburnu;Beştelsiz;40838;20808;85.12;5;Çok yüksek;False;4.1811;110.1019;0.1191;v1
+Zeytinburnu;Gökalp;40834;17623;77.86;5;Çok yüksek;False;3.9153;63.0426;0.116;v1
+Zeytinburnu;Kazlıçeşme;40840;5941;81.93;5;Çok yüksek;False;3.5348;58.2394;0.183;v1
+Zeytinburnu;Maltepe;40843;12032;61.82;4;Yüksek;False;1.9116;15.0432;0.1735;v1
+Zeytinburnu;Merkezefendi;40842;23844;84.49;5;Çok yüksek;False;2.6422;109.7551;0.132;v1
+Zeytinburnu;Nuripaşa;40832;25261;87.4;5;Çok yüksek;False;4.0774;127.4692;0.1217;v1
+Zeytinburnu;Seyitnizam;40841;21530;84.14;5;Çok yüksek;False;3.6693;109.7538;0.119;v1
+Zeytinburnu;Sümer;40831;38053;87.72;5;Çok yüksek;False;3.5214;149.3181;0.1209;v1
+Zeytinburnu;Telsiz;40839;33987;72.18;4;Yüksek;False;3.8838;32.1888;0.1389;v1
+Zeytinburnu;Veliefendi;40836;23267;89.23;5;Çok yüksek;False;4.4699;146.1297;0.1242;v1
+Zeytinburnu;Yenidoğan;40833;9367;88.95;5;Çok yüksek;False;3.95;183.0896;0.1193;v1
+Zeytinburnu;Yeşiltepe;40835;18359;88.77;5;Çok yüksek;False;3.8128;231.4941;0.1176;v1
+Zeytinburnu;Çırpıcı;40837;25399;87.3;5;Çok yüksek;False;4.7246;108.6657;0.1366;v1
+Çatalca;Akalan;191781;1166;24.46;2;Düşük;False;0.0;9.434;0.0667;v1
+Çatalca;Atatürk;40903;1468;38.86;2;Düşük;False;0.0;159.4005;0.0169;v1
+Çatalca;Aydınlar;191783;860;40.81;3;Orta;True;0.0;289.5349;0.0204;v1
+Çatalca;Bahşayiş;40902;398;22.02;1;Çok düşük;True;0.0;12.5628;0.0545;v1
+Çatalca;Başak;191821;414;39.42;2;Düşük;True;0.0;449.2754;0.0;v1
+Çatalca;Belgrat;191823;411;25.0;2;Düşük;True;0.0;46.2287;0.0;v1
+Çatalca;Celepköy;191825;283;23.98;2;Düşük;True;0.0;42.4028;0.0;v1
+Çatalca;Dağyenice;191787;812;23.7;1;Çok düşük;True;0.0;9.8522;0.0625;v1
+Çatalca;Elbasan;191789;676;23.79;2;Düşük;True;0.0;0.0;0.0692;v1
+Çatalca;Fatih;40904;1390;20.88;1;Çok düşük;False;0.0;30.2158;0.0196;v1
+Çatalca;Ferhatpaşa;40897;28499;29.02;2;Düşük;False;0.1404;0.1053;0.0583;v1
+Çatalca;Gökçeali;191791;2068;31.07;2;Düşük;False;0.0;35.7834;0.0449;v1
+Çatalca;Gümüşpınar;191793;926;9.07;1;Çok düşük;True;0.0;3.2397;0.025;v1
+Çatalca;Hallaçlı;191795;1413;40.09;3;Orta;False;0.0;33.9703;0.0753;v1
+Çatalca;Hisarbeyli;191827;368;37.18;2;Düşük;True;0.0;135.8696;0.0;v1
+Çatalca;Kabakça;191801;2001;26.3;2;Düşük;False;0.0;7.996;0.0756;v1
+Çatalca;Kaleiçi;40898;7810;48.0;3;Orta;False;0.2561;29.7055;0.0729;v1
+Çatalca;Kalfa;191803;923;13.75;1;Çok düşük;True;0.0;17.3348;0.0196;v1
+Çatalca;Karacaköy Merkez;40916;2591;7.32;1;Çok düşük;False;0.0;5.0174;0.0157;v1
+Çatalca;Karamandere;191829;626;22.23;1;Çok düşük;True;0.0;28.754;0.0286;v1
+Çatalca;Kestanelik;191805;2503;14.93;1;Çok düşük;False;0.0;4.7942;0.0422;v1
+Çatalca;Kızılcaali;191807;201;41.63;3;Orta;True;0.0;164.1791;0.0286;v1
+Çatalca;Muratbey Merkez;40905;1435;20.09;1;Çok düşük;False;0.0;4.1812;0.0558;v1
+Çatalca;Nakkaş;40909;793;45.12;3;Orta;True;0.0;63.0517;0.0671;v1
+Çatalca;Oklalı;191809;1519;17.61;1;Çok düşük;False;0.0;10.5332;0.0449;v1
+Çatalca;Ormanlı;191831;1081;28.96;2;Düşük;False;0.0;63.8298;0.0161;v1
+Çatalca;Ovayenice;40901;1287;31.39;2;Düşük;False;0.0;0.777;0.1064;v1
+Çatalca;Subaşı;191815;1569;39.53;2;Düşük;False;0.0;56.0867;0.0535;v1
+Çatalca;Yalıköy;191833;1467;18.54;1;Çok düşük;False;0.0;27.2665;0.0149;v1
+Çatalca;Yaylacık;191817;53;34.96;2;Düşük;True;0.0;113.2075;0.0;v1
+Çatalca;Yazlık;191819;342;30.09;2;Düşük;True;0.0;73.0994;0.0;v1
+Çatalca;Çakıl;40899;2831;27.53;2;Düşük;False;0.0;2.8259;0.0848;v1
+Çatalca;Çanakça;191785;3046;18.67;1;Çok düşük;False;0.0;15.4301;0.0408;v1
+Çatalca;Çiftlikköy;40917;1965;22.32;1;Çok düşük;False;0.0;32.0611;0.0233;v1
+Çatalca;Örcünlü;191811;532;9.89;1;Çok düşük;True;0.0;7.5188;0.0263;v1
+Çatalca;Örencik;191813;1020;7.88;1;Çok düşük;False;0.0;6.8627;0.0182;v1
+Çatalca;İhsaniye;191797;1918;36.67;2;Düşük;False;0.0;30.7612;0.0671;v1
+Çatalca;İnceğiz;191799;1072;40.4;3;Orta;False;0.0;67.1642;0.0506;v1
+Çatalca;İzzettin;40900;1406;34.4;2;Düşük;False;0.0;62.5889;0.0374;v1
+Çekmeköy;Alemdağ;40749;10670;14.93;1;Çok düşük;False;0.0;13.1209;0.0357;v1
+Çekmeköy;Aydınlar;40766;20493;12.54;1;Çok düşük;False;0.0;14.444;0.024;v1
+Çekmeköy;Cumhuriyet;40769;17528;15.21;1;Çok düşük;False;0.0;16.8873;0.0273;v1
+Çekmeköy;Ekşioğlu;40751;11330;16.25;1;Çok düşük;False;0.0;15.887;0.0336;v1
+Çekmeköy;Güngören;40768;15599;10.82;1;Çok düşük;False;0.0;9.3596;0.028;v1
+Çekmeköy;Hamidiye;40754;29664;7.53;1;Çok düşük;False;0.0;3.9779;0.0182;v1
+Çekmeköy;Hüseyinli;191993;842;48.19;3;Orta;True;0.0;421.6152;0.043;v1
+Çekmeköy;Kirazlıdere;40770;10779;7.42;1;Çok düşük;False;0.0;2.041;0.0182;v1
+Çekmeköy;Koçullu;191995;1369;47.46;3;Orta;False;0.0;86.9248;0.06;v1
+Çekmeköy;Mehmet Akif;40755;33245;7.95;1;Çok düşük;False;0.0;1.2633;0.0208;v1
+Çekmeköy;Merkez;40756;33447;13.0;1;Çok düşük;False;0.0;13.6036;0.0285;v1
+Çekmeköy;Mimar Sinan;40757;27140;14.47;1;Çok düşük;False;0.0;16.9123;0.0243;v1
+Çekmeköy;Nişantepe;40752;13587;20.65;1;Çok düşük;False;0.0;29.3663;0.0205;v1
+Çekmeköy;Reşadiye;191997;2953;9.0;1;Çok düşük;False;0.0;0.0;0.0258;v1
+Çekmeköy;Soğukpınar;40767;10618;9.09;1;Çok düşük;False;0.0;5.6508;0.0238;v1
+Çekmeköy;Sultançiftliği;40764;21027;11.11;1;Çok düşük;False;0.0;1.3316;0.0329;v1
+Çekmeköy;Sırapınar;191999;1233;40.56;3;Orta;False;0.0;98.1346;0.0404;v1
+Çekmeköy;Taşdelen;40765;12849;9.75;1;Çok düşük;False;0.0;9.884;0.0227;v1
+Çekmeköy;Çamlık;40753;20454;8.51;1;Çok düşük;False;0.0;11.3914;0.0116;v1
+Çekmeköy;Çatalmeşe;40750;15233;13.49;1;Çok düşük;False;0.0;12.079;0.034;v1
+Çekmeköy;Ömerli;40758;5899;33.26;2;Düşük;False;0.1695;24.0719;0.042;v1
+Ümraniye;Adem Yavuz;98684;16699;44.0;3;Orta;False;0.1797;35.8704;0.0556;v1
+Ümraniye;Altınşehir;98685;28370;29.61;2;Düşük;False;0.141;24.4625;0.032;v1
+Ümraniye;Armağanevler;98686;39675;20.63;1;Çok düşük;False;0.0252;17.0888;0.0248;v1
+Ümraniye;Atakent;40748;20091;17.49;1;Çok düşük;False;0.0;20.5067;0.0268;v1
+Ümraniye;Atatürk;40735;23972;23.33;1;Çok düşük;False;0.1251;17.6456;0.0255;v1
+Ümraniye;Aşağı Dudullu;40742;15527;44.49;3;Orta;False;0.1932;32.0088;0.0597;v1
+Ümraniye;Cemil Meriç;98688;21995;57.68;4;Yüksek;False;0.6365;46.1014;0.0701;v1
+Ümraniye;Dumlupınar;98690;11793;35.39;2;Düşük;False;0.0;39.0062;0.0539;v1
+Ümraniye;Elmalıkent;98691;22509;25.91;2;Düşük;False;0.0;26.6116;0.042;v1
+Ümraniye;Esenevler;98692;26274;8.82;1;Çok düşük;False;0.0;10.8472;0.0169;v1
+Ümraniye;Esenkent;98709;21558;23.88;2;Düşük;False;0.0;26.9042;0.037;v1
+Ümraniye;Esenşehir;40747;20651;41.3;3;Orta;False;0.2421;33.5093;0.0479;v1
+Ümraniye;Fatih Sultan Mehmet;98693;4657;14.54;1;Çok düşük;False;0.0;15.6753;0.0282;v1
+Ümraniye;Hekimbaşı;40744;7403;29.49;2;Düşük;False;0.0;27.1512;0.0507;v1
+Ümraniye;Huzur;98694;12230;26.79;2;Düşük;False;0.0;29.1087;0.0412;v1
+Ümraniye;Ihlamurkuyu;40745;15817;48.6;3;Orta;False;0.3161;40.1467;0.058;v1
+Ümraniye;Kazım Karabekir;40743;15635;39.86;3;Orta;False;0.1279;37.0963;0.0449;v1
+Ümraniye;Madenler;98695;16003;18.04;1;Çok düşük;False;0.0;19.0589;0.0317;v1
+Ümraniye;Mehmet Akif;98696;26384;7.7;1;Çok düşük;False;0.0;8.5658;0.0153;v1
+Ümraniye;Namık Kemal;40736;28670;19.33;1;Çok düşük;False;0.0349;15.1378;0.025;v1
+Ümraniye;Necip Fazıl;98699;29138;51.75;3;Orta;False;0.3432;42.3845;0.0633;v1
+Ümraniye;Parseller;98700;15839;39.09;2;Düşük;False;0.0631;36.871;0.0471;v1
+Ümraniye;Site;98702;21536;39.09;2;Düşük;False;0.1393;30.4606;0.0501;v1
+Ümraniye;Tantavi;98704;11942;16.49;1;Çok düşük;False;0.0;15.2403;0.036;v1
+Ümraniye;Tatlısu;98705;23473;9.46;1;Çok düşük;False;0.0;9.5003;0.0219;v1
+Ümraniye;Tepeüstü;98706;13142;24.61;2;Düşük;False;0.0761;19.9361;0.0294;v1
+Ümraniye;Topağacı;98707;13141;34.51;2;Düşük;False;0.0;39.1903;0.0511;v1
+Ümraniye;Yamanevler;98708;19270;11.91;1;Çok düşük;False;0.0;13.0254;0.0252;v1
+Ümraniye;Yukarı Dudullu;40741;21576;29.75;2;Düşük;False;0.0463;24.9815;0.0375;v1
+Ümraniye;Çakmak;40738;37696;9.18;1;Çok düşük;False;0.0;11.2479;0.018;v1
+Ümraniye;Çamlık;98689;24194;7.88;1;Çok düşük;False;0.0;8.6385;0.0156;v1
+Ümraniye;İnkılap;40737;35479;27.96;2;Düşük;False;0.0282;21.8721;0.0381;v1
+Ümraniye;İstiklal;40739;47729;16.46;1;Çok düşük;False;0.021;12.3405;0.0218;v1
+Ümraniye;Şerifali;98703;9854;12.28;1;Çok düşük;False;0.0;13.4971;0.0258;v1
+Üsküdar;Acıbadem;40778;24109;24.74;2;Düşük;False;0.1244;15.9691;0.0346;v1
+Üsküdar;Ahmediye;98664;8180;46.12;3;Orta;False;0.489;38.1418;0.0455;v1
+Üsküdar;Altunizade;40781;12608;43.3;3;Orta;False;0.0793;70.9867;0.0386;v1
+Üsküdar;Aziz Mahmut Hüdayi;98665;8566;45.82;3;Orta;False;0.7004;19.9626;0.0646;v1
+Üsküdar;Bahçelievler;40785;23376;34.21;2;Düşük;False;0.1283;16.8977;0.0576;v1
+Üsküdar;Barbaros;40786;16742;36.67;2;Düşük;False;0.1792;28.5509;0.0439;v1
+Üsküdar;Beylerbeyi;40787;5169;41.0;3;Orta;False;0.0;63.8421;0.0539;v1
+Üsküdar;Bulgurlu;40788;30419;21.82;1;Çok düşük;False;0.0329;20.6121;0.0194;v1
+Üsküdar;Burhaniye;40789;16981;35.61;2;Düşük;False;0.0589;35.6281;0.0406;v1
+Üsküdar;Cumhuriyet;40790;37392;22.14;1;Çok düşük;False;0.0802;18.5334;0.0229;v1
+Üsküdar;Ferah;40794;21588;35.61;2;Düşük;False;0.3706;15.3789;0.0541;v1
+Üsküdar;Güzeltepe;40797;13541;22.0;1;Çok düşük;False;0.0738;12.4068;0.0371;v1
+Üsküdar;Kandilli;40806;1414;43.0;3;Orta;False;0.0;112.447;0.0419;v1
+Üsküdar;Kirazlıtepe;40808;11075;34.77;2;Düşük;False;0.4515;10.8352;0.0557;v1
+Üsküdar;Kuleli;40810;4064;35.6;2;Düşük;False;0.0;42.3228;0.0511;v1
+Üsküdar;Kuzguncuk;40811;3827;51.26;3;Orta;False;0.2613;70.0287;0.0509;v1
+Üsküdar;Küplüce;40813;16577;27.09;2;Düşük;False;0.181;13.754;0.0422;v1
+Üsküdar;Küçük Çamlıca;98667;10955;36.26;2;Düşük;False;0.0;42.5377;0.0527;v1
+Üsküdar;Küçüksu;40812;18707;27.77;2;Düşük;False;0.0535;19.1372;0.0408;v1
+Üsküdar;Kısıklı;40809;19905;32.11;2;Düşük;False;0.1507;23.6624;0.0402;v1
+Üsküdar;Mehmet Akif Ersoy;40814;18182;30.95;2;Düşük;False;0.22;16.9398;0.0442;v1
+Üsküdar;Mimar Sinan;98668;11364;66.28;4;Yüksek;False;1.496;63.534;0.0762;v1
+Üsküdar;Muratreis;40815;13566;44.07;3;Orta;False;0.6634;30.9598;0.044;v1
+Üsküdar;Salacak;40804;9212;57.0;3;Orta;False;0.5428;98.5671;0.0449;v1
+Üsküdar;Selami Ali;40819;12874;38.67;2;Düşük;False;0.4661;22.9144;0.0448;v1
+Üsküdar;Selimiye;40820;8611;54.18;3;Orta;False;0.4645;37.8586;0.0719;v1
+Üsküdar;Sultantepe;98669;10543;65.23;4;Yüksek;False;0.8536;84.2265;0.0683;v1
+Üsküdar;Valide-İ Atik;40828;19455;48.67;3;Orta;False;0.514;48.4194;0.0433;v1
+Üsküdar;Yavuztürk;40830;30818;22.7;1;Çok düşük;False;0.0973;12.5576;0.037;v1
+Üsküdar;Zeynep Kamil;98670;11525;31.09;2;Düşük;False;0.3471;20.9111;0.0326;v1
+Üsküdar;Çengelköy;98666;13272;37.89;2;Düşük;False;0.226;24.1109;0.0513;v1
+Üsküdar;Ünalan;40827;34492;38.09;2;Düşük;False;0.2899;26.5279;0.0449;v1
+Üsküdar;İcadiye;40802;15185;49.61;3;Orta;False;0.3951;51.4982;0.0489;v1
+Şile;Ahmetli;191861;3497;20.25;1;Çok düşük;False;0.0;11.7243;0.0513;v1
+Şile;Akçakese;191863;518;22.02;1;Çok düşük;True;0.0;23.166;0.037;v1
+Şile;Alacalı;191947;681;14.02;1;Çok düşük;True;0.0;19.0896;0.0145;v1
+Şile;Avcıkoru;191949;129;30.72;2;Düşük;True;0.0;38.7597;0.0417;v1
+Şile;Ağaçdere;191927;129;37.26;2;Düşük;True;0.0;46.5116;0.0526;v1
+Şile;Ağva Merkez;40961;2239;17.07;1;Çok düşük;False;0.0;17.8651;0.0311;v1
+Şile;Balibey;40960;4197;8.79;1;Çok düşük;False;0.0;11.675;0.0126;v1
+Şile;Bucaklı;191897;400;18.91;1;Çok düşük;True;0.0;25.0;0.0227;v1
+Şile;Bıçkıdere;191951;364;44.02;3;Orta;True;0.0;43.956;0.0784;v1
+Şile;Darlık;191869;193;33.32;2;Düşük;True;0.0;25.9067;0.0625;v1
+Şile;Değirmençayırı;191931;614;44.37;3;Orta;True;0.0;48.8599;0.0729;v1
+Şile;Doğancılı;191953;948;10.75;1;Çok düşük;True;0.0;14.7679;0.0125;v1
+Şile;Erenler;191871;232;7.18;1;Çok düşük;True;0.0;8.6207;0.0;v1
+Şile;Esenceli;191955;100;43.63;3;Orta;True;0.0;40.0;0.0833;v1
+Şile;Geredeli;191903;730;33.54;2;Düşük;True;0.0;38.3562;0.0495;v1
+Şile;Göksu;191909;307;45.49;3;Orta;True;0.0;45.6026;0.0833;v1
+Şile;Göçe;191905;871;25.53;2;Düşük;True;0.0;18.3697;0.0536;v1
+Şile;Hacı Kasım;40958;1063;7.53;1;Çok düşük;False;0.0;9.4073;0.0;v1
+Şile;Hacıllı;191911;274;38.77;2;Düşük;True;0.0;36.4964;0.0667;v1
+Şile;Hasanlı;191933;303;42.63;3;Orta;True;0.0;39.604;0.0789;v1
+Şile;Kabakoz;191877;790;26.96;2;Düşük;True;0.0;24.0506;0.0485;v1
+Şile;Kadıköy;191915;252;7.04;1;Çok düşük;True;0.0;7.9365;0.0;v1
+Şile;Kalem;191917;349;21.58;1;Çok düşük;True;0.0;28.6533;0.0263;v1
+Şile;Karabeyli;191879;239;26.21;2;Düşük;True;0.0;29.2887;0.04;v1
+Şile;Karacaköy;191881;352;16.05;1;Çok düşük;True;0.0;17.0455;0.0303;v1
+Şile;Karakiraz;191957;320;15.84;1;Çok düşük;True;0.0;15.625;0.0323;v1
+Şile;Karamandere;191883;375;22.39;1;Çok düşük;True;0.0;21.3333;0.04;v1
+Şile;Kervansaray;191959;430;17.91;1;Çok düşük;True;0.0;16.2791;0.037;v1
+Şile;Korucu;191887;245;25.07;2;Düşük;True;0.0;16.3265;0.0556;v1
+Şile;Kumbaba;40957;1710;23.91;2;Düşük;False;0.0;32.7485;0.0283;v1
+Şile;Kurfallı;191919;330;17.53;1;Çok düşük;True;0.0;21.2121;0.025;v1
+Şile;Kurna;191963;279;10.05;1;Çok düşük;True;0.0;14.3369;0.0;v1
+Şile;Kömürlük;191961;258;6.96;1;Çok düşük;True;0.0;7.7519;0.0;v1
+Şile;Kızılca;191885;738;29.53;2;Düşük;True;0.0;21.6802;0.058;v1
+Şile;Meşrutiyet;191889;2484;7.79;1;Çok düşük;False;0.0;4.4283;0.0189;v1
+Şile;Oruçoğlu;191965;456;41.98;3;Orta;True;0.0;41.6667;0.0714;v1
+Şile;Osmanköy;191935;306;43.91;3;Orta;True;0.0;32.6797;0.0968;v1
+Şile;Ovacık;191891;164;31.28;2;Düşük;True;0.0;24.3902;0.0588;v1
+Şile;Sahilköy;191967;1078;15.93;1;Çok düşük;False;0.0;21.3358;0.0164;v1
+Şile;Satmazlı;191893;453;34.09;2;Düşük;True;0.0;24.2826;0.0698;v1
+Şile;Sofular;191969;362;9.7;1;Çok düşük;True;0.0;13.8122;0.0;v1
+Şile;Sortullu;191937;159;40.44;3;Orta;True;0.0;31.4465;0.0833;v1
+Şile;Soğullu;191921;196;47.49;3;Orta;True;0.0;51.0204;0.0857;v1
+Şile;Ulupelit;191971;242;44.86;3;Orta;True;0.0;49.5868;0.075;v1
+Şile;Yaka;191939;328;43.72;3;Orta;True;0.0;30.4878;0.1;v1
+Şile;Yaylalı;191941;70;46.75;3;Orta;True;0.0;57.1429;0.0769;v1
+Şile;Yazımanayır;191943;201;42.19;3;Orta;True;0.0;44.7761;0.069;v1
+Şile;Yeniköy;191895;479;20.26;1;Çok düşük;True;0.0;20.8768;0.0357;v1
+Şile;Yeşilvadi;191945;326;22.09;1;Çok düşük;True;0.0;12.2699;0.0556;v1
+Şile;Çataklı;191899;248;40.58;3;Orta;True;0.0;36.2903;0.0741;v1
+Şile;Çavuş;40959;13106;9.56;1;Çok düşük;False;0.0;9.9191;0.0217;v1
+Şile;Çayırbaşı;191867;1555;11.04;1;Çok düşük;False;0.0;11.5756;0.0253;v1
+Şile;Çelebi;191901;265;10.54;1;Çok düşük;True;0.0;15.0943;0.0;v1
+Şile;Çengilli;191929;226;41.28;3;Orta;True;0.0;39.823;0.0714;v1
+Şile;Üvezli;191973;571;6.65;1;Çok düşük;True;0.0;5.2539;0.0;v1
+Şile;İmrendere;191873;469;19.26;1;Çok düşük;True;0.0;21.322;0.0308;v1
+Şile;İmrenli;191875;412;20.49;1;Çok düşük;True;0.0;24.2718;0.0308;v1
+Şile;İsaköy;191913;286;38.51;2;Düşük;True;0.0;38.4615;0.0625;v1
+Şile;Şuayipli;191923;303;13.91;1;Çok düşük;True;0.0;19.802;0.0;v1
+Şişli;19 Mayıs;40685;10703;29.05;2;Düşük;False;0.2803;13.5476;0.0432;v1
+Şişli;Bozkurt;40687;9649;32.56;2;Düşük;False;0.3109;18.033;0.0427;v1
+Şişli;Cumhuriyet;40688;7635;28.77;2;Düşük;False;0.3929;12.5737;0.0403;v1
+Şişli;Duatepe;40689;7388;29.42;2;Düşük;False;0.2707;15.5658;0.0411;v1
+Şişli;Ergenekon;40690;2287;41.37;3;Orta;False;0.8745;20.9882;0.0472;v1
+Şişli;Esentepe;40691;7038;22.37;1;Çok düşük;False;0.0;16.482;0.0481;v1
+Şişli;Eskişehir;40692;11231;43.05;3;Orta;False;0.4452;25.4652;0.0537;v1
+Şişli;Feriköy;40693;13456;33.12;2;Düşük;False;0.3716;17.0184;0.0437;v1
+Şişli;Fulya;40694;16382;23.95;2;Düşük;False;0.2442;11.7202;0.0352;v1
+Şişli;Gülbahar;40695;22921;26.11;2;Düşük;False;0.1745;13.6556;0.0405;v1
+Şişli;Halaskargazi;40698;1612;21.16;1;Çok düşük;False;0.0;19.2308;0.0404;v1
+Şişli;Halide Edip Adıvar;40696;16468;27.26;2;Düşük;False;0.1214;16.1525;0.041;v1
+Şişli;Halil Rıfat Paşa;40697;6594;32.84;2;Düşük;False;0.1517;15.317;0.0556;v1
+Şişli;Harbiye;40699;2225;22.61;1;Çok düşük;False;0.0;17.5281;0.046;v1
+Şişli;Kaptanpaşa;40701;3059;19.26;1;Çok düşük;False;0.0;17.6528;0.0385;v1
+Şişli;Kuştepe;40702;14678;45.44;3;Orta;False;0.4769;27.0473;0.057;v1
+Şişli;Mahmut Şevket Paşa;40703;18074;41.05;3;Orta;False;0.4426;24.3444;0.0506;v1
+Şişli;Mecidiyeköy;40705;19289;29.05;2;Düşük;False;0.2592;14.8271;0.0425;v1
+Şişli;Merkez;40706;13206;28.32;2;Düşük;False;0.3029;14.6903;0.0398;v1
+Şişli;Meşrutiyet;40707;6920;48.74;3;Orta;False;0.8671;27.1676;0.0587;v1
+Şişli;Paşa;40708;18827;41.23;3;Orta;False;0.3187;21.7772;0.0586;v1
+Şişli;Teşvikiye;40709;10541;28.86;2;Düşük;False;0.2846;14.7045;0.0411;v1
+Şişli;Yayla;40710;11125;47.02;3;Orta;False;0.4494;27.6854;0.061;v1
+Şişli;İnönü;40711;3207;46.6;3;Orta;False;0.3118;32.4291;0.0596;v1
+Şişli;İzzet Paşa;40712;7444;39.28;2;Düşük;False;0.403;21.2251;0.0513;v1

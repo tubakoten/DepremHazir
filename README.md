@@ -26,6 +26,9 @@ llm/          Hane profili çıkarma: şema, Ollama scripti, doğruluk testi
 data/raw/     Ham veri (değiştirilmez): İBB 2020 deprem senaryosu, TÜİK 2025 mahalle nüfusu,
               KAYNAKLAR.md (link, tarih, lisans), VERI_KONTROL_RAPORU.md
 data/manual/  Elle girilmiş yardımcı veri (resmi değil): yaklaşık ilçe/pilot mahalle koordinatları
+data/scripts/ Veri işleme: merge_ibb_tuik.py (İBB+TÜİK birleştirme), risk_score.py (göreli risk puanı)
+data/processed/ Scriptlerin çıktıları (backend bunları okur)
+belgeler/     Yöntem belgeleri (risk_yontemi.md)
 ```
 
 ## LLM testi (llm/)

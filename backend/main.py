@@ -30,6 +30,10 @@ async def lifespan(_: FastAPI):
         len(DB.mahalleler),
         len(DB.riskler),
     )
+    if DB.puanli:
+        log.info("Risk puanı: %d mahallede var (data/processed/mahalle_risk.csv).", DB.puanli)
+    else:
+        log.warning("Risk puanı yok: önce `python data/scripts/risk_score.py` çalıştırın. riskSinifi null dönecek.")
     if DB.eslesmeyen:
         log.info("UAVT ile İBB'ye bağlanamayan %d mahalle: %s", len(DB.eslesmeyen), "; ".join(DB.eslesmeyen))
     hane.modeli_isit()

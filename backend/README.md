@@ -19,6 +19,7 @@ uvicorn main:app --host 0.0.0.0 --port 8000 --reload
 - Belgeler ve deneme ekranı: http://localhost:8000/docs
 - Açılışta terminalde şu satırlar görünmeli:
   `Veri yüklendi: 39 ilçe, 961 mahalle, 950 mahallede İBB senaryo verisi var.`
+  `Risk puanı: 950 mahallede var (data/processed/mahalle_risk.csv).`
   `Ollama hazır: qwen2.5:3b belleğe yüklendi.` (Ollama kapalıysa uyarı yazar; diğer uçlar yine çalışır)
 
 ### Ollama (yalnızca hane profili ucu için)
@@ -76,7 +77,11 @@ Kimlikler (`id`) Türkçe karakterleri sadeleştirilmiş adlardır: `kadikoy`, `
 - UAVT'si farklı olup sadece adla eşleşen 8 kayıt (Beykoz, Silivri, Şile köyleri) **bağlanmaz**;
   rapor bunların hasar ataması için kullanılmamasını söylüyor. TÜİK'e yeni giren 3 mahalle
   (15 Temmuz, 5.Levent, Finanskent) İBB'de yok. Bu 11 mahallede risk ucu 404 döner.
-- `riskPuani` ve `riskSinifi` **null**: puanlama yöntemi henüz belgelenmedi.
+- `riskPuani` (0–100) ve `riskSinifi` (1–5) `data/processed/mahalle_risk.csv`'den gelir; yöntem
+  `belgeler/risk_yontemi.md`. Puan **görelidir** (İstanbul'daki 950 mahalle içinde). Dosya yoksa ikisi de null.
+  Yeniden üretmek için (repo kökünden): `pip install -r data/scripts/requirements.txt`,
+  `python data/scripts/merge_ibb_tuik.py`, `python data/scripts/risk_score.py`.
+- `geciciBarinma` birimi **hane**dir (ilçe kitapçıklarıyla doğrulandı).
 - Koordinatlar resmi değildir: `data/manual/yaklasik_konumlar.json` elle girilmiş yaklaşık ilçe
   merkezleri ve yalnızca pilot ilçe mahalle merkezleri içerir. Diğer mahallelerde `merkez: null`.
   Mahalle sınırları (OSM) gelince bu dosya kaldırılacak.

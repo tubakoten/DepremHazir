@@ -27,15 +27,21 @@ VERI_KLASORU = Path(
 IBB_CSV = VERI_KLASORU / "raw" / "deprem_senaryosu_ibb.csv"
 TUIK_CSV = VERI_KLASORU / "raw" / "tuik_istanbul_mahalle_nufus_temiz.csv"
 KONUM_JSON = VERI_KLASORU / "manual" / "yaklasik_konumlar.json"
+# data/scripts/risk_score.py çıktısı. Yoksa riskPuani / riskSinifi null kalır.
+RISK_CSV = VERI_KLASORU / "processed" / "mahalle_risk.csv"
 
 PILOT_ILCELER = {"kadikoy", "maltepe"}
 
 IBB_KAYNAK = Kaynak(ad="İBB Deprem Senaryosu Analiz Sonuçları", yil=2020)
 TUIK_KAYNAK = Kaynak(ad="TÜİK ADNKS mahalle nüfusu", yil=2025)
+YONTEM_KAYNAK = Kaynak(ad="DepremHazır göreli risk yöntemi v1 (belgeler/risk_yontemi.md)", yil=2026)
 
 UYARI = (
-    "Bu sayılar İBB'nin 2020 deprem senaryosu sonuçlarıdır; bir tahmin veya kesin hasar "
+    "Bu sayılar İBB'nin 2020 deprem senaryosu (Mw 7,5, gece) sonuçlarıdır; bir tahmin veya kesin hasar "
     "beklentisi değildir. Binanızın durumu için uzman incelemesi gerekir."
+)
+UYARI_DUSUK_NUFUS = (
+    " Bu mahallede az kişi yaşadığı için oranlar küçük sayılara dayanıyor; risk sınıfını dikkatle yorumlayın."
 )
 
 # İBB CSV sütunu → API alanı
@@ -74,6 +80,13 @@ def tr_sirala(s: str) -> list[int]:
     return [alfabe.find(c) if c in alfabe else 100 + ord(c) for c in tr_lower(s)]
 
 
+def _risk_puanlari() -> dict[str, dict[str, str]]:
+    """UAVT → risk satırı. Dosya yoksa boş sözlük (puanlar null kalır)."""
+    if not RISK_CSV.exists():
+        return {}
+    return {r["uavt"]: r for r in _csv(RISK_CSV)}
+
+
 def _csv(yol: Path) -> list[dict[str, str]]:
     with open(yol, encoding="utf-8-sig", newline="") as f:
         return list(csv.DictReader(f, delimiter=";"))
@@ -86,12 +99,14 @@ class Veri:
     ilce_mahalleleri: dict[str, list[Mahalle]]  # ilceId → sıralı liste
     riskler: dict[str, MahalleRisk]  # mahalleId → MahalleRisk (yalnızca eşleşenler)
     eslesmeyen: list[str]  # risk verisi olmayan mahalleler (rapor için)
+    puanli: int  # risk puanı olan mahalle sayısı (0 → risk_score.py çalıştırılmamış)
 
 
 def yukle() -> Veri:
     tuik = _csv(TUIK_CSV)
     ibb = _csv(IBB_CSV)
     konum = json.loads(KONUM_JSON.read_text(encoding="utf-8"))
+    puanlar = _risk_puanlari()
 
     ibb_uavt = {r["mahalle_koy_uavt"].strip(): r for r in ibb}
     if len(ibb_uavt) != len(ibb):
@@ -142,19 +157,21 @@ def yukle() -> Veri:
         if satir is None:
             eslesmeyen.append(f"{ilce_ad} / {mah_ad} ({uavt})")
             continue
+        p = puanlar.get(uavt)
         riskler[mid] = MahalleRisk(
             mahalleId=mid,
             uavtKodu=uavt,
-            riskPuani=None,
-            riskSinifi=None,
+            riskPuani=float(p["risk_puani"]) if p else None,
+            riskSinifi=int(p["risk_sinifi"]) if p else None,
             gostergeler=Gostergeler(**{alan: int(satir[sutun]) for sutun, alan in IBB_SUTUNLARI.items()}),
             nufus=int(r["Nüfus"]),
-            kaynaklar=[IBB_KAYNAK, TUIK_KAYNAK],
+            kaynaklar=[IBB_KAYNAK, TUIK_KAYNAK, *([YONTEM_KAYNAK] if p else [])],
             ibbKaydi=IbbKaydi(ilce=satir["ilce_adi"], mahalle=satir["mahalle_adi"], uavtKodu=uavt),
-            uyari=UYARI,
+            uyari=UYARI + (UYARI_DUSUK_NUFUS if p and p["dusuk_nufus"] == "True" else ""),
         )
 
     for liste in ilce_mahalleleri.values():
         liste.sort(key=lambda m: tr_sirala(m.ad))
 
-    return Veri(ilceler, mahalleler, ilce_mahalleleri, riskler, eslesmeyen)
+    puanli = sum(1 for r in riskler.values() if r.riskPuani is not None)
+    return Veri(ilceler, mahalleler, ilce_mahalleleri, riskler, eslesmeyen, puanli)

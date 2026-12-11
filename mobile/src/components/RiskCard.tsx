@@ -68,9 +68,14 @@ export function RiskCard({ mahalleAdi, risk, loading, error }: Props) {
         <>
           <View style={styles.levelRow}>
             <View style={[styles.dot, { backgroundColor: colors.risk[sinif] }]} />
-            <AppText variant="bodyMedium">
+            <AppText variant="bodyMedium" style={{ flex: 1 }}>
               Göreli risk: {RISK_ETIKET[sinif]} ({sinif}/5)
             </AppText>
+            {risk.riskPuani !== null && (
+              <AppText variant="caption" color={colors.textMuted}>
+                puan {Math.round(risk.riskPuani)}/100
+              </AppText>
+            )}
           </View>
           <View style={styles.scale}>
             {([1, 2, 3, 4, 5] as RiskSinifi[]).map((s) => (
@@ -80,6 +85,10 @@ export function RiskCard({ mahalleAdi, risk, loading, error }: Props) {
               />
             ))}
           </View>
+          <AppText variant="caption" color={colors.textMuted} style={{ marginTop: spacing.xs }}>
+            İstanbul'daki mahalleler senaryodaki can güvenliği, barınma ihtiyacı ve ağır bina hasarına göre 5
+            eşit gruba ayrıldı; {mahalleAdi} {sinif}. grupta (1 en az, 5 en çok etkilenen).
+          </AppText>
         </>
       ) : (
         <AppText variant="bodySm" color={colors.textMuted} style={{ marginTop: spacing.xs }}>
@@ -89,7 +98,7 @@ export function RiskCard({ mahalleAdi, risk, loading, error }: Props) {
 
       <View style={styles.grid}>
         <Stat label="Ağır / çok ağır hasarlı bina" value={sayiYazi(agirToplam)} />
-        <Stat label="Geçici barınma ihtiyacı" value={`${sayiYazi(g.geciciBarinma)} kişi`} />
+        <Stat label="Geçici barınma ihtiyacı" value={`${sayiYazi(g.geciciBarinma)} hane`} />
         <Stat label="Hastanede tedavi" value={sayiYazi(g.hastanedeTedavi)} />
         <Stat label="Nüfus (2025)" value={risk.nufus ? sayiYazi(risk.nufus) : '—'} />
       </View>
