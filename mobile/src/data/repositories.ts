@@ -23,6 +23,7 @@ import type {
   Ilce,
   Mahalle,
   MahalleRisk,
+  MahalleSiniri,
   ToplanmaAlani,
   VeriKaynagiBilgisi,
 } from './types';
@@ -36,6 +37,8 @@ export interface KonumRepository {
   ilceler(): Promise<Ilce[]>;
   mahalleler(ilceId: string): Promise<Mahalle[]>;
   mahalle(mahalleId: string): Promise<Mahalle | undefined>;
+  /** Haritada boyanacak poligonlar (backend: OSM, pilot ilçeler). Mock'ta yok. */
+  sinirlar(ilceId: string): Promise<MahalleSiniri[]>;
 }
 
 const mockKonum: KonumRepository = {
@@ -43,6 +46,7 @@ const mockKonum: KonumRepository = {
   ilceler: () => wait(ILCELER),
   mahalleler: (ilceId) => wait(MAHALLELER.filter((m) => m.ilceId === ilceId)),
   mahalle: (id) => wait(MAHALLELER.find((m) => m.id === id)),
+  sinirlar: () => wait([]),
 };
 
 const apiKonum: KonumRepository = {
@@ -50,6 +54,7 @@ const apiKonum: KonumRepository = {
   ilceler: () => getWithOfflineCache<Ilce[]>('/ilceler'),
   mahalleler: (ilceId) => getWithOfflineCache<Mahalle[]>(`/ilceler/${ilceId}/mahalleler`),
   mahalle: (id) => getWithOfflineCache<Mahalle>(`/mahalleler/${id}`),
+  sinirlar: (ilceId) => getWithOfflineCache<MahalleSiniri[]>(`/ilceler/${ilceId}/mahalle-sinirlari`),
 };
 
 /* ---------------- Risk ---------------- */
@@ -122,7 +127,7 @@ const apiAsistan: AsistanRepository = {
  * Backend'e yeni uç eklenince ilgili satırı true yapın.
  */
 const API_HAZIR = {
-  konum: true, // GET /ilceler, /ilceler/{id}/mahalleler, /mahalleler/{id}   (issue #7)
+  konum: true, // GET /ilceler, /ilceler/{id}/mahalleler, /mahalle-sinirlari, /mahalleler/{id}   (#7, #4)
   risk: true, // GET /mahalleler/{id}/risk                                    (issue #7)
   toplanma: false, // GET /mahalleler/{id}/toplanma-alanlari
   hane: true, // POST /hane/cikar → llm/extract.py (qwen2.5:3b)      (issue #12)

@@ -41,9 +41,35 @@ def test_pilot_mahalleler(client):
     assert len(kadikoy) == 21 and len(maltepe) == 18
     acibadem = next(m for m in kadikoy if m["id"] == "kadikoy-acibadem")
     assert acibadem["uavtKodu"] == "40509" and acibadem["merkez"] is not None
+    # Pilot ilçelerde her mahallenin merkezi var (OSM poligonundan)
+    assert all(m["merkez"] for m in kadikoy + maltepe)
     # Pilot dışı mahallelerde koordinat uydurulmaz
     adalar = client.get("/ilceler/adalar/mahalleler").json()
     assert all(m["merkez"] is None for m in adalar)
+
+
+def _icinde(nokta, halka):
+    """Işın atma ile nokta-poligon testi (enlem/boylam)."""
+    x, y = nokta["longitude"], nokta["latitude"]
+    ic = False
+    for a, b in zip(halka, halka[1:]):
+        if (a["latitude"] > y) != (b["latitude"] > y):
+            xk = a["longitude"] + (y - a["latitude"]) * (b["longitude"] - a["longitude"]) / (b["latitude"] - a["latitude"])
+            if x < xk:
+                ic = not ic
+    return ic
+
+
+def test_mahalle_sinirlari(client):
+    kadikoy = client.get("/ilceler/kadikoy/mahalle-sinirlari").json()
+    maltepe = client.get("/ilceler/maltepe/mahalle-sinirlari").json()
+    assert len(kadikoy) == 21 and len(maltepe) == 18
+    assert all(s["riskSinifi"] in (1, 2, 3, 4, 5) for s in kadikoy + maltepe)
+    merkezler = {m["id"]: m["merkez"] for i in ("kadikoy", "maltepe") for m in client.get(f"/ilceler/{i}/mahalleler").json()}
+    # Her mahallenin merkezi kendi poligonunun içinde
+    assert all(_icinde(merkezler[s["mahalleId"]], s["halkalar"][0]) for s in kadikoy + maltepe)
+    assert client.get("/ilceler/adalar/mahalle-sinirlari").json() == []
+    assert client.get("/ilceler/yok/mahalle-sinirlari").status_code == 404
 
 
 def test_kadikoy_acibadem_gercek_ibb_sayilari(client):
@@ -132,3 +158,5 @@ def test_alan_adlari_types_ts_ile_ayni(client):
     assert set(mahalle) == _ts_alanlari("Mahalle")
     assert set(risk) == _ts_alanlari("MahalleRisk")
     assert set(risk["gostergeler"]) == _ts_gostergeler()
+    sinir = client.get("/ilceler/kadikoy/mahalle-sinirlari").json()[0]
+    assert set(sinir) == _ts_alanlari("MahalleSiniri")

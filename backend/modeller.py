@@ -30,8 +30,17 @@ class Mahalle(BaseModel):
     ad: str = Field(description="TÜİK 2025 yazımı (güncel idari ad)")
     uavtKodu: str | None
     merkez: Coordinate | None = Field(
-        description="YAKLAŞIK; yalnızca pilot ilçelerde var, diğerlerinde null (mahalle sınırları gelince hesaplanacak)"
+        description="Pilot ilçelerde OSM poligonunun ağırlık merkezi; diğer ilçelerde null"
     )
+
+
+class MahalleSiniri(BaseModel):
+    """Haritada boyanacak mahalle poligonu (OSM, data/processed/mahalle_sinirlari_pilot.geojson)."""
+
+    mahalleId: str
+    ad: str
+    riskSinifi: Literal[1, 2, 3, 4, 5] | None
+    halkalar: list[list[Coordinate]] = Field(description="İlk halka dış sınır, varsa sonrakiler delik")
 
 
 class Gostergeler(BaseModel):

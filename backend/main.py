@@ -14,7 +14,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 import hane
 import veri
-from modeller import HaneCikarimSonucu, HaneCikarIstek, Ilce, Mahalle, MahalleRisk, Saglik
+from modeller import HaneCikarimSonucu, HaneCikarIstek, Ilce, Mahalle, MahalleRisk, MahalleSiniri, Saglik
 
 log = logging.getLogger("uvicorn.error")
 DB: veri.Veri
@@ -34,6 +34,7 @@ async def lifespan(_: FastAPI):
         log.info("Risk puanı: %d mahallede var (data/processed/mahalle_risk.csv).", DB.puanli)
     else:
         log.warning("Risk puanı yok: önce `python data/scripts/risk_score.py` çalıştırın. riskSinifi null dönecek.")
+    log.info("Mahalle sınırı: %d poligon (OSM).", sum(len(v) for v in DB.sinirlar.values()))
     if DB.eslesmeyen:
         log.info("UAVT ile İBB'ye bağlanamayan %d mahalle: %s", len(DB.eslesmeyen), "; ".join(DB.eslesmeyen))
     hane.modeli_isit()
@@ -76,6 +77,15 @@ def ilceler():
 @app.get("/ilceler/{ilceId}/mahalleler", response_model=list[Mahalle], tags=["konum"])
 def ilce_mahalleleri(ilceId: str):
     liste = DB.ilce_mahalleleri.get(ilceId)
+    if liste is None:
+        raise HTTPException(404, detail=f"İlçe bulunamadı: {ilceId}")
+    return liste
+
+
+@app.get("/ilceler/{ilceId}/mahalle-sinirlari", response_model=list[MahalleSiniri], tags=["konum"])
+def ilce_sinirlari(ilceId: str):
+    """Haritada boyanacak mahalle poligonları. Şimdilik yalnızca pilot ilçelerde dolu, diğerlerinde []."""
+    liste = DB.sinirlar.get(ilceId)
     if liste is None:
         raise HTTPException(404, detail=f"İlçe bulunamadı: {ilceId}")
     return liste

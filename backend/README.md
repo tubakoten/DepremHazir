@@ -56,6 +56,7 @@ Birinde alan değiştirirseniz diğerini de değiştirin, yoksa test kırılır.
 | `GET /` | sağlık + sayılar | |
 | `GET /ilceler` | `Ilce[]` (39) | `pilot: true` → Kadıköy, Maltepe |
 | `GET /ilceler/{ilceId}/mahalleler` | `Mahalle[]` | ör. `/ilceler/kadikoy/mahalleler` |
+| `GET /ilceler/{ilceId}/mahalle-sinirlari` | `MahalleSiniri[]` | OSM poligonları + risk sınıfı (haritada boyama); pilot dışında `[]` |
 | `GET /mahalleler/{mahalleId}` | `Mahalle` | ör. `kadikoy-acibadem` |
 | `GET /mahalleler/{mahalleId}/risk` | `MahalleRisk` | eşleşmeyen 11 mahallede 404 + açıklama |
 | `POST /hane/cikar` `{"metin": "..."}` | `HaneCikarimSonucu` | profil + `eksikAlanlar` + `uyarilar`; Ollama kapalı/yavaş → 503, bozuk çıktı → 502 |
@@ -82,9 +83,11 @@ Kimlikler (`id`) Türkçe karakterleri sadeleştirilmiş adlardır: `kadikoy`, `
   Yeniden üretmek için (repo kökünden): `pip install -r data/scripts/requirements.txt`,
   `python data/scripts/merge_ibb_tuik.py`, `python data/scripts/risk_score.py`.
 - `geciciBarinma` birimi **hane**dir (ilçe kitapçıklarıyla doğrulandı).
-- Koordinatlar resmi değildir: `data/manual/yaklasik_konumlar.json` elle girilmiş yaklaşık ilçe
-  merkezleri ve yalnızca pilot ilçe mahalle merkezleri içerir. Diğer mahallelerde `merkez: null`.
-  Mahalle sınırları (OSM) gelince bu dosya kaldırılacak.
+- Mahalle sınırları OpenStreetMap'ten (`data/processed/mahalle_sinirlari_pilot.geojson`, ODbL —
+  `data/raw/KAYNAKLAR.md` §3). Pilot mahallelerin `merkez`i poligonun ağırlık merkezidir; diğer
+  mahallelerde `merkez: null`. Haritada "© OpenStreetMap" atfı gösterilir.
+- `data/manual/yaklasik_konumlar.json` artık yalnızca elle girilmiş **yaklaşık ilçe merkezlerini**
+  içerir (haritayı ilçeye odaklamak için).
 
 ## Mobil uygulamayı bu backend'e bağlamak
 

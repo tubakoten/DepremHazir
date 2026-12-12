@@ -19,7 +19,7 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
-from modeller import Coordinate, Gostergeler, IbbKaydi, Ilce, Kaynak, Mahalle, MahalleRisk
+from modeller import Coordinate, Gostergeler, IbbKaydi, Ilce, Kaynak, Mahalle, MahalleRisk, MahalleSiniri
 
 VERI_KLASORU = Path(
     os.environ.get("DEPREMHAZIR_DATA_DIR", Path(__file__).resolve().parent.parent / "data")
@@ -27,6 +27,8 @@ VERI_KLASORU = Path(
 IBB_CSV = VERI_KLASORU / "raw" / "deprem_senaryosu_ibb.csv"
 TUIK_CSV = VERI_KLASORU / "raw" / "tuik_istanbul_mahalle_nufus_temiz.csv"
 KONUM_JSON = VERI_KLASORU / "manual" / "yaklasik_konumlar.json"
+# OSM mahalle sınırları (pilot ilçeler, UAVT eşleştirilmiş — data/raw/KAYNAKLAR.md §3)
+SINIR_GEOJSON = VERI_KLASORU / "processed" / "mahalle_sinirlari_pilot.geojson"
 # data/scripts/risk_score.py çıktısı. Yoksa riskPuani / riskSinifi null kalır.
 RISK_CSV = VERI_KLASORU / "processed" / "mahalle_risk.csv"
 
@@ -87,6 +89,30 @@ def _risk_puanlari() -> dict[str, dict[str, str]]:
     return {r["uavt"]: r for r in _csv(RISK_CSV)}
 
 
+def _agirlik_merkezi(halka: list[list[float]]) -> Coordinate:
+    """Poligon dış halkasının alan ağırlıklı merkezi (GeoJSON [boylam, enlem] sırası)."""
+    a = cx = cy = 0.0
+    for (x1, y1), (x2, y2) in zip(halka, halka[1:]):
+        c = x1 * y2 - x2 * y1
+        a += c
+        cx += (x1 + x2) * c
+        cy += (y1 + y2) * c
+    return Coordinate(latitude=cy / (3 * a), longitude=cx / (3 * a))
+
+
+def _sinirlar() -> dict[str, list[list[list[float]]]]:
+    """UAVT → poligon halkaları. Dosya yoksa boş sözlük."""
+    if not SINIR_GEOJSON.exists():
+        return {}
+    g = json.loads(SINIR_GEOJSON.read_text(encoding="utf-8"))
+    sonuc = {}
+    for f in g["features"]:
+        if f["geometry"]["type"] != "Polygon":
+            continue
+        sonuc[str(f["properties"]["uavt"])] = f["geometry"]["coordinates"]
+    return sonuc
+
+
 def _csv(yol: Path) -> list[dict[str, str]]:
     with open(yol, encoding="utf-8-sig", newline="") as f:
         return list(csv.DictReader(f, delimiter=";"))
@@ -100,6 +126,7 @@ class Veri:
     riskler: dict[str, MahalleRisk]  # mahalleId → MahalleRisk (yalnızca eşleşenler)
     eslesmeyen: list[str]  # risk verisi olmayan mahalleler (rapor için)
     puanli: int  # risk puanı olan mahalle sayısı (0 → risk_score.py çalıştırılmamış)
+    sinirlar: dict[str, list[MahalleSiniri]]  # ilceId → poligonlar (yalnızca pilot ilçeler)
 
 
 def yukle() -> Veri:
@@ -107,6 +134,7 @@ def yukle() -> Veri:
     ibb = _csv(IBB_CSV)
     konum = json.loads(KONUM_JSON.read_text(encoding="utf-8"))
     puanlar = _risk_puanlari()
+    sinir_geo = _sinirlar()
 
     ibb_uavt = {r["mahalle_koy_uavt"].strip(): r for r in ibb}
     if len(ibb_uavt) != len(ibb):
@@ -142,13 +170,13 @@ def yukle() -> Veri:
         if mid in mahalleler:
             raise ValueError(f"Aynı ilçede aynı slug'a düşen iki mahalle: {mid}")
 
-        k = konum["mahalleler_uavt"].get(uavt)
+        halkalar = sinir_geo.get(uavt)
         mahalle = Mahalle(
             id=mid,
             ilceId=iid,
             ad=mah_ad,
             uavtKodu=uavt,
-            merkez=Coordinate(latitude=k["latitude"], longitude=k["longitude"]) if k else None,
+            merkez=_agirlik_merkezi(halkalar[0]) if halkalar else None,
         )
         mahalleler[mid] = mahalle
         ilce_mahalleleri[iid].append(mahalle)
@@ -173,5 +201,22 @@ def yukle() -> Veri:
     for liste in ilce_mahalleleri.values():
         liste.sort(key=lambda m: tr_sirala(m.ad))
 
+    # Haritada boyanacak poligonlar (ilçe → liste)
+    sinirlar: dict[str, list[MahalleSiniri]] = {i.id: [] for i in ilceler}
+    for liste in ilce_mahalleleri.values():
+        for m in liste:
+            halkalar = sinir_geo.get(m.uavtKodu or "")
+            if not halkalar:
+                continue
+            r = riskler.get(m.id)
+            sinirlar[m.ilceId].append(
+                MahalleSiniri(
+                    mahalleId=m.id,
+                    ad=m.ad,
+                    riskSinifi=r.riskSinifi if r else None,
+                    halkalar=[[Coordinate(latitude=y, longitude=x) for x, y in h] for h in halkalar],
+                )
+            )
+
     puanli = sum(1 for r in riskler.values() if r.riskPuani is not None)
-    return Veri(ilceler, mahalleler, ilce_mahalleleri, riskler, eslesmeyen, puanli)
+    return Veri(ilceler, mahalleler, ilce_mahalleleri, riskler, eslesmeyen, puanli, sinirlar)

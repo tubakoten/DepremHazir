@@ -22,11 +22,17 @@ export type Mahalle = {
   ad: string; // "Acıbadem"
   /** İBB ve TÜİK'i birleştiren anahtar. Gerçek veri bağlanınca dolacak. */
   uavtKodu: string | null;
-  /**
-   * Yaklaşık merkez; şimdilik yalnızca pilot ilçelerde var, diğerlerinde null.
-   * Mahalle sınırı (geometri) gelince poligon merkezinden hesaplanacak.
-   */
+  /** Pilot ilçelerde OSM poligonunun ağırlık merkezi; diğer ilçelerde null. */
   merkez: Coordinate | null;
+};
+
+/** Haritada boyanacak mahalle poligonu (OSM; yalnızca pilot ilçeler). */
+export type MahalleSiniri = {
+  mahalleId: string;
+  ad: string;
+  riskSinifi: RiskSinifi | null;
+  /** İlk halka dış sınır, varsa sonrakiler delik */
+  halkalar: Coordinate[][];
 };
 
 export type RiskSinifi = 1 | 2 | 3 | 4 | 5;
