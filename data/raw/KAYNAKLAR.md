@@ -28,6 +28,22 @@
 - **Lisans ve yeniden kullanım:** MEDAS dışa aktarım ekranında veri seti için açık bir lisans belirtilmemiştir. Bu nedenle açık lisans varsayılmamıştır; TÜİK’e kaynak atfı yapılmalı ve açık lisans/yeniden dağıtım koşulları gerektiğinde TÜİK’ten teyit edilmelidir.
 - **Dosyalar:** `tuik_istanbul_mahalle_nufus_2025.csv` (özgün dışa aktarım); `tuik_istanbul_mahalle_nufus_temiz.csv` (düzenlenmiş, veri satırları).
 
+## 3. OpenStreetMap mahalle sınırları
+
+- **Veri setinin tam adı:** Kadıköy ve Maltepe mahalle sınırları
+- **Kurum:** OpenStreetMap (OSM), OpenStreetMap contributors
+- **Kaynak sayfası:** [OpenStreetMap](https://www.openstreetmap.org/)
+- **İndirme aracı:** [Overpass Turbo](https://overpass-turbo.eu/)
+- **İndirme tarihi:** 12.12.2026
+- **Veri kapsamı:** İstanbul ili, Kadıköy ve Maltepe ilçelerindeki mahalle sınırları.
+- **Format:** GeoJSON.
+- **Karakter kodlaması:** UTF-8.
+- **Veri elde etme yöntemi:** İBB Açık Veri Portalı'nda uygun mahalle sınırları verisi bulunamadığından OpenStreetMap kullanılmıştır. Overpass Turbo üzerinden `boundary=administrative` ve `admin_level=8` filtreleri ile mahalle sınırları indirilmiştir.
+- **Veri işleme:** Mahalle sınırı oluşturmayan bağımsız nokta kayıtları işlenmiş dosyaya alınmamıştır. Poligonlar `mahalle_birlesik.csv` dosyasındaki mahalle adlarıyla eşleştirilerek `uavt`, `ilce` ve `mahalle` alanları eklenmiştir. Poligonların sınır koordinatları korunmuştur.
+- **Veri doğrulama:** İşlenmiş dosya [GeoJSON.io](https://geojson.io/) üzerinden açılarak mahalle sınırlarının coğrafi konumları görsel olarak kontrol edilmiştir.
+- **Lisans ve yeniden kullanım:** Open Data Commons Open Database License ([ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)). Yeniden kullanımda [OpenStreetMap lisans koşulları](https://www.openstreetmap.org/copyright) uygulanmalı ve © OpenStreetMap contributors kaynak atfı yapılmalıdır.
+- **Dosyalar:** `mahalle_sinirlari.geojson` (ham veri); `mahalle_sinirlari_pilot.geojson` (işlenmiş veri).
+
 ## Temiz dosya dönüşümü
 
 Özgün MEDAS dışa aktarımının ilk beş açıklama/üst bilgi satırı temiz CSV’ye alınmamıştır; özgün dosyada aynen korunur. Kayıt satırlarındaki yıl alanı sadece ilk kayıtta yazılı olduğundan boş devam satırlarına 2025 değeri aktarılmıştır. Konum etiketinden il, ilçe, mahalle ve UAVT kodu ayrılmış; `Mah.` son eki çıkarılmış; nüfus `1713.0` gibi metinlerden tam sayı olarak yazılmıştır. Temiz dosyanın sütunları `Yıl;İl;İlçe;Mahalle;UAVT Kodu;Nüfus` şeklindedir. Hiçbir nüfus veya UAVT değeri tahmin edilmemiştir.
