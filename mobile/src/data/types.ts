@@ -71,12 +71,19 @@ export type MahalleRisk = {
 };
 
 export type ToplanmaAlani = {
-  id: string;
+  id: string; // "mal-002", "kad-044"
   ad: string;
+  adres: string | null;
   ilceId: string;
+  /** Alanın bulunduğu mahalle — en yakın alan komşu mahallede olabilir. */
   mahalleId: string;
-  alanM2: number | null; // Kadıköy listesinde yok → null
-  konum: Coordinate | null; // OSM scripti doldurana kadar bazıları null
+  mahalleAd: string;
+  alanM2: number | null; // bulunamadıysa null, tahmin edilmez
+  alanM2Kaynagi: 'belediye' | 'osm' | null;
+  konum: Coordinate | null;
+  konumKaynagi: 'belediye' | 'osm' | 'elle' | null;
+  /** Mahalle merkezine (ya da kullanıcı konumuna) kuş uçuşu mesafe, metre. Yürüme mesafesi değildir. */
+  mesafeM: number | null;
   kaynak: string;
   demo: boolean;
 };

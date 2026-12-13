@@ -1,3 +1,4 @@
+import { mesafeMetre } from '@/lib/utils';
 import type { Mahalle, MahalleRisk, ToplanmaAlani } from '../types';
 
 /**
@@ -65,16 +66,22 @@ export function mockToplanmaAlanlari(mahalle: Mahalle): ToplanmaAlani[] {
   return ['A', 'B'].map((harf, i) => {
     const dLat = (r() - 0.5) * 0.008;
     const dLng = (r() - 0.5) * 0.01;
+    const konum = { latitude: merkez.latitude + dLat, longitude: merkez.longitude + dLng };
+    const alanM2 = mahalle.ilceId === 'kadikoy' ? null : Math.round(1500 + r() * 9000);
     return {
       id: `${mahalle.id}-ta-${i + 1}`,
       ad: `Temsili toplanma alanı ${harf}`,
+      adres: null,
       ilceId: mahalle.ilceId,
       mahalleId: mahalle.id,
-      // Kadıköy listesinde m² yok; demo da bunu yansıtsın
-      alanM2: mahalle.ilceId === 'kadikoy' ? null : Math.round(1500 + r() * 9000),
-      konum: { latitude: merkez.latitude + dLat, longitude: merkez.longitude + dLng },
-      kaynak: 'Demo — toplanma_alanlari.xlsx bağlanınca değişecek',
+      mahalleAd: mahalle.ad,
+      alanM2,
+      alanM2Kaynagi: alanM2 ? ('belediye' as const) : null,
+      konum,
+      konumKaynagi: null,
+      mesafeM: Math.round(mesafeMetre(merkez, konum)),
+      kaynak: 'Demo — API modunda belediye listesi gelir',
       demo: true,
     };
-  });
+  }).sort((a, b) => (a.mesafeM ?? 0) - (b.mesafeM ?? 0));
 }

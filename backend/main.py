@@ -7,14 +7,25 @@ Belgeler: http://localhost:8000/docs
 """
 
 import logging
+import math
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 
 import hane
 import veri
-from modeller import HaneCikarimSonucu, HaneCikarIstek, Ilce, Mahalle, MahalleRisk, MahalleSiniri, Saglik
+from modeller import (
+    Coordinate,
+    HaneCikarimSonucu,
+    HaneCikarIstek,
+    Ilce,
+    Mahalle,
+    MahalleRisk,
+    MahalleSiniri,
+    Saglik,
+    ToplanmaAlani,
+)
 
 log = logging.getLogger("uvicorn.error")
 DB: veri.Veri
@@ -35,6 +46,10 @@ async def lifespan(_: FastAPI):
     else:
         log.warning("Risk puanı yok: önce `python data/scripts/risk_score.py` çalıştırın. riskSinifi null dönecek.")
     log.info("Mahalle sınırı: %d poligon (OSM).", sum(len(v) for v in DB.sinirlar.values()))
+    if DB.toplanma:
+        log.info("Toplanma alanı: %d (koordinatlı, tekrarsız).", len(DB.toplanma))
+    else:
+        log.warning("Toplanma alanı yok: önce `python data/scripts/geocode_toplanma.py` çalıştırın.")
     if DB.eslesmeyen:
         log.info("UAVT ile İBB'ye bağlanamayan %d mahalle: %s", len(DB.eslesmeyen), "; ".join(DB.eslesmeyen))
     hane.modeli_isit()
@@ -106,6 +121,37 @@ def mahalle_riski(mahalleId: str):
             detail=f"{m.ad} için İBB 2020 senaryo kaydı UAVT koduyla eşleşmedi; senaryo verisi gösterilemiyor.",
         )
     return r
+
+
+def mesafe_m(a: Coordinate, b: Coordinate) -> float:
+    """Kuş uçuşu mesafe (haversine, metre)."""
+    r = 6_371_000
+    f1, f2 = math.radians(a.latitude), math.radians(b.latitude)
+    df, dl = f2 - f1, math.radians(b.longitude - a.longitude)
+    h = math.sin(df / 2) ** 2 + math.cos(f1) * math.cos(f2) * math.sin(dl / 2) ** 2
+    return 2 * r * math.asin(math.sqrt(h))
+
+
+@app.get("/mahalleler/{mahalleId}/toplanma-alanlari", response_model=list[ToplanmaAlani], tags=["toplanma"])
+def toplanma_alanlari(
+    mahalleId: str,
+    lat: float | None = Query(None, ge=-90, le=90, description="Kullanıcının enlemi (lon ile birlikte)"),
+    lon: float | None = Query(None, ge=-180, le=180, description="Kullanıcının boylamı (lat ile birlikte)"),
+    limit: int = Query(3, ge=1, le=20),
+):
+    """
+    Mahalle merkezine (ya da lat/lon verilirse kullanıcının konumuna) kuş uçuşu en yakın toplanma alanları.
+    Komşu mahalledeki bir alan daha yakınsa o da gelir (mahalleAd ile belirtilir).
+    Yalnızca pilot ilçelerde veri var; diğer mahallelerde [] döner. Yürüme rotası ayrı iş.
+    """
+    m = _mahalle(mahalleId)
+    if (lat is None) != (lon is None):
+        raise HTTPException(422, detail="lat ve lon birlikte verilmeli.")
+    if m.merkez is None:  # pilot dışı: bu mahalle için toplanma verisi yok
+        return []
+    ref = Coordinate(latitude=lat, longitude=lon) if lat is not None else m.merkez
+    sirali = sorted(((mesafe_m(ref, a.konum), a) for a in DB.toplanma if a.konum), key=lambda x: x[0])
+    return [a.model_copy(update={"mesafeM": round(d)}) for d, a in sirali[:limit]]
 
 
 @app.post(

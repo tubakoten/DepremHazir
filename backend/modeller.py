@@ -43,6 +43,24 @@ class MahalleSiniri(BaseModel):
     halkalar: list[list[Coordinate]] = Field(description="İlk halka dış sınır, varsa sonrakiler delik")
 
 
+class ToplanmaAlani(BaseModel):
+    """Belediye toplanma alanı listesi (data/raw/toplanma_alanlari.xlsx) + OSM ile tamamlanan koordinat/m²."""
+
+    id: str = Field(description='Kayıt kimliği, ör. "mal-002", "kad-044"')
+    ad: str = Field(description="Belediye listesindeki ad (okunur yazıma çevrilmiş)")
+    adres: str | None
+    ilceId: str
+    mahalleId: str = Field(description="Alanın bulunduğu mahalle (sorgulanan mahalleden farklı olabilir: komşu)")
+    mahalleAd: str
+    alanM2: int | None = Field(description="Yoksa null; tahmin edilmez")
+    alanM2Kaynagi: Literal["belediye", "osm"] | None
+    konum: Coordinate | None
+    konumKaynagi: Literal["belediye", "osm", "elle"] | None
+    mesafeM: int | None = Field(description="Referans noktasına kuş uçuşu mesafe (m); yürüme mesafesi değildir")
+    kaynak: str
+    demo: bool = False
+
+
 class Gostergeler(BaseModel):
     """İBB Deprem Senaryosu Analiz Sonuçları (2020) — ham değerler, değiştirilmeden."""
 

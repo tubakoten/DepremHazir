@@ -6,7 +6,7 @@
  *   GET  /ilceler                              → Ilce[]
  *   GET  /ilceler/{ilceId}/mahalleler          → Mahalle[]
  *   GET  /mahalleler/{mahalleId}/risk          → MahalleRisk        (İBB senaryo + TÜİK, UAVT ile birleşik)
- *   GET  /mahalleler/{mahalleId}/toplanma-alanlari → ToplanmaAlani[] (toplanma_alanlari.xlsx + OSM)
+ *   GET  /mahalleler/{mahalleId}/toplanma-alanlari → ToplanmaAlani[] (en yakın 3; ?lat=&lon= ile kullanıcı konumuna göre)
  *   POST /hane/cikar        { metin }          → HouseholdProfile   (llm/extract.py, hibrit)
  *   POST /asistan/sor       { soru, profil }   → AsistanCevap       (Gemini + AFAD RAG)
  */
@@ -129,7 +129,7 @@ const apiAsistan: AsistanRepository = {
 const API_HAZIR = {
   konum: true, // GET /ilceler, /ilceler/{id}/mahalleler, /mahalle-sinirlari, /mahalleler/{id}   (#7, #4)
   risk: true, // GET /mahalleler/{id}/risk                                    (issue #7)
-  toplanma: false, // GET /mahalleler/{id}/toplanma-alanlari
+  toplanma: true, // GET /mahalleler/{id}/toplanma-alanlari (#8)
   hane: true, // POST /hane/cikar → llm/extract.py (qwen2.5:3b)      (issue #12)
   asistan: false, // POST /asistan/sor
 } as const;

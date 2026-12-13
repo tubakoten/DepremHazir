@@ -160,3 +160,61 @@ def test_alan_adlari_types_ts_ile_ayni(client):
     assert set(risk["gostergeler"]) == _ts_gostergeler()
     sinir = client.get("/ilceler/kadikoy/mahalle-sinirlari").json()[0]
     assert set(sinir) == _ts_alanlari("MahalleSiniri")
+    alan = client.get("/mahalleler/kadikoy-acibadem/toplanma-alanlari").json()[0]
+    assert set(alan) == _ts_alanlari("ToplanmaAlani")
+
+
+# --- Toplanma alanları (#8) ---
+
+
+def test_toplanma_her_pilot_mahallede_en_az_bir(client):
+    for ilce in ("kadikoy", "maltepe"):
+        for m in client.get(f"/ilceler/{ilce}/mahalleler").json():
+            alanlar = client.get(f"/mahalleler/{m['id']}/toplanma-alanlari").json()
+            assert 1 <= len(alanlar) <= 3, m["id"]
+            mesafeler = [a["mesafeM"] for a in alanlar]
+            assert mesafeler == sorted(mesafeler)  # en yakından uzağa
+            assert all(a["konum"] and a["konumKaynagi"] in ("belediye", "osm", "elle") for a in alanlar)
+            assert all(not a["demo"] for a in alanlar)
+
+
+def test_toplanma_lat_lon_siralamayi_degistirir(client):
+    url = "/mahalleler/kadikoy-acibadem/toplanma-alanlari"
+    merkeze_gore = [a["id"] for a in client.get(url).json()]
+    # Maltepe sahili: Acıbadem'deki alanlar artık en yakın olmamalı
+    konuma_gore = client.get(url, params={"lat": 40.92, "lon": 29.15}).json()
+    assert [a["id"] for a in konuma_gore] != merkeze_gore
+    assert all(a["ilceId"] == "maltepe" for a in konuma_gore)
+    assert client.get(url, params={"lat": 40.92}).status_code == 422  # tek başına lat yetmez
+    assert len(client.get(url, params={"limit": 10}).json()) == 10
+
+
+def test_toplanma_pilot_disi_bos_ve_bilinmeyen_404(client):
+    assert client.get("/mahalleler/adalar-maden/toplanma-alanlari").json() == []
+    assert client.get("/mahalleler/yok/toplanma-alanlari").status_code == 404
+
+
+def test_toplanma_gercek_kayit_ve_tahmin_yok(client):
+    import veri
+
+    alanlar = {a.id: a for a in veri.yukle().toplanma}
+    # Belediye koordinatı (data/raw/toplanma_alanlari.xlsx, Maltepe, 2019) — değiştirilmeden gelir
+    b = alanlar["mal-003"]
+    assert (b.ad, b.konum.latitude, b.konum.longitude, b.alanM2) == ("Büyükşehir Parkı", 40.93939, 29.13163, 18940)
+    assert b.konumKaynagi == "belediye" and b.alanM2Kaynagi == "belediye"
+    # Kadıköy listesinde m² yok: OSM'de bulunamayanlar null kalır, uydurulmaz
+    assert all(a.alanM2Kaynagi == "osm" for a in alanlar.values() if a.ilceId == "kadikoy" and a.alanM2)
+    # Tekrar işaretli kayıtlar listede yok
+    assert len(alanlar) == len(set(alanlar))
+
+
+def test_okunur_ad():
+    from veri import okunur_ad
+
+    assert okunur_ad("ÇAMLIK PARKI", "Çamlık Parkı", "1.0") == "Çamlık Parkı"
+    assert okunur_ad("İHSAN SUNGU İLKOKULU BAHÇESİ", "", "") == "İhsan Sungu İlkokulu Bahçesi"
+    assert okunur_ad("TANSOKAKPARKI", "Tan Sokak Parkı", "1.0") == "Tan Sokak Parkı"
+    # OSM adı yalnızca birebir eşleşmede kullanılır; belediyenin adı başka bir adla değiştirilmez
+    assert okunur_ad("ORHANGAZİANADOLUİ.H.L.", "Orhangazi Anadolu İmam Hatip Lisesi", "0.914") == "ORHANGAZİANADOLUİ.H.L."
+    assert okunur_ad("İBB BARBAROS HAYRETTİN PAŞA ORTAOKULU", "", "") == "İBB Barbaros Hayrettin Paşa Ortaokulu"
+    assert okunur_ad("Derviş Sokak Parkı", "", "") == "Derviş Sokak Parkı"

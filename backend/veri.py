@@ -19,7 +19,7 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
-from modeller import Coordinate, Gostergeler, IbbKaydi, Ilce, Kaynak, Mahalle, MahalleRisk, MahalleSiniri
+from modeller import Coordinate, Gostergeler, IbbKaydi, Ilce, Kaynak, Mahalle, MahalleRisk, MahalleSiniri, ToplanmaAlani
 
 VERI_KLASORU = Path(
     os.environ.get("DEPREMHAZIR_DATA_DIR", Path(__file__).resolve().parent.parent / "data")
@@ -31,6 +31,13 @@ KONUM_JSON = VERI_KLASORU / "manual" / "yaklasik_konumlar.json"
 SINIR_GEOJSON = VERI_KLASORU / "processed" / "mahalle_sinirlari_pilot.geojson"
 # data/scripts/risk_score.py çıktısı. Yoksa riskPuani / riskSinifi null kalır.
 RISK_CSV = VERI_KLASORU / "processed" / "mahalle_risk.csv"
+# data/scripts/geocode_toplanma.py çıktısı (#5). Yoksa toplanma ucu [] döner.
+TOPLANMA_CSV = VERI_KLASORU / "processed" / "toplanma_alanlari.csv"
+
+TOPLANMA_KAYNAK = {
+    "Maltepe": "Maltepe Belediyesi acil toplanma alanları listesi (konumlar 2019)",
+    "Kadıköy": "Kadıköy Belediyesi acil toplanma alanları listesi (2022)",
+}
 
 PILOT_ILCELER = {"kadikoy", "maltepe"}
 
@@ -113,6 +120,65 @@ def _sinirlar() -> dict[str, list[list[list[float]]]]:
     return sonuc
 
 
+# Büyük harfle kalması gereken kısaltmalar (okunur yazıma çevirirken)
+_KISALTMA = {"İBB", "MEB", "TOKİ", "AFAD", "İSKİ", "İETT", "PTT", "SGK", "TEV", "TED"}
+
+
+def _tr_baslik(kelime: str) -> str:
+    """'ÇAMLIK' → 'Çamlık', 'İLKOKULU' → 'İlkokulu'. Kısaltma, noktalı ve rakamlı parçalar olduğu gibi."""
+    if kelime in _KISALTMA or "." in kelime.strip(".") or any(c.isdigit() for c in kelime):
+        return kelime
+    k = tr_lower(kelime)
+    ilk = "İ" if k[:1] == "i" else k[:1].upper()
+    return ilk + k[1:]
+
+
+def okunur_ad(ad: str, osm_ad: str, eslesme: str) -> str:
+    """
+    Kadıköy listesi tamamen BÜYÜK harf, Maltepe'de bazı adlar boşluksuz ("TANSOKAKPARKI").
+    - Boşluksuz ad + OSM'de birebir aynı çekirdekle (puan 1.0) eşleşmiş → OSM'deki yazım ("Tan Sokak Parkı").
+    - Tamamı büyük harf → Türkçe başlık yazımı ("ÇAMLIK PARKI" → "Çamlık Parkı").
+    - Diğerleri olduğu gibi. Ad hiçbir zaman başka bir yerin adıyla değiştirilmez.
+    """
+    ad = re.sub(r"\s+", " ", ad).strip()
+    if " " not in ad and len(ad) > 12 and osm_ad and eslesme == "1.0":
+        return osm_ad
+    harfler = [c for c in ad if c.isalpha()]
+    if harfler and all(c.isupper() for c in harfler):
+        return " ".join(_tr_baslik(k) for k in ad.split(" "))
+    return ad
+
+
+def _toplanma(uavt_mahalle: dict[str, Mahalle]) -> list[ToplanmaAlani]:
+    """Koordinatı olan, tekrar olmayan alanlar. mesafeM uçta hesaplanır."""
+    if not TOPLANMA_CSV.exists():
+        return []
+    alanlar = []
+    for r in _csv(TOPLANMA_CSV):
+        if r["tekrar_mi"] == "evet" or not r["enlem"]:
+            continue  # tekrarın ilk kaydı zaten listede; koordinatsız alan mesafeyle sıralanamaz
+        m = uavt_mahalle.get(r["mahalle_uavt"])
+        if m is None:
+            raise ValueError(f"{TOPLANMA_CSV.name}: {r['kayit_id']} için mahalle UAVT'si bulunamadı ({r['mahalle_uavt']})")
+        alanlar.append(
+            ToplanmaAlani(
+                id=r["kayit_id"].lower(),
+                ad=okunur_ad(r["alan_adi"], r["osm_ad"], r["eslesme_puani"]),
+                adres=r["adres"].strip() or None,
+                ilceId=m.ilceId,
+                mahalleId=m.id,
+                mahalleAd=m.ad,
+                alanM2=round(float(r["alan_m2"])) if r["alan_m2"] else None,
+                alanM2Kaynagi=r["alan_m2_kaynagi"] or None,
+                konum=Coordinate(latitude=float(r["enlem"]), longitude=float(r["boylam"])),
+                konumKaynagi=r["konum_kaynagi"] or None,
+                mesafeM=None,
+                kaynak=TOPLANMA_KAYNAK[r["ilce"]],
+            )
+        )
+    return alanlar
+
+
 def _csv(yol: Path) -> list[dict[str, str]]:
     with open(yol, encoding="utf-8-sig", newline="") as f:
         return list(csv.DictReader(f, delimiter=";"))
@@ -127,6 +193,7 @@ class Veri:
     eslesmeyen: list[str]  # risk verisi olmayan mahalleler (rapor için)
     puanli: int  # risk puanı olan mahalle sayısı (0 → risk_score.py çalıştırılmamış)
     sinirlar: dict[str, list[MahalleSiniri]]  # ilceId → poligonlar (yalnızca pilot ilçeler)
+    toplanma: list[ToplanmaAlani]  # koordinatlı, tekrarsız toplanma alanları (pilot ilçeler)
 
 
 def yukle() -> Veri:
@@ -219,4 +286,5 @@ def yukle() -> Veri:
             )
 
     puanli = sum(1 for r in riskler.values() if r.riskPuani is not None)
-    return Veri(ilceler, mahalleler, ilce_mahalleleri, riskler, eslesmeyen, puanli, sinirlar)
+    toplanma = _toplanma({m.uavtKodu: m for m in mahalleler.values() if m.uavtKodu})
+    return Veri(ilceler, mahalleler, ilce_mahalleleri, riskler, eslesmeyen, puanli, sinirlar, toplanma)

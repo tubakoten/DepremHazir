@@ -7,7 +7,7 @@ import { Feather } from '@expo/vector-icons';
 import { AppText, Badge, Button, Card, RISK_ETIKET, RiskCard } from '@/components';
 import { konumRepo, riskRepo, toplanmaRepo } from '@/data/repositories';
 import type { Coordinate, MahalleSiniri, RiskSinifi, ToplanmaAlani } from '@/data/types';
-import { mesafeMetre, mesafeYazi, sayiYazi, useAsync } from '@/lib/utils';
+import { mesafeYazi, sayiYazi, useAsync } from '@/lib/utils';
 import { useApp } from '@/state/AppState';
 import { colors, radius, spacing } from '@/theme';
 
@@ -21,7 +21,8 @@ const SINIFSIZ_RENK = '#9AA5B1';
  * Harita sekmesi: ilçedeki mahalleler göreli risk rengine boyanır, seçili mahalle vurgulanır,
  * altında risk kartı ve toplanma alanları.
  * Veri: konumRepo.sinirlar (OSM poligonları, yalnızca pilot ilçeler), riskRepo, toplanmaRepo.
- * Sonraki adım: toplanma alanları backend'den (#8), OSMnx yürüme rotası.
+ * Toplanma alanları: API modunda belediye listesi + OSM (#5, #8), mahalle merkezine en yakın 3 alan.
+ * Sonraki adım: OSMnx yürüme rotası.
  */
 export default function Harita() {
   const app = useApp();
@@ -119,7 +120,7 @@ export default function Harita() {
                 key={a.id}
                 coordinate={a.konum}
                 title={a.ad}
-                description={a.demo ? 'Temsili konum (demo)' : undefined}
+                description={a.demo ? 'Temsili konum (demo)' : a.mahalleAd}
                 pinColor={secili?.id === a.id ? colors.primary : colors.navy}
               />
             ))}
@@ -170,8 +171,8 @@ export default function Harita() {
           {alanlar.data?.some((a) => a.demo) && <Badge label="Temsili" />}
         </View>
         <AppText variant="bodySm" color={colors.textMuted} style={{ marginBottom: spacing.sm }}>
-          Birini hanenizin buluşma noktası olarak seçin. Mesafeler mahalle merkezinden kuş uçuşudur;
-          yürüme rotası sonraki sürümde.
+          Mahalle merkezine en yakın alanlar. Birini hanenizin buluşma noktası olarak seçin. Mesafeler kuş
+          uçuşudur; yürüme rotası sonraki sürümde.
         </AppText>
 
         {alanlar.loading && (
@@ -198,17 +199,22 @@ export default function Harita() {
 
         {alanlar.data?.map((a) => {
           const seciliMi = secili?.id === a.id;
-          const mesafe =
-            a.konum && mahalle.merkez ? mesafeYazi(mesafeMetre(mahalle.merkez, a.konum)) : null;
+          const mesafe = a.mesafeM !== null ? mesafeYazi(a.mesafeM) : null;
+          const komsu = a.mahalleId !== mahalle.id ? `${a.mahalleAd} Mah.` : null;
           return (
             <Card key={a.id} style={[styles.area, seciliMi ? styles.areaSecili : {}]}>
               <Pressable style={{ flex: 1 }} onPress={() => a.konum && odakla(a.konum)}>
                 <AppText variant="h3">{a.ad}</AppText>
                 <AppText variant="bodySm" color={colors.textMuted}>
-                  {[mesafe, a.alanM2 ? `${sayiYazi(a.alanM2)} m²` : 'Alan bilgisi yok']
+                  {[mesafe, komsu, a.alanM2 ? `${sayiYazi(a.alanM2)} m²` : 'Alan bilgisi yok']
                     .filter(Boolean)
                     .join(' · ')}
                 </AppText>
+                {a.adres && (
+                  <AppText variant="caption" color={colors.textSubtle} numberOfLines={1}>
+                    {a.adres}
+                  </AppText>
+                )}
               </Pressable>
               <Pressable
                 onPress={() => app.bulusmaSec(seciliMi ? null : a)}
@@ -232,6 +238,14 @@ export default function Harita() {
             </Card>
           );
         })}
+
+        {alanlar.data?.some((a) => !a.demo) && (
+          <AppText variant="caption" color={colors.textSubtle} style={{ marginTop: spacing.xs }}>
+            Kaynak: {[...new Set(alanlar.data.map((a) => a.kaynak))].join('; ')}. Bazı konum ve alanlar
+            OpenStreetMap'ten eşleştirildi (© OpenStreetMap). Liste güncel olmayabilir; alanınızı e-Devlet'teki
+            "Afet ve Acil Durum Toplanma Alanı Sorgulama" hizmetinden (AFAD) doğrulayın.
+          </AppText>
+        )}
       </ScrollView>
     </SafeAreaView>
   );
