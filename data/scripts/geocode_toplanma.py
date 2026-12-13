@@ -421,6 +421,9 @@ def eslestir(k: Kayit, osm: list[OsmAlan], poligon) -> None:
     if not k.enlem:
         k.enlem, k.boylam, k.konum_kaynagi = round(nokta.y, 6), round(nokta.x, 6), "osm"
     m2 = alan_m2(parcalar)
+    # Cami poligonu OSM'de çoğu zaman binanın kendisidir, toplanılacak avlu değil → m² alınmaz (null kalır)
+    if "cami" in o1.tur:
+        m2 = 0
     if not k.alan_m2 and m2 > 0:
         k.alan_m2, k.alan_m2_kaynagi = round(m2), "osm"
 

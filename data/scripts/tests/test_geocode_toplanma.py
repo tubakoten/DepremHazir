@@ -116,3 +116,10 @@ def test_mahalleye_sadece_degen_alan_alinmaz():
     disarida = [(29.009, 41.004), (29.03, 41.004), (29.03, 41.006), (29.009, 41.006)]  # çoğu mahalle dışında
     g.eslestir(k, [_osm(1, "Medeniyet Üniversitesi", ("amenity", "university"), disarida)], MAH)
     assert k.enlem is None
+
+
+def test_cami_poligonundan_m2_alinmaz():
+    # OSM'de cami poligonu binadır, avlu değil: konum alınır, m² null kalır
+    k = _kayit("AHMET SÜT CAMİİ")
+    g.eslestir(k, [_osm(1, "Ahmet Süt Camii", ("amenity", "place_of_worship"), ICERDE)], MAH)
+    assert k.konum_kaynagi == "osm" and k.alan_m2 is None

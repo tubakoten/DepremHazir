@@ -125,9 +125,14 @@ _KISALTMA = {"İBB", "MEB", "TOKİ", "AFAD", "İSKİ", "İETT", "PTT", "SGK", "T
 
 
 def _tr_baslik(kelime: str) -> str:
-    """'ÇAMLIK' → 'Çamlık', 'İLKOKULU' → 'İlkokulu'. Kısaltma, noktalı ve rakamlı parçalar olduğu gibi."""
-    if kelime in _KISALTMA or "." in kelime.strip(".") or any(c.isdigit() for c in kelime):
+    """
+    'ÇAMLIK' → 'Çamlık', 'İLKOKULU' → 'İlkokulu', 'J.ER' → 'J.Er', 'ÖĞR.NEVZAT' → 'Öğr.Nevzat'.
+    Kısaltmalar (İBB), tek harfli noktalı parçalar (E.C.A) ve rakamlı parçalar olduğu gibi kalır.
+    """
+    if kelime in _KISALTMA or any(c.isdigit() for c in kelime):
         return kelime
+    if "." in kelime.strip("."):
+        return ".".join(_tr_baslik(p) if len(p) > 1 else p for p in kelime.split("."))
     k = tr_lower(kelime)
     ilk = "İ" if k[:1] == "i" else k[:1].upper()
     return ilk + k[1:]
@@ -141,8 +146,8 @@ def okunur_ad(ad: str, osm_ad: str, eslesme: str) -> str:
     - Diğerleri olduğu gibi. Ad hiçbir zaman başka bir yerin adıyla değiştirilmez.
     """
     ad = re.sub(r"\s+", " ", ad).strip()
-    if " " not in ad and len(ad) > 12 and osm_ad and eslesme == "1.0":
-        return osm_ad
+    if " " not in ad and len(ad) > 12:  # boşluksuz yazılmış ad: kelime sınırı bilinmiyor
+        return osm_ad if osm_ad and eslesme == "1.0" else ad
     harfler = [c for c in ad if c.isalpha()]
     if harfler and all(c.isupper() for c in harfler):
         return " ".join(_tr_baslik(k) for k in ad.split(" "))

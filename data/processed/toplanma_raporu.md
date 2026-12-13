@@ -6,7 +6,7 @@ OSM verisi indirme tarihi: Maltepe 2026-12-13, Kadıköy 2026-12-13. © OpenStre
 | İlçe | Kayıt | Belediye | OSM | Elle | Koordinatsız | m² var | Mahalle dışında | Tekrar (işaretli) |
 |---|---|---|---|---|---|---|---|---|
 | Maltepe | 198 | 49 | 64 | 0 | 85 | 198 | 3 | 2 |
-| Kadıköy | 154 | 0 | 81 | 0 | 73 | 81 | 0 | 0 |
+| Kadıköy | 154 | 0 | 81 | 0 | 73 | 74 | 0 | 0 |
 
 **Benzersiz alan (tekrarlar tek sayılınca): 350** / 352 kayıt
 

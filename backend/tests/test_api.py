@@ -218,3 +218,5 @@ def test_okunur_ad():
     assert okunur_ad("ORHANGAZİANADOLUİ.H.L.", "Orhangazi Anadolu İmam Hatip Lisesi", "0.914") == "ORHANGAZİANADOLUİ.H.L."
     assert okunur_ad("İBB BARBAROS HAYRETTİN PAŞA ORTAOKULU", "", "") == "İBB Barbaros Hayrettin Paşa Ortaokulu"
     assert okunur_ad("Derviş Sokak Parkı", "", "") == "Derviş Sokak Parkı"
+    assert okunur_ad("J.ER CEMAL TÜFEKCİOĞLU PARKI", "", "") == "J.Er Cemal Tüfekcioğlu Parkı"
+    assert okunur_ad("E.C.A ELGİNKAN ANADOLU LİSESİ", "", "") == "E.C.A Elginkan Anadolu Lisesi"
