@@ -44,6 +44,20 @@
 - **Lisans ve yeniden kullanım:** Open Data Commons Open Database License ([ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)). Yeniden kullanımda [OpenStreetMap lisans koşulları](https://www.openstreetmap.org/copyright) uygulanmalı ve © OpenStreetMap contributors kaynak atfı yapılmalıdır.
 - **Dosyalar:** `mahalle_sinirlari.geojson` (ham veri); `mahalle_sinirlari_pilot.geojson` (işlenmiş veri).
 
+## 4. Toplanma alanları ve OpenStreetMap park/okul alanları
+
+- **Ham liste:** `toplanma_alanlari.xlsx` (Maltepe 198, Kadıköy 154 kayıt). Kaynaklar, tarihler ve sınırlamalar dosyadaki
+  "Kaynaklar ve Notlar" sayfasındadır (Maltepe Belediyesi PDF'leri 2017/2019 ve tarihsiz; Kadıköy 2022 adresli liste,
+  2021 referans listesi). Dosya değiştirilmez.
+- **Koordinat tamamlama:** `data/scripts/geocode_toplanma.py` (issue #5). Koordinatı olmayan alanlar, kendi mahallesinin
+  (çevresi 250 m dahil) içindeki aynı türde ve benzer adlı OSM alanıyla eşleştirilir; emin olunmayan eşleşme kabul edilmez.
+- **OSM ham cevapları:** `osm_toplanma_kadikoy.json`, `osm_toplanma_maltepe.json` — Overpass API, adı olan park, bahçe,
+  oyun alanı, spor alanı, okul, üniversite, cami, pazar yeri ve meydanlar. İndirme tarihi dosya içinde (`_indirme_tarihi`).
+- **Lisans:** OSM verisi ODbL 1.0; © OpenStreetMap contributors atfı yapılmalıdır (bkz. §3).
+- **Çıktılar:** `data/processed/toplanma_alanlari.csv`, `toplanma_eslesmeyen.csv`, `toplanma_raporu.md`. Her kaydın
+  koordinat kaynağı `konum_kaynagi` sütununda: `belediye` / `osm` / `elle`. Elle bulunan koordinatlar
+  `data/manual/toplanma_elle.csv` dosyasına yazılır.
+
 ## Temiz dosya dönüşümü
 
 Özgün MEDAS dışa aktarımının ilk beş açıklama/üst bilgi satırı temiz CSV’ye alınmamıştır; özgün dosyada aynen korunur. Kayıt satırlarındaki yıl alanı sadece ilk kayıtta yazılı olduğundan boş devam satırlarına 2025 değeri aktarılmıştır. Konum etiketinden il, ilçe, mahalle ve UAVT kodu ayrılmış; `Mah.` son eki çıkarılmış; nüfus `1713.0` gibi metinlerden tam sayı olarak yazılmıştır. Temiz dosyanın sütunları `Yıl;İl;İlçe;Mahalle;UAVT Kodu;Nüfus` şeklindedir. Hiçbir nüfus veya UAVT değeri tahmin edilmemiştir.

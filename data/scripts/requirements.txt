@@ -1,2 +1,6 @@
 # data/scripts/ için (backend bunlara ihtiyaç duymaz)
 pandas>=2.0
+openpyxl>=3.1      # toplanma_alanlari.xlsx okumak için
+shapely>=2.0       # poligon, alan (m²), nokta-mahalle kontrolü
+requests>=2.31     # OSM Overpass API
+pytest>=8          # python -m pytest -q data/scripts/tests

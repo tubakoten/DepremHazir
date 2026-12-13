@@ -1,0 +1,159 @@
+﻿kayit_id;ilce;mahalle;alan_adi;adres;neden;en_iyi_osm_aday;tekrar_mi
+MAL-030;Maltepe;Esenkent;Özgürlük ve Bülbülderesi Parkı;Özgür Sokak, Pınar Sokak, Çamlık Sokak, Aydın Sokak;ad benzerliği düşük (0.45);Prof.Dr. Türkan Saylan Kültür Merkezi (way/1049862960, 0.45);hayır
+MAL-057;Maltepe;Altayçeşme;ORGANİKPAZARKARŞISIYAMAÇ;Kışlalı Caddesi, Şehit Taner Sokak civarı;ad benzerliği düşük (0.10);Aydınevler Tekel (node/9621604559, 0.10);hayır
+MAL-060;Maltepe;Altayçeşme;PROF. DR. BEKİR TOPALOĞLU İMAM HATİP ORTAOKULU;Prof. Sulhi Dönmezer Sokak No:16/1;ad benzerliği düşük (0.58);Osmangazi İmam Hatip Ortaokulu (node/4770074122, 0.58);hayır
+MAL-061;Maltepe;Altayçeşme;SAMANYOLUPARKI;Samanyolu Sokak;ad benzerliği düşük (0.59);Sanatçılar Parkı (way/454198418, 0.59);hayır
+MAL-062;Maltepe;Altayçeşme;YALÇINKIZILAYSPORKOMPLEKSİ;İstiklal Caddesi, Batı Sokak No:7;ad benzerliği düşük (0.44);E.C.A Elginkan Anadolu Lisesi Spor Merkezi (way/1091917739, 0.44);hayır
+MAL-063;Maltepe;Altayçeşme;ibb Maltepe Meydanı;Bağdat Caddesi;ad benzerliği düşük (0.85);Maltepe Sanat Meydanı (way/178773179, 0.85);hayır
+MAL-066;Maltepe;Altıntepe;CELAL AVŞAR İLKOKULU;İnceyol Sokak No:1;ad benzerliği düşük (0.65);Leman Kaya İlkokulu (way/720165187, 0.65);hayır
+MAL-067;Maltepe;Altıntepe;HALİT ARMAY ANADOLU LİSESİ;Kılavuzçayırı Cd., Polis Mahmut Sk. No:1;ad benzerliği düşük (0.75);Halit Armay Anadolu Sağlık Meslek Lisesi (way/296607230, 0.75);hayır
+MAL-068;Maltepe;Altıntepe;ibb AHMET RASİM İLKOKULU;Altıntepe Mah. Galipbey Cad. No:18 Maltepe/İstanbul;ad benzerliği düşük (0.52);Kadir Has İlköğretim Okulu (way/296607231, 0.52);hayır
+MAL-069;Maltepe;Altıntepe;ibb FEVZİ ÇAKMAK İLKÖĞRETİM OKULU;Kılavuz Çayırı Caddesi No:2;ad benzerliği düşük (0.62);Kadir Has İlköğretim Okulu (way/296607231, 0.62);hayır
+MAL-070;Maltepe;Aydınevler;ALBAY NİYAZİ ESEN İLKOKULU;Aydınevler Mah. Kışlayolu Cad. Küçükyalı Askeri Lojmanları No:1 Maltepe/İstanbul;ad benzerliği düşük (0.57);Leman Kaya İlkokulu (way/720165187, 0.57);hayır
+MAL-071;Maltepe;Aydınevler;Aslanbey Parkı;Çimenlikli Sokak;ad benzerliği düşük (0.50);Yiğit Parkı (way/755101285, 0.50);hayır
+MAL-072;Maltepe;Aydınevler;CUMHURİYETPARKI;Fener Sokak;ad benzerliği düşük (0.53);Yiğit Parkı (way/755101285, 0.53);evet
+MAL-074;Maltepe;Aydınevler;SAĞLIKOCAĞIAYDINEVLER;Fener Sokak No:24;ad benzerliği düşük (0.65);Aydınevler Camii (way/1240784498, 0.65);hayır
+MAL-075;Maltepe;Aydınevler;SUZAN AHMET YALKIN İLKOKULU;Aydınevler Mah. Soydan Sk. No:4 Maltepe/İstanbul;ad benzerliği düşük (0.60);Leman Kaya İlkokulu (way/720165187, 0.60);hayır
+MAL-076;Maltepe;Aydınevler;SUZAN AHMET YALKIN ORTAOKULU;Aydınevler Mah. Soydan Sk. No:4/1 Maltepe/İstanbul;ad benzerliği düşük (0.43);Kadir Rezan Has İlköğretim Okulu (way/220429446, 0.43);hayır
+MAL-077;Maltepe;Aydınevler;ŞEHİT İLHAN VARANK FEN LİSESİ;Saygı Cad. No:28;ad benzerliği düşük (0.47);Atilla Uras Anadolu Lisesi (way/159932525, 0.47);hayır
+MAL-078;Maltepe;Aydınevler;TRAFOPARKI;Sanayi Cad.;ad benzerliği düşük (0.57);Yiğit Parkı (way/755101285, 0.57);hayır
+MAL-079;Maltepe;Bağlarbaşı;Alaçam Sk. Parkı;Alaçam Sok.;ad benzerliği düşük (0.63);İBB Çamlık Parkı (way/462221094, 0.63);hayır
+MAL-082;Maltepe;Bağlarbaşı;FEYZULLAH-TURGAY CİNER ORTAOKULU;Feyzullah Cad., Çilingir Sok. No:1;ad benzerliği düşük (0.78);Turgay Ciner Ortaokulu (way/264038061, 0.78);hayır
+MAL-083;Maltepe;Bağlarbaşı;KARACABEY (70 EVLER) CAMİ BAHÇESİ;İnönü Caddesi No:100;ad benzerliği düşük (0.56);70 Evler Karacabey Cami (way/154335321, 0.56);hayır
+MAL-084;Maltepe;Bağlarbaşı;Kırlangıç Sk. Parkı;Kırlangıç Sok.;ad benzerliği düşük (0.59);Kar Sokak Parkı (way/461009928, 0.59);hayır
+MAL-085;Maltepe;Bağlarbaşı;MUHTARLIKPARKI bağlarbaşı;Ahsen Çıkmazı Sokak No:6;ad benzerliği düşük (0.47);Ümitli Sokak Parkı (way/1422848156, 0.47);hayır
+MAL-088;Maltepe;Bağlarbaşı;ibb Ergenekon Sk. Boş Arazi-Okul Alanı;Ergenekon Sok.;ad benzerliği düşük (0.42);Özel Yetenek Anaokulu (node/11449245070, 0.42);hayır
+MAL-089;Maltepe;Bağlarbaşı;ibb Karayolları Sitesi İçi Park;Karayolları Sitesi Sokak;ad benzerliği düşük (0.39);Kamuran Kumkumoğlu Parkı (way/523337882, 0.39);hayır
+MAL-090;Maltepe;Bağlarbaşı;ibb Bağlarbaşı lunapark;Bağdat Caddesi No:406 D:1;ad benzerliği düşük (0.54);İBB Çamlık Parkı (way/462221094, 0.54);hayır
+MAL-091;Maltepe;Bağlarbaşı;ibb Bağlarbaşı Otopark;Lisealtı Sokak;ad benzerliği düşük (0.56);İBB Çamlık Parkı (way/462221094, 0.56);hayır
+MAL-092;Maltepe;Bağlarbaşı;ibb Refah Sk. Boş Arazi;Refah Sok.;ad benzerliği düşük (0.47);İBB Çamlık Parkı (way/462221094, 0.47);hayır
+MAL-093;Maltepe;Bağlarbaşı;ibb MALTEPE SGK BAHÇESİ;Santral Sokak No:6/A;ad benzerliği düşük (0.55);Maltepe Sanat Meydanı (way/178773179, 0.55);hayır
+MAL-095;Maltepe;Başıbüyük;Azerbaycan Halk Cumhuriyeti 100. Yıl Parkı;Dinçerler Sokak;ad benzerliği düşük (0.37);Yavuz Sultan Selim Parkı (way/733808409, 0.37);hayır
+MAL-096;Maltepe;Başıbüyük;Baraj Yolu Parkı (1. Etap);Baraj Sokak civarı;ad benzerliği düşük (0.52);Hancıoğlu Parkı (way/658470092, 0.52);hayır
+MAL-097;Maltepe;Başıbüyük;BAŞIBÜYÜKSAĞLIKOCAĞI;Atatürk Caddesi, Acar Sokak No:3;ad benzerliği düşük (0.67);Başıbüyük camii (way/1264048698, 0.67);hayır
+MAL-098;Maltepe;Başıbüyük;ERENSOKAKPARKI;Eren Sok.;ad benzerliği düşük (0.63);Son Durak Parkı (way/733618833, 0.63);hayır
+MAL-104;Maltepe;Başıbüyük;ibb GOLD COUNTRY SPOR TESİSİ;Başıbüyük Yolu Caddesi No:60;ad benzerliği düşük (0.35);Müzahir Sille Spor Kompleksi (way/462396233, 0.35);hayır
+MAL-105;Maltepe;Büyükbakkalköy;İSMET KURALKAN İLKOKULU-ORTAOKULU;Selanikli Caddesi, Okul Sokak No:1;mahallede adı olan OSM alanı yok;;hayır
+MAL-106;Maltepe;Büyükbakkalköy;ŞEHİT OSMAN YILMAZ KIZ ANADOLU İMAM HATİP LİSESİ;Yedpa Bulvarı No:99;ad benzerliği düşük (0.71);Şehit Mustafa Kaymakçı Anadolu İmam Hatip Lisesi (way/1383852779, 0.71);hayır
+MAL-107;Maltepe;Cevizli;Ayhan Sk. Parkı;Ayhan Sok.;ad benzerliği düşük (0.75);Ayhan Songar Parkı (way/725286954, 0.75);hayır
+MAL-109;Maltepe;Cevizli;ESKİKURBANALANI;Tugayyolu Cad. Diktaş İplik Sanayi;ad benzerliği düşük (0.42);Burak Bora Parkı (way/725286959, 0.42);hayır
+MAL-112;Maltepe;Cevizli;Kurşunlu Sk. Parkı;Kurşunlu Sok.;ad benzerliği düşük (0.61);Kar Sokak Parkı (way/461009928, 0.61);hayır
+MAL-115;Maltepe;Cevizli;ORHANGAZİ ANADOLU LİSESİ;Orhangazi Caddesi No:3;ad benzerliği düşük (0.75);Orhangazi Çok Programlı Anadolu Lisesi (way/178778006, 0.75);hayır
+MAL-120;Maltepe;Cevizli;jandarma AVM_BAHÇE_TA_5000_VE_ÜSTÜ 62105m²;Tugay Yolu Caddesi;ad benzerliği düşük (0.26);Şehit Alaattin Buluç Parkı (way/1488956124, 0.26);hayır
+MAL-122;Maltepe;Çınar;ÇINARCAMİYANIPARKI;Kadir Has Cad. Sosyal Sok.;ad benzerliği düşük (0.71);Çınar Camii (way/499354848, 0.71);hayır
+MAL-123;Maltepe;Çınar;E.C.AELGİNKANİLKOKULU;Bağdat Caddesi, Emekli Sokak No:1;ad benzerliği düşük (0.45);Hasan Şadoğlu İlköğretim Okulu (way/461213002, 0.45);hayır
+MAL-124;Maltepe;Çınar;ibb Kadirhas Caddesi Alibey Kesişimi Boş Alan (BHA);Kadir Has Caddesi / Alibey kesişimi;ad benzerliği düşük (0.36);Maltepe Fıskiye (way/236799477, 0.36);hayır
+MAL-126;Maltepe;Esenkent;Atlas Sk. Parkı;Atlas Sok.;ad benzerliği düşük (0.58);Muhtarlık Parkı (way/517846251, 0.58);hayır
+MAL-131;Maltepe;Esenkent;Gül Çıkmazı Parkı;Gül Çıkmazı;ad benzerliği düşük (0.59);Muhtarlık Parkı (way/517846251, 0.59);hayır
+MAL-132;Maltepe;Esenkent;MORSÜMBÜLSOKAKPARKI;Mor Sümbül Sok.;ad benzerliği düşük (0.65);Derviş Sokak Parkı (way/732957985, 0.65);hayır
+MAL-133;Maltepe;Esenkent;ÖZGÜRLÜKPA;Çamlık Sokak, Aydın Sokak (Bağlantı Yolu Sokak);ad benzerliği düşük (0.47);Muhtarlık Parkı (way/517846251, 0.47);hayır
+MAL-135;Maltepe;Esenkent;UMUTSOKAKPARKI;Umut Sok.;ad benzerliği düşük (0.68);Muhtarlık Parkı (way/517846251, 0.68);hayır
+MAL-136;Maltepe;Esenkent;jandarma esenkent özmen sk. otopark 7400m²;Özmen Sok.;ad benzerliği düşük (0.45);Esenkent Tatlı Su Parkı (way/732661422, 0.45);hayır
+MAL-137;Maltepe;Esenkent;ibb GÖKYÜZÜ EĞİTİM KURUMLARI;Nadire Caddesi No:57;ad benzerliği düşük (0.39);İstanbul Üniversitesi Devlet Konservatuarı (way/1390625817, 0.39);hayır
+MAL-139;Maltepe;Feyzullah;Kelebek Sk. Parkı;Kelebek Sok.;ad benzerliği düşük (0.51);Beşçeşmeler Parkı (way/163148514, 0.51);hayır
+MAL-140;Maltepe;Feyzullah;M.ABBASLIGİLPARKI;Büyükyalı Caddesi, Nuray Sokak;ad benzerliği düşük (0.65);Mustafa Şener Abbasgil Parkı (way/461691078, 0.65);hayır
+MAL-141;Maltepe;Feyzullah;NEDİMBÜYÜKYILMAZPARKI;Nedim Büyük Yılmaz Parkı, Feyzullah Mahallesi;ad benzerliği düşük (0.50);Ozan Emre Ünal Parkı (way/721568847, 0.50);hayır
+MAL-142;Maltepe;Feyzullah;SPORTESİSİ;Serap Caddesi No:1/1;ad benzerliği düşük (0.38);Nova Pilates (node/14296624966, 0.38);hayır
+MAL-143;Maltepe;Fındıklı;FINDIKLI İMAM HATİP ORTAOKULU;Okul Sokak No:2/1;mahallede adı olan OSM alanı yok;;hayır
+MAL-144;Maltepe;Fındıklı;FINDIKLIÇOCUKPARKI;Güven Sokak No:3;ad benzerliği düşük (0.47);Hancıoğlu Parkı (way/658470092, 0.47);hayır
+MAL-145;Maltepe;Fındıklı;SENEMSOKAKPARKI;Senem Sok.;ad benzerliği düşük (0.46);Hancıoğlu Parkı (way/658470092, 0.46);hayır
+MAL-146;Maltepe;Fındıklı;ŞEHİTGÖKHANSOYLUİLKOKULU;Gazi Mustafa Kemal Caddesi No:172;ad benzerliği düşük (0.57);TOKİ Maltepe İlkokulu (way/1383522788, 0.57);hayır
+MAL-147;Maltepe;Fındıklı;ibb Fındıklı Muhtarlık Yanı Boş Arazi-belediye hizmet alanı;Evren Caddesi No:1 civarı;ad benzerliği düşük (0.27);Hancıoğlu Parkı (way/658470092, 0.27);hayır
+MAL-148;Maltepe;Fındıklı;ibb GALİBİ VAKFI BAHÇESİ;Senem Sokak No:17/1;ad benzerliği düşük (0.22);Hancıoğlu Parkı (way/658470092, 0.22);hayır
+MAL-149;Maltepe;Girne;Altın Yıllar Yaşam Merkezi;Nihatbey Çıkmazı Sokak No:7;ad benzerliği düşük (0.55);Atilla Uras Anadolu Lisesi (way/159932525, 0.55);hayır
+MAL-151;Maltepe;Girne;EMİNE-İBRAHİM PEKİN ORTAOKULU;Narlıdere Caddesi No:58;ad benzerliği düşük (0.38);Nezahat Aslan Ekşioğlu İlköğretim Okulu (way/159932527, 0.38);hayır
+MAL-153;Maltepe;Girne;GİRNE MERKEZ CAMİ BAHÇESİ;Narlıdere Caddesi No:5;ad benzerliği düşük (0.45);Zümrütevler Camii (way/546586293, 0.45);hayır
+MAL-161;Maltepe;Gülensu;TEKYÜREKPARKI1;Minibüs son durağı çevresi;ad benzerliği düşük (0.47);Nurettin Sözen Parkı (way/517846250, 0.47);hayır
+MAL-162;Maltepe;Gülsuyu;Cenk Sk. Parkı;Cenk Sok.;ad benzerliği düşük (0.46);Nurettin Sözen Parkı (way/517846250, 0.46);hayır
+MAL-163;Maltepe;Gülsuyu;GÜLSUYU İLKOKULU;Eski Üsküdar Caddesi No:34;ad benzerliği düşük (0.82);Gülensu İlkokulu (way/732661423, 0.82);hayır
+MAL-164;Maltepe;Gülsuyu;TARIKAKANPARKIVEFUTBOLSA;Kıraç Sokak;ad benzerliği düşük (0.37);Şehit Mücahit Parkı (way/462665174, 0.37);hayır
+MAL-165;Maltepe;İdealtepe;Anneler Sk. Parkı;Anneler Sok.;ad benzerliği düşük (0.55);Ozan Emre Ünal Parkı (way/721568847, 0.55);hayır
+MAL-168;Maltepe;İdealtepe;HASAN ŞADOĞLU MESLEKİ TEKNİK ANADOLU LİSESİ;Rıfkı Tongsir Caddesi No:83;ad benzerliği düşük (0.71);Küçükyalı Mesleki ve Teknik Anadolu Lisesi (way/1383856188, 0.71);hayır
+MAL-174;Maltepe;Küçükyalı Merkez;Adile Naşit Parkı;Ardıç Sokak No:10;ad benzerliği düşük (0.59);Adnan Kahveci Parkı (way/583933178, 0.59);hayır
+MAL-175;Maltepe;Küçükyalı Merkez;Fikret Otyam Sanat Evi;Bağdat Caddesi No:118;ad benzerliği düşük (0.47);İstanbul Türk Protestan Kilisesi (way/203122850, 0.47);hayır
+MAL-177;Maltepe;Küçükyalı Merkez;KÜÇÜKYALIMUHTARLIKYEŞİLALAN;Adile Hanım Sokak No:14 civarı;ad benzerliği düşük (0.36);Kemal Sunal Parkı (way/549151575, 0.36);hayır
+MAL-178;Maltepe;Küçükyalı Merkez;MUHSİNE ZEYNEP ORTAOKULU;Mektep Caddesi No:15;ad benzerliği düşük (0.46);Celal Avşar Ortaokulu (way/273081773, 0.46);hayır
+MAL-182;Maltepe;Yalı;LEYLAKSOKAKPARKI;Leylak Sok.;ad benzerliği düşük (0.49);Barış Manço Parkı (way/461581266, 0.49);evet
+MAL-183;Maltepe;Yalı;ŞEHİT MURAT NAİBOĞLU İMAM HATİP ORTAOKULU;Mareşal Fevzi Çakmak Caddesi No:51;ad benzerliği düşük (0.27);Uğur Okulları (way/725179427, 0.27);hayır
+MAL-184;Maltepe;Yalı;YALIAİLESAĞLIĞIMERKEZİ;Mareşal Fevzi Çakmak Caddesi, Esma Sokak No:9;ad benzerliği düşük (0.53);Dora Sağlık Meslek Lisesi (way/1278551230, 0.53);hayır
+MAL-186;Maltepe;Zümrütevler;CUMHURİYETİLKOKULU;Adatepe Caddesi No:6;ad benzerliği düşük (0.62);Zümrütevler İlkokulu (way/454176828, 0.62);hayır
+MAL-188;Maltepe;Zümrütevler;Huzur Evi Yeşil Alan;Adatepe Caddesi No:2 civarı;ad benzerliği düşük (0.34);Yavuz Sultan Selim Parkı (way/733808408, 0.34);hayır
+MAL-191;Maltepe;Zümrütevler;İBBATIKYÖNETİMMÜDÜRLÜĞÜFBÖ;Adatepe Caddesi No:60;ad benzerliği düşük (0.39);Adnan Kahveci İlköğretim Okulu (way/387980000, 0.39);hayır
+MAL-192;Maltepe;Zümrütevler;İSMET İNÖNÜ İLKOKULU;İlkokul Sokak No:1;ad benzerliği düşük (0.58);Tepe İnşaat İlkokulu (way/544485883, 0.58);hayır
+MAL-193;Maltepe;Zümrütevler;MÜZAHİRSİLLEPARKI;Tülin Caddesi;ad benzerliği düşük (0.56);Şehit Mücahit Parkı (way/462665174, 0.56);hayır
+MAL-194;Maltepe;Zümrütevler;SERPİL ŞAHİNOĞLU ANAOKULU;Eski Üsküdar Caddesi, Ural Sokak No:8;ad benzerliği düşük (0.56);Yelken Anaokulu (node/11472779069, 0.56);hayır
+MAL-197;Maltepe;Zümrütevler;SİMGEPARKI;Lale Sok.;ad benzerliği düşük (0.56);Şehit Mücahit Parkı (way/462665174, 0.56);hayır
+MAL-199;Maltepe;Zümrütevler;ZÜMRÜTEVLERMERKEZCAMİBAHÇESİPARKIVEHALISAHA;Zambaklar Sokak No:30;ad benzerliği düşük (0.77);Zümrütevler Merkez Cami (way/454187430, 0.77);hayır
+KAD-007;Kadıköy;19 Mayıs;KRİTON CURİ PARKI;"Okur Sok.; Rıfkı Bey Sok.";ad benzerliği düşük (0.79);Prof. Dr. Kriton Curi Parkı (way/187765374, 0.79);hayır
+KAD-011;Kadıköy;19 Mayıs;IŞIK OKULLARI;Sinan Ercan Sok.;ad benzerliği düşük (0.70);edc Okulları (way/1361535058, 0.70);hayır
+KAD-013;Kadıköy;19 Mayıs;KAZASKER SHELL KARŞISI YEŞİL ALAN;"Güneşli Sok.; Kaptan Arif Sok.";ad benzerliği düşük (0.41);Ahmet Taner Kışlalı Parkı (node/13724139159, 0.41);hayır
+KAD-015;Kadıköy;Acıbadem;CEREN DAMAR PARKI;"Mustafa bey Sok; Defne Sok.";ad benzerliği düşük (0.68);Erdem Parkı (way/248012829, 0.68);hayır
+KAD-017;Kadıköy;Acıbadem;KURUÇEŞME PARKI;"Acıbadem Cad.; Köftüncü Sok.";ad benzerliği düşük (0.63);Erdem Parkı (way/248012829, 0.63);hayır
+KAD-018;Kadıköy;Acıbadem;SOKULLU PARKI;"Fatih Sok.; Sokullu Sok.";ad benzerliği düşük (0.37);Dr. Sait Darga İlkokulu (way/286322775, 0.37);hayır
+KAD-019;Kadıköy;Acıbadem;ÜÇGEN PARKI;"AtıfbeySok.; Betül Sok.";ad benzerliği düşük (0.58);Öğretmenler Parkı (way/707608859, 0.58);hayır
+KAD-022;Kadıköy;Acıbadem;MARMARA GÜZEL SANATLAR FAKÜLTESİ BAHÇESİ;"Acıbadem Cad.; Betül Sok.";ad benzerliği düşük (0.37);Saklı Bahçe Parkı (way/1346355478, 0.37);hayır
+KAD-025;Kadıköy;Acıbadem;AHMET SANİ GEZİCİ KIZ İMAM HATİP LİSESİ;"Acıbadem Cad.; Necipbey Sok";ad benzerliği düşük (0.55);Kadıköy Anadolu İmam Hatip Lisesi (way/286323048, 0.55);hayır
+KAD-026;Kadıköy;Acıbadem;NATİLLİUS AVM BAHÇESİ;"Meydan Cad.; Fatih Sok";ad benzerliği düşük (0.50);Saklı Bahçe Parkı (way/1346355478, 0.50);hayır
+KAD-027;Kadıköy;Acıbadem;TÜRK KADINLAR BİRLİĞİ PARKI;Taşköprü Cad.;ad benzerliği düşük (0.55);Hukukçular Sitesi Parkı (way/732722742, 0.55);hayır
+KAD-028;Kadıköy;Acıbadem;NATİLLİUS AVM KARŞISI İSPARK;Dinlenç Cad.;ad benzerliği düşük (0.45);Hukukçular Sitesi Parkı (way/732722742, 0.45);hayır
+KAD-030;Kadıköy;Bostancı;MUALLA SELCANOĞLU MESLEKİ VE TEKNİK ANADOLU LİSESİ;Prf. Dr. Kemal Akgüder Cad.;ad benzerliği düşük (0.84);Şenesenevler Mualla Selcanoğlu Mesleki ve Teknik Anadolu Lisesi (way/474218572, 0.84);hayır
+KAD-035;Kadıköy;Bostancı;BOSTANCI GÖSTERİ MERKEZİ;Bostanlararası Sok.;ad benzerliği düşük (0.52);Bostancı Spor Kulübü (way/157131557, 0.52);hayır
+KAD-036;Kadıköy;Bostancı;ESKİ BOSTANCI PAZAR YERİ;Bostanlararası Sok.;mahallede adı olan OSM alanı yok;;hayır
+KAD-038;Kadıköy;Bostancı;MELİH İSKANDİYAR İLKOKULU;Kocayok Cad.;ad benzerliği düşük (0.62);Mehmet Karamancı İlkokulu (way/719984818, 0.62);hayır
+KAD-042;Kadıköy;Bostancı;MAT OTOMATİV;"Bostanlararası Sok.; Emin Ali Paşa Cad.";ad benzerliği düşük (0.44);Bostancı Atatürk Ortaokulu (way/1088223480, 0.44);hayır
+KAD-045;Kadıköy;Caddebostan;ŞEHİT ORHUN GÖKTAY İLKOKULU;Bilim Sok.;ad benzerliği düşük (0.53);İlhami Ahmed Örnekal İlkokulu (way/235477251, 0.53);hayır
+KAD-047;Kadıköy;Caddebostan;TARIM İL MÜDÜRLÜĞÜ;Bağdat Cad.;ad benzerliği düşük (0.33);Caddebostan Sinagogu (node/4630953457, 0.33);hayır
+KAD-049;Kadıköy;Caferağa;ŞAİR NEFİ PARKI;Şair Nefi Sk.;ad benzerliği düşük (0.56);Moda Sahil Parkı (way/66320564, 0.56);hayır
+KAD-050;Kadıköy;Caferağa;KADIKÖY ANADOLU LİSESİ;Dr. Esat Işık Cad.;belirsiz: 'Kadıköy Anadolu Lisesi' ve 'İstanbul Kadıköy Lisesi' (1.00);Kadıköy Anadolu Lisesi (way/235253302, 1.00);hayır
+KAD-051;Kadıköy;Caferağa;FRANSIZ LİSESİ;Doktor Esat Işık Cad.;ad benzerliği düşük (0.60);Özel Saint-Joseph Fransız Lisesi (way/235395224, 0.60);hayır
+KAD-052;Kadıköy;Dumlupınar;FENERBAJÇE SPOR TESİSLERİ;"Yumurtacı Abdi Bey Cad.; Bahçem Sok.";mahallede adı olan OSM alanı yok;;hayır
+KAD-054;Kadıköy;Dumlupınar;MEDENİYET ÜNİVERSİTESİ;"D-100 Karayolu; Yumurtarcı Abdibey Sok.";ad benzerliği düşük (0.74);İstanbul Medeniyet Üniversitesi Güney Yerleşkesi (way/696863547, 0.74);hayır
+KAD-055;Kadıköy;Dumlupınar;MEHMET BEYAZIT ANADOLU LİSESİ BAHÇESİ;"Hızırbey Cad.; Merdivenköy Yolu Sok.";ad benzerliği düşük (0.85);Mehmet Bayazıd Anadolu Lisesi (way/716616355, 0.85);hayır
+KAD-057;Kadıköy;Eğitim;SSK ARKASI PARKI;"Hızırbey Cd.; Mektep Sk.";ad benzerliği düşük (0.63);Sanat Parkı (way/1130748413, 0.63);hayır
+KAD-058;Kadıköy;Eğitim;ŞHT. HAKAN BAYLAN PARKI;Yeşilköşk Sk.;ad benzerliği düşük (0.59);Sanat Parkı (way/1130748413, 0.59);hayır
+KAD-059;Kadıköy;Eğitim;DAYANIŞMA PARKI;Babacan Sk.;ad benzerliği düşük (0.63);Sanat Parkı (way/1130748413, 0.63);hayır
+KAD-062;Kadıköy;Erenköy;GARDENYA ÇIKMAZI PARKI;Gardenya Çıkmazı Sk.;ad benzerliği düşük (0.60);Kardelen Çocuk Parkı (way/545572610, 0.60);hayır
+KAD-064;Kadıköy;Erenköy;ERENKÖY GÖNÜLLÜ MERKESİ ARKASI PARK;Eralp Sok.;ad benzerliği düşük (0.43);Müzeyyen Boylu Parkı (way/573317323, 0.43);hayır
+KAD-066;Kadıköy;Fenerbahçe;ÇAMLIK (IHLAMUR) PARKI;"Bozkır Sk.; Yeşilkır Sk.";ad benzerliği düşük (0.29);İSTEK Özel Semiha Şakir Okulları (way/235477250, 0.29);hayır
+KAD-068;Kadıköy;Fenerbahçe;FENERYOLU HALK EĞİTİM MERKEZİ;"Dr. Faruk Ayanoğlu Cad.; Ali Fuat Başgil Sok.";ad benzerliği düşük (0.81);Feneryolu Halk Eğitim Merkezi ve Akşam Sanat Okulu (way/1069354103, 0.81);hayır
+KAD-070;Kadıköy;Feneryolu;KUYUBAŞI PARKI;"F.Kerim Gökay Cd.; Kuyubaşı Sk.";ad benzerliği düşük (0.54);Kemal Sunal Parkı (way/867279628, 0.54);hayır
+KAD-071;Kadıköy;Feneryolu;FENERYOLU MUHTARLIK PARKI;Dostane Sk.;ad benzerliği düşük (0.69);Feneryolu Park (way/715158295, 0.69);hayır
+KAD-074;Kadıköy;Feneryolu;MELAHAT ŞEFİZADE İLKOKULU;Hamdibey Sok.;ad benzerliği düşük (0.53);Mustafa Aykın İlkokulu (way/763102505, 0.53);hayır
+KAD-076;Kadıköy;Feneryolu;ADEN TENİS KULÜBÜ VE BASKET SAHALARI;Fahir Açan Sok.;mahallede adı olan OSM alanı yok;;hayır
+KAD-077;Kadıköy;Feneryolu;TERAS CAFE ÇEVRESİ;Mashar Osman Sok.;ad benzerliği düşük (0.39);Kantin Bahçesi (way/1028319638, 0.39);hayır
+KAD-079;Kadıköy;Göztepe;DEMOKRASİ PARKI;"Kortanpaşa Sk.; Ahmet Refik Sk.";ad benzerliği düşük (0.68);Çetin Emeç ve Demokrasi Parkı (way/421073614, 0.68);hayır
+KAD-082;Kadıköy;Göztepe;KARANFİL SOKAK PARKI;"Karanfil Sk.; Damla Sk.";ad benzerliği düşük (0.58);Kardelen Çocuk Parkı (way/545572610, 0.58);hayır
+KAD-086;Kadıköy;Göztepe;MEHMET AYDOSLU İŞİTME ENGELLİLER ORTA OKULU;"Tanzimat Sok.; Bestekar Ziya Sok.";ad benzerliği düşük (0.47);Ali Haydar Ersoy Ortaokulu (node/7556058397, 0.47);hayır
+KAD-089;Kadıköy;Göztepe;YEŞİLÇEŞME SOK. SPOR ALANI;Yeşilçeşme Sk.;ad benzerliği düşük (0.25);Yoga Sutra (node/10143161627, 0.25);hayır
+KAD-090;Kadıköy;Hasanpaşa;YENİ SALI PAZARI;"Uzuncayır Cad.; Mandıra Cad.";ad benzerliği düşük (0.83);Salı Pazarı (way/286318732, 0.83);hayır
+KAD-092;Kadıköy;Hasanpaşa;GAZHANE;"Uzuncayır Cad.; Gazhane Deresi Sok.";ad benzerliği düşük (0.53);Ihsaniye Camii (way/237007217, 0.53);hayır
+KAD-093;Kadıköy;Hasanpaşa;SÖGÜTLÜÇEŞME TREN İSTASYONU;"Taşköprü Cad.; Fahrettin Kerim Gökay Cad.";ad benzerliği düşük (0.65);Söğütlüçeşme Camii (way/237058776, 0.65);hayır
+KAD-099;Kadıköy;Koşuyolu;YAŞAM PARKI;"Koşuyolu Cad.; Türkan Sok.";ad benzerliği düşük (0.66);Bahar Parkı (way/510689951, 0.66);hayır
+KAD-102;Kadıköy;Koşuyolu;ESKİ KOŞUYOLU KALP HASTANESİ;"Koşuyolu Cad.; Salih Omurtak Sok.";ad benzerliği düşük (0.58);Koşuyolu Parkı Basketbol Sahası (way/648862364, 0.58);hayır
+KAD-106;Kadıköy;Koşuyolu;SAMYELİ FUTBOL SAHASI;Görgülü Sk.;ad benzerliği düşük (0.71);Koşuyolu Parkı Basketbol Sahası (way/648862364, 0.71);hayır
+KAD-108;Kadıköy;Kozyatağı;BARIŞ PARKI-1;"Korku Sk.; Belediye Blokları Sk.";ad benzerliği düşük (0.73);Barış Manço Parkı (way/218248423, 0.73);hayır
+KAD-109;Kadıköy;Kozyatağı;BARIŞ PARKI-2;"Korkut Sk.; Fatih Devravut Sk.";ad benzerliği düşük (0.73);Barış Manço Parkı (way/218248423, 0.73);hayır
+KAD-113;Kadıköy;Kozyatağı;AFET EĞİTİM VE BİLİNÇLENDİRME PARKI;Saniye Ermutlu Sk.;ad benzerliği düşük (0.51);Eğitmen Koleji (way/1148063111, 0.51);hayır
+KAD-115;Kadıköy;Kozyatağı;İSMAİL ERDEM ORTAOKULU;Değirmen Sok.;ad benzerliği düşük (0.71);İlhami Ertem Ortaokulu (way/376041392, 0.71);hayır
+KAD-116;Kadıköy;Kozyatağı;KOZYATAĞI METRO GİRİŞ ALANI;E 80 Yolu;ad benzerliği düşük (0.45);Ahmet Taner Kışlalı Parkı (node/13724139159, 0.45);hayır
+KAD-117;Kadıköy;Kozyatağı;MEHMET ÇAVUŞ CAMİ;Şakacı Sok.;ad benzerliği düşük (0.79);Kozyatağı Modern Mehmet Çavuş Cami (way/307998548, 0.79);hayır
+KAD-119;Kadıköy;Merdivenköy;ÖZLEM SOKAK PARKI;Şair Arşi Cd.Özlem Sk.;ad benzerliği düşük (0.66);Leylak Parkı (way/1068285296, 0.66);hayır
+KAD-124;Kadıköy;Merdivenköy;ONAY SİTESİ PARKI;Çömlek Çukuru Sk.;ad benzerliği düşük (0.54);Nadirağa Parkı (way/1086007902, 0.54);hayır
+KAD-126;Kadıköy;Merdivenköy;ESKİ (PATYON) KURBAN PAZAR ALANI;Muhtar Kadir Kuruçay Sok.;mahallede adı olan OSM alanı yok;;hayır
+KAD-127;Kadıköy;Merdivenköy;GÖZTEPE HALİL TÜRKAN İLKOKULU;Yumurtacı Abdi Bey Cad.;ad benzerliği düşük (0.55);Semiha Şakir İlkokulu (way/920722219, 0.55);hayır
+KAD-129;Kadıköy;Merdivenköy;ESKİ SALI PAZARI;D 100;mahallede adı olan OSM alanı yok;;hayır
+KAD-130;Kadıköy;Merdivenköy;ŞAHKULU DERGAHI BAHÇESİ;Şair Arşi Cad.;ad benzerliği düşük (0.46);Sahrayıcedit Park (way/544002410, 0.46);hayır
+KAD-131;Kadıköy;Osmanağa;KUŞDİLİ İSPARK OTOPARKI;"Mahmutbaba Sok.; Pazar Yolu Sok.";ad benzerliği düşük (0.54);Ali İsmail Korkmaz Parkı (way/484631957, 0.54);hayır
+KAD-132;Kadıköy;Osmanağa;BAHARİYE ALTIYOL BOĞA KARŞISI YEŞİL ALAN;Kuşdili Cad.;ad benzerliği düşük (0.40);Altıyol Meydanı (way/285574893, 0.40);hayır
+KAD-134;Kadıköy;Rasimpaşa;SÖĞÜTLÜÇEŞME KAPALI OTOPARKI;"Taşköprü Cad.; Söğütlüçeşme Cad.";ad benzerliği düşük (0.50);Öğretmenler Parkı (way/707608859, 0.50);hayır
+KAD-135;Kadıköy;Rasimpaşa;ESKİ İSTASYON BİNASI ÖNÜ OTOPARK;Halitağa Cad.;ad benzerliği düşük (0.39);Ali İsmail Korkmaz Parkı (way/484631957, 0.39);hayır
+KAD-137;Kadıköy;Merdivenköy;MERDİVENKÖY PARKI;Bankacılar Sk.;ad benzerliği düşük (0.61);Müzeyyen Boylu Parkı (way/573317323, 0.61);hayır
+KAD-138;Kadıköy;Merdivenköy;MERDİVENKÖY KORU PARKI;Bankacılar Sk.;ad benzerliği düşük (0.60);Müzeyyen Boylu Parkı (way/573317323, 0.60);hayır
+KAD-144;Kadıköy;Sahrayıcedit;ESİN IŞIK PARKI;Mengi Sok.;ad benzerliği düşük (0.69);Ekin Parkı (way/376033106, 0.69);hayır
+KAD-145;Kadıköy;Sahrayıcedit;MENGÜ SOKAK P ARKI;"Mengi Sok.; Uçar Sok.";ad benzerliği düşük (0.66);Halk Sokak Parkı (way/590808457, 0.66);hayır
+KAD-147;Kadıköy;Sahrayıcedit;HİLTON OTELİ YANI;Batman Sk.;ad benzerliği düşük (0.40);Kadıköy Özel Azra Anaokulu (node/7522247274, 0.40);hayır
+KAD-148;Kadıköy;Sahrayıcedit;ARAPGİRLİ CAMİ PARKI;Halk Sk.;ad benzerliği düşük (0.54);Sahrayı Cedid Camii (way/545009172, 0.54);hayır
+KAD-149;Kadıköy;Suadiye;SUADİYE İSTASYON PARKI;Ayşe Çavuş Sk.;ad benzerliği düşük (0.56);Caddebostan Sahil Parkı (way/235481669, 0.56);hayır
+KAD-153;Kadıköy;Zühtüpaşa;23 NİSAN PARKI (1.BÖLGE);Hasan Kamil Sporel Sk.;ad benzerliği düşük (0.65);23 nisan çocuk parkı (way/900043245, 0.65);hayır
+KAD-154;Kadıköy;Zühtüpaşa;İSTANBUL ANADOLU LİSESİ;Recep Peker Cad.;ad benzerliği düşük (0.31);Kaydo Etüd Egitim Merkezi (way/234440939, 0.31);hayır
+KAD-155;Kadıköy;Zühtüpaşa;SÖĞÜTLÜÇEŞME MARMARAY İSTASYONU FENERBAHÇE STADI TERAFI YEŞİL ALAN;Taşköprü Cad.;ad benzerliği düşük (0.34);Fenerbahçe Şükrü Saraçoğlu Spor Kompleksi (way/128542335, 0.34);hayır
