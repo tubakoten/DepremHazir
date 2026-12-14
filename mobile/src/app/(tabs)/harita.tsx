@@ -4,9 +4,10 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import MapView, { Marker, Polygon } from 'react-native-maps';
 import { router } from 'expo-router';
 import { Feather } from '@expo/vector-icons';
-import { AppText, Badge, Button, Card, RISK_ETIKET, RiskCard } from '@/components';
+import { AppText, Badge, Button, Card, RISK_ETIKET, RiskCard, SegmentedControl } from '@/components';
 import { konumRepo, riskRepo, toplanmaRepo } from '@/data/repositories';
 import type { Coordinate, MahalleSiniri, RiskSinifi, ToplanmaAlani } from '@/data/types';
+import { useKullaniciKonumu } from '@/lib/konum';
 import { mesafeYazi, sayiYazi, useAsync } from '@/lib/utils';
 import { useApp } from '@/state/AppState';
 import { colors, radius, spacing } from '@/theme';
@@ -21,7 +22,8 @@ const SINIFSIZ_RENK = '#9AA5B1';
  * Harita sekmesi: ilçedeki mahalleler göreli risk rengine boyanır, seçili mahalle vurgulanır,
  * altında risk kartı ve toplanma alanları.
  * Veri: konumRepo.sinirlar (OSM poligonları, yalnızca pilot ilçeler), riskRepo, toplanmaRepo.
- * Toplanma alanları: API modunda belediye listesi + OSM (#5, #8), mahalle merkezine en yakın 3 alan.
+ * Toplanma alanları: API modunda belediye listesi + OSM (#5, #8). Varsayılan: mahalle merkezine en yakın 3 alan.
+ * "Konumuma göre": izin yalnızca o an istenir; konum bu ekranın belleğinde kalır, POST ile gider (lib/konum.ts).
  * Sonraki adım: OSMnx yürüme rotası.
  */
 export default function Harita() {
@@ -36,7 +38,24 @@ export default function Harita() {
   const zoom = mahalle.merkez ? 0.018 : 0.06;
 
   const risk = useAsync(() => riskRepo.mahalleRiski(mahalle), [mahalle.id]);
-  const alanlar = useAsync(() => toplanmaRepo.mahalledekiler(mahalle), [mahalle.id]);
+
+  // Sıralama ölçütü: mahalle merkezi (varsayılan) ya da kullanıcının o anki konumu
+  const konum = useKullaniciKonumu();
+  const [siralama, setSiralama] = useState<'mahalle' | 'konum'>('mahalle');
+  const kullanici = siralama === 'konum' && konum.durum === 'hazir' ? konum.konum : null;
+  const konumAnahtari = kullanici ? `${kullanici.latitude.toFixed(5)},${kullanici.longitude.toFixed(5)}` : '';
+  const alanlar = useAsync(
+    () => (kullanici ? toplanmaRepo.yakindakiler(kullanici, mahalle) : toplanmaRepo.mahalledekiler(mahalle)),
+    [mahalle.id, konumAnahtari],
+  );
+  const siralamaSec = (v: 'mahalle' | 'konum') => {
+    setSiralama(v);
+    if (v === 'konum') konum.iste();
+    else {
+      konum.birak();
+      mahalleyeOdaklan(); // mahalle aynı kaldığı için yukarıdaki effect çalışmaz
+    }
+  };
   const sinirlar = useAsync(() => konumRepo.sinirlar(ilce.id), [ilce.id]);
 
   const seciliSinir = useMemo(
@@ -44,9 +63,8 @@ export default function Harita() {
     [sinirlar.data, mahalle.id],
   );
 
-  // Mahalle değişince: sınırı varsa sınırına sığdır, yoksa merkeze odaklan
-  useEffect(() => {
-    setDokunulan(null);
+  // Sınırı varsa sınırına sığdır, yoksa merkeze odaklan
+  const mahalleyeOdaklan = () => {
     if (seciliSinir) {
       mapRef.current?.fitToCoordinates(seciliSinir.halkalar[0], {
         edgePadding: { top: 40, right: 40, bottom: 40, left: 40 },
@@ -55,7 +73,29 @@ export default function Harita() {
     } else {
       mapRef.current?.animateToRegion({ ...odak, latitudeDelta: zoom, longitudeDelta: zoom }, 400);
     }
+  };
+
+  // Mahalle değişince mahalleye odaklan
+  useEffect(() => {
+    setDokunulan(null);
+    mahalleyeOdaklan();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [seciliSinir, odak, zoom]);
+
+  // Konuma göre sıralanınca haritayı kullanıcı + en yakın alanlara sığdır
+  useEffect(() => {
+    if (!kullanici || !alanlar.data) return;
+    const noktalar = [kullanici, ...alanlar.data.flatMap((a) => (a.konum ? [a.konum] : []))];
+    if (noktalar.length === 1) {
+      mapRef.current?.animateToRegion({ ...kullanici, latitudeDelta: 0.02, longitudeDelta: 0.02 }, 400);
+    } else {
+      mapRef.current?.fitToCoordinates(noktalar, {
+        edgePadding: { top: 50, right: 50, bottom: 50, left: 50 },
+        animated: true,
+      });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [konumAnahtari, alanlar.data]);
 
   const odakla = (c: Coordinate) =>
     mapRef.current?.animateToRegion({ ...c, latitudeDelta: 0.008, longitudeDelta: 0.008 }, 400);
@@ -111,6 +151,11 @@ export default function Harita() {
               <View style={styles.homePin}>
                 <Feather name="home" size={16} color={colors.textOnDark} />
               </View>
+            </Marker>
+          )}
+          {kullanici && (
+            <Marker coordinate={kullanici} title="Konumunuz" anchor={{ x: 0.5, y: 0.5 }} zIndex={10}>
+              <View style={styles.userDot} />
             </Marker>
           )}
           {(alanlar.data ?? [])
@@ -170,10 +215,63 @@ export default function Harita() {
           <AppText variant="h3">Toplanma alanları</AppText>
           {alanlar.data?.some((a) => a.demo) && <Badge label="Temsili" />}
         </View>
+        <View style={{ marginBottom: spacing.sm }}>
+          <SegmentedControl
+            options={[
+              { value: 'mahalle', label: 'Mahalleme göre' },
+              { value: 'konum', label: 'Konumuma göre' },
+            ]}
+            value={siralama}
+            onChange={siralamaSec}
+          />
+        </View>
         <AppText variant="bodySm" color={colors.textMuted} style={{ marginBottom: spacing.sm }}>
-          Mahalle merkezine en yakın alanlar. Birini hanenizin buluşma noktası olarak seçin. Mesafeler kuş
-          uçuşudur; yürüme rotası sonraki sürümde.
+          {kullanici
+            ? 'Şu an bulunduğunuz yere en yakın alanlar. Buluşma noktası evinize yakın olmalı: evdeyken seçerseniz en doğrusu bu liste olur.'
+            : siralama === 'konum'
+              ? 'Konumunuz yalnızca en yakın alanları bulmak için kullanılır; cihazda ve sunucuda saklanmaz.'
+              : 'Mahalle merkezine en yakın alanlar. Birini hanenizin buluşma noktası olarak seçin.'}{' '}
+          Mesafeler kuş uçuşudur; yürüme rotası sonraki sürümde.
         </AppText>
+
+        {siralama === 'konum' && konum.durum === 'aliniyor' && (
+          <Card tone="info" style={{ marginBottom: spacing.sm }}>
+            <AppText variant="body">Konumunuz alınıyor…</AppText>
+          </Card>
+        )}
+        {siralama === 'konum' && konum.durum === 'izin-yok' && (
+          <Card tone="info" style={{ marginBottom: spacing.sm }}>
+            <AppText variant="body">
+              Konum izni verilmedi. Liste mahalle merkezine göre gösteriliyor.
+              {konum.ayarlardanAc ? ' İzni telefonun Ayarlar bölümünden açabilirsiniz.' : ''}
+            </AppText>
+            <Button
+              title={konum.ayarlardanAc ? 'Ayarları aç' : 'Tekrar iste'}
+              variant="link"
+              onPress={konum.ayarlardanAc ? konum.ayarlariAc : konum.iste}
+            />
+          </Card>
+        )}
+        {siralama === 'konum' && konum.durum === 'kapali' && (
+          <Card tone="info" style={{ marginBottom: spacing.sm }}>
+            <AppText variant="body">
+              Telefonunuzda konum servisleri kapalı. Açıp tekrar deneyin; o zamana kadar liste mahalle
+              merkezine göre.
+            </AppText>
+            <Button title="Tekrar dene" variant="link" onPress={konum.iste} />
+          </Card>
+        )}
+        {siralama === 'konum' && konum.durum === 'hata' && (
+          <Card tone="info" style={{ marginBottom: spacing.sm }}>
+            <AppText variant="body">{konum.mesaj}</AppText>
+            <Button title="Tekrar dene" variant="link" onPress={konum.iste} />
+          </Card>
+        )}
+        {kullanici && konum.durum === 'hazir' && (konum.dogrulukM ?? 0) > 150 && (
+          <AppText variant="caption" color={colors.textSubtle} style={{ marginBottom: spacing.sm }}>
+            Konumunuz yaklaşık (±{mesafeYazi(konum.dogrulukM!)}); sıralama biraz değişebilir.
+          </AppText>
+        )}
 
         {alanlar.loading && (
           <Card>
@@ -190,17 +288,23 @@ export default function Harita() {
         {alanlar.data?.length === 0 && (
           <Card tone="info">
             <AppText variant="body">
-              {ilce.pilot
-                ? 'Bu mahalle için toplanma alanı verisi henüz yok.'
-                : 'Toplanma alanı verisi şimdilik yalnızca pilot ilçelerde (Kadıköy, Maltepe) var.'}
+              {kullanici
+                ? 'Bulunduğunuz yer pilot ilçelerin (Kadıköy, Maltepe) dışında; bölgenizdeki toplanma alanları henüz listemizde yok. Size en yakın alanı e-Devlet\'teki "Afet ve Acil Durum Toplanma Alanı Sorgulama" hizmetinden (AFAD) öğrenebilirsiniz.'
+                : ilce.pilot
+                  ? 'Bu mahalle için toplanma alanı verisi henüz yok.'
+                  : 'Toplanma alanı verisi şimdilik yalnızca pilot ilçelerde (Kadıköy, Maltepe) var.'}
             </AppText>
+            {kullanici && (
+              <Button title="Mahalleme göre göster" variant="link" onPress={() => siralamaSec('mahalle')} />
+            )}
           </Card>
         )}
 
         {alanlar.data?.map((a) => {
           const seciliMi = secili?.id === a.id;
           const mesafe = a.mesafeM !== null ? mesafeYazi(a.mesafeM) : null;
-          const komsu = a.mahalleId !== mahalle.id ? `${a.mahalleAd} Mah.` : null;
+          // Konuma göre listede alanın mahallesi her zaman yazılır (kullanıcı başka mahallede olabilir)
+          const komsu = kullanici || a.mahalleId !== mahalle.id ? `${a.mahalleAd} Mah.` : null;
           return (
             <Card key={a.id} style={[styles.area, seciliMi ? styles.areaSecili : {}]}>
               <Pressable style={{ flex: 1 }} onPress={() => a.konum && odakla(a.konum)}>
@@ -295,6 +399,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 2,
+    borderColor: colors.surface,
+  },
+  userDot: {
+    width: 18,
+    height: 18,
+    borderRadius: 9,
+    backgroundColor: '#2F80ED',
+    borderWidth: 3,
     borderColor: colors.surface,
   },
   content: { padding: spacing.screen, paddingBottom: spacing.xxl },

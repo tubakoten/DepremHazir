@@ -189,6 +189,47 @@ def test_toplanma_lat_lon_siralamayi_degistirir(client):
     assert len(client.get(url, params={"limit": 10}).json()) == 10
 
 
+def test_toplanma_yakin_kullanici_konumu(client):
+    url = "/toplanma-alanlari/yakin"
+    # Maltepe'de bir mahalle merkezi (poligonun içinde) → Maltepe alanları, en yakından uzağa, 5 km içinde
+    merkez = client.get("/ilceler/maltepe/mahalleler").json()[0]["merkez"]
+    alanlar = client.post(url, json=merkez).json()
+    assert len(alanlar) == 3 and all(a["ilceId"] == "maltepe" for a in alanlar)
+    mesafeler = [a["mesafeM"] for a in alanlar]
+    assert mesafeler == sorted(mesafeler) and mesafeler[-1] <= 5000
+    assert set(alanlar[0]) == _ts_alanlari("ToplanmaAlani")
+    # Mahalle merkezine göre GET ile aynı sıralama (aynı nokta → aynı sonuç)
+    m = client.get("/mahalleler/kadikoy-acibadem").json()["merkez"]
+    get_ids = [a["id"] for a in client.get("/mahalleler/kadikoy-acibadem/toplanma-alanlari").json()]
+    post_ids = [a["id"] for a in client.post(url, json={**m, "limit": 3}).json()]
+    assert post_ids == get_ids
+    assert len(client.post(url, json={**m, "limit": 10}).json()) == 10
+
+
+def test_toplanma_yakin_pilot_disi_ve_gecersiz(client):
+    url = "/toplanma-alanlari/yakin"
+    assert client.post(url, json={"latitude": 41.0430, "longitude": 28.9860}).json() == []  # Beyoğlu, >5 km
+    # Sancaktepe: Maltepe'deki bir alan 5 km içinde olsa da pilot dışı → [] (yanıltıcı "en yakın" yok)
+    assert client.post(url, json={"latitude": 41.0020, "longitude": 29.2310}).json() == []
+    assert client.post(url, json={"latitude": 37.33, "longitude": -122.03}).json() == []  # simülatör varsayılanı
+    assert client.post(url, json={"latitude": 95, "longitude": 29}).status_code == 422
+    assert client.post(url, json={"latitude": 40.92}).status_code == 422
+    assert client.post(url, json={"latitude": 40.92, "longitude": 29.15, "limit": 0}).status_code == 422
+    # Konum URL'ye girmez: GET yok
+    assert client.get(url, params={"latitude": 40.92, "longitude": 29.15}).status_code == 405
+
+
+def test_pilot_icinde_her_mahalle_merkezi(client):
+    import main
+    from modeller import Coordinate
+
+    for ilce in ("kadikoy", "maltepe"):
+        for m in client.get(f"/ilceler/{ilce}/mahalleler").json():
+            assert main.pilot_icinde(Coordinate(**m["merkez"])), m["id"]
+    assert not main.pilot_icinde(Coordinate(latitude=41.0020, longitude=29.2310))  # Sancaktepe
+    assert not main.pilot_icinde(Coordinate(latitude=40.9900, longitude=29.1200))  # Ataşehir
+
+
 def test_toplanma_pilot_disi_bos_ve_bilinmeyen_404(client):
     assert client.get("/mahalleler/adalar-maden/toplanma-alanlari").json() == []
     assert client.get("/mahalleler/yok/toplanma-alanlari").status_code == 404

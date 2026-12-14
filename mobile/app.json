@@ -26,6 +26,15 @@
       },
       "predictiveBackGestureEnabled": false
     },
-    "plugins": ["expo-router", "expo-font"]
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "DepremHazır, size en yakın toplanma alanlarını göstermek için konumunuzu kullanır. Konumunuz saklanmaz."
+        }
+      ]
+    ]
   }
 }

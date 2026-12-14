@@ -135,6 +135,14 @@ class HaneCikarimSonucu(BaseModel):
     model: str
 
 
+class YakinAlanIstek(BaseModel):
+    """Kullanıcının o anki konumu. POST gövdesinde gelir: URL'ye / erişim kaydına girmez, saklanmaz."""
+
+    latitude: float = Field(ge=-90, le=90)
+    longitude: float = Field(ge=-180, le=180)
+    limit: int = Field(3, ge=1, le=20)
+
+
 class KaynakAramaIstek(BaseModel):
     soru: str = Field(min_length=3, max_length=500, description="Kullanıcının sorusu ya da plan için üretilen arama cümlesi")
     k: int = Field(4, ge=1, le=10, description="Kaç parça dönsün")

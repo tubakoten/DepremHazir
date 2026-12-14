@@ -28,6 +28,7 @@ from modeller import (
     MahalleSiniri,
     Saglik,
     ToplanmaAlani,
+    YakinAlanIstek,
 )
 
 log = logging.getLogger("uvicorn.error")
@@ -144,7 +145,8 @@ def toplanma_alanlari(
     limit: int = Query(3, ge=1, le=20),
 ):
     """
-    Mahalle merkezine (ya da lat/lon verilirse kullanıcının konumuna) kuş uçuşu en yakın toplanma alanları.
+    Mahalle merkezine (ya da lat/lon verilirse verilen noktaya) kuş uçuşu en yakın toplanma alanları.
+    Kullanıcının kendi konumu için POST /toplanma-alanlari/yakin kullanın (lat/lon burada URL'ye ve erişim kaydına girer).
     Komşu mahalledeki bir alan daha yakınsa o da gelir (mahalleAd ile belirtilir).
     Yalnızca pilot ilçelerde veri var; diğer mahallelerde [] döner. Yürüme rotası ayrı iş.
     """
@@ -154,8 +156,55 @@ def toplanma_alanlari(
     if m.merkez is None:  # pilot dışı: bu mahalle için toplanma verisi yok
         return []
     ref = Coordinate(latitude=lat, longitude=lon) if lat is not None else m.merkez
+    return _en_yakin(ref, limit)
+
+
+# Kullanıcı konumundan bu kadar uzaktaki alan "yakın" sayılmaz (ör. pilot ilçe dışında, şehir dışında).
+# Pilot mahallelerde en uzak "en yakın alan" ~2 km (Büyükbakkalköy); 5 km bunu rahatça kapsıyor.
+YAKIN_SINIR_M = 5000
+
+
+def _en_yakin(ref: Coordinate, limit: int, sinir_m: float | None = None) -> list[ToplanmaAlani]:
     sirali = sorted(((mesafe_m(ref, a.konum), a) for a in DB.toplanma if a.konum), key=lambda x: x[0])
+    if sinir_m is not None:
+        sirali = [(d, a) for d, a in sirali if d <= sinir_m]
     return [a.model_copy(update={"mesafeM": round(d)}) for d, a in sirali[:limit]]
+
+
+def _halkada(nokta: Coordinate, halka: list[Coordinate]) -> bool:
+    """Işın atma (ray casting): nokta halkanın içinde mi? Küçük alanda enlem/boylam düzlem sayılabilir."""
+    x, y, icinde = nokta.longitude, nokta.latitude, False
+    j = len(halka) - 1
+    for i in range(len(halka)):
+        xi, yi, xj, yj = halka[i].longitude, halka[i].latitude, halka[j].longitude, halka[j].latitude
+        if (yi > y) != (yj > y) and x < (xj - xi) * (y - yi) / (yj - yi) + xi:
+            icinde = not icinde
+        j = i
+    return icinde
+
+
+def pilot_icinde(nokta: Coordinate) -> bool:
+    """Nokta bir pilot mahalle poligonunun içinde mi (delikler hariç)?"""
+    for liste in DB.sinirlar.values():
+        for s in liste:
+            if _halkada(nokta, s.halkalar[0]) and not any(_halkada(nokta, d) for d in s.halkalar[1:]):
+                return True
+    return False
+
+
+@app.post("/toplanma-alanlari/yakin", response_model=list[ToplanmaAlani], tags=["toplanma"])
+def yakindaki_toplanma_alanlari(istek: YakinAlanIstek):
+    """
+    Kullanıcının o anki konumuna kuş uçuşu en yakın toplanma alanları (seçili mahalleden bağımsız).
+    POST: konum kişisel veridir; URL'ye / erişim kaydına girmesin. Konum loglanmaz, saklanmaz.
+    Kullanıcı pilot ilçelerin (Kadıköy, Maltepe) dışındaysa [] döner: orada kendi ilçesinin alanları
+    listemizde yok, pilot alanlardan birini "en yakın" diye göstermek yanıltıcı olur
+    (ör. Sancaktepe'den 4,9 km'deki Maltepe parkı). 5 km sınırı ek güvence.
+    """
+    ref = Coordinate(latitude=istek.latitude, longitude=istek.longitude)
+    if not pilot_icinde(ref):
+        return []
+    return _en_yakin(ref, istek.limit, YAKIN_SINIR_M)
 
 
 @app.post(

@@ -6,7 +6,8 @@
  *   GET  /ilceler                              → Ilce[]
  *   GET  /ilceler/{ilceId}/mahalleler          → Mahalle[]
  *   GET  /mahalleler/{mahalleId}/risk          → MahalleRisk        (İBB senaryo + TÜİK, UAVT ile birleşik)
- *   GET  /mahalleler/{mahalleId}/toplanma-alanlari → ToplanmaAlani[] (en yakın 3; ?lat=&lon= ile kullanıcı konumuna göre)
+ *   GET  /mahalleler/{mahalleId}/toplanma-alanlari → ToplanmaAlani[] (mahalle merkezine en yakın 3)
+ *   POST /toplanma-alanlari/yakin { latitude, longitude, limit } → ToplanmaAlani[] (kullanıcı konumuna en yakın; 5 km içinde)
  *   POST /hane/cikar        { metin }          → HouseholdProfile   (llm/extract.py, hibrit)
  *   POST /asistan/sor       { soru, profil }   → AsistanCevap       (Gemini + AFAD RAG)
  */
@@ -15,9 +16,10 @@ import { getWithOfflineCache, http } from './http';
 import { mockCevap } from './mock/asistan';
 import { mockHaneCikar } from './mock/haneCikarici';
 import { ILCELER, KONUM_KAYNAGI, MAHALLELER } from './mock/konum';
-import { mockRisk, mockToplanmaAlanlari } from './mock/riskVeToplanma';
+import { mockRisk, mockToplanmaAlanlari, mockYakindakiler } from './mock/riskVeToplanma';
 import type {
   AsistanCevap,
+  Coordinate,
   HaneCikarimSonucu,
   HouseholdProfile,
   Ilce,
@@ -75,15 +77,23 @@ const apiRiskRepo: RiskRepository = {
 
 export interface ToplanmaRepository {
   mahalledekiler(mahalle: Mahalle): Promise<ToplanmaAlani[]>;
+  /**
+   * Kullanıcının o anki konumuna en yakın alanlar (seçili mahalleden bağımsız; 5 km içinde yoksa []).
+   * Konum kişisel veri: POST gövdesinde gider, önbelleğe yazılmaz.
+   */
+  yakindakiler(konum: Coordinate, mahalle: Mahalle): Promise<ToplanmaAlani[]>;
 }
 
 const mockToplanma: ToplanmaRepository = {
   mahalledekiler: (m) => wait(mockToplanmaAlanlari(m)),
+  yakindakiler: (konum, m) => wait(mockYakindakiler(konum, m)),
 };
 
 const apiToplanma: ToplanmaRepository = {
   mahalledekiler: (m) =>
     getWithOfflineCache<ToplanmaAlani[]>(`/mahalleler/${m.id}/toplanma-alanlari`),
+  yakindakiler: (konum) =>
+    http.post<ToplanmaAlani[]>('/toplanma-alanlari/yakin', { ...konum, limit: 3 }),
 };
 
 /* ---------------- Hane profili ---------------- */

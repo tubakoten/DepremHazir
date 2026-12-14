@@ -1,5 +1,5 @@
 import { mesafeMetre } from '@/lib/utils';
-import type { Mahalle, MahalleRisk, ToplanmaAlani } from '../types';
+import type { Coordinate, Mahalle, MahalleRisk, ToplanmaAlani } from '../types';
 
 /**
  * DEMO DEĞERLER — gerçek İBB/TÜİK sayıları DEĞİLDİR.
@@ -84,4 +84,12 @@ export function mockToplanmaAlanlari(mahalle: Mahalle): ToplanmaAlani[] {
       demo: true,
     };
   }).sort((a, b) => (a.mesafeM ?? 0) - (b.mesafeM ?? 0));
+}
+
+/** Mock: seçili mahallenin temsili alanları, kullanıcı konumuna göre (5 km sınırı; backend ayrıca pilot dışını [] yapar). */
+export function mockYakindakiler(konum: Coordinate, mahalle: Mahalle): ToplanmaAlani[] {
+  return mockToplanmaAlanlari(mahalle)
+    .flatMap((a) => (a.konum ? [{ ...a, mesafeM: Math.round(mesafeMetre(konum, a.konum)) }] : []))
+    .filter((a) => a.mesafeM <= 5000)
+    .sort((a, b) => a.mesafeM - b.mesafeM);
 }
