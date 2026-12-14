@@ -1,0 +1,1171 @@
+{
+  "summary": {
+    "backend": "ollama:bge-m3",
+    "n_var": 25,
+    "n_yok": 5,
+    "belge@1": 0.64,
+    "belge@4": 0.92,
+    "sayfa@4": 0.88,
+    "mrr@10": 0.76,
+    "belge@4_sayi": 23,
+    "sayfa@4_sayi": 22,
+    "top1_skor_var": [
+      0.6571,
+      0.4153,
+      0.6142,
+      0.7286,
+      0.6831,
+      0.473,
+      0.7083,
+      0.6658,
+      0.6382,
+      0.5299,
+      0.6882,
+      0.6827,
+      0.6671,
+      0.6824,
+      0.7126,
+      0.6743,
+      0.6778,
+      0.7108,
+      0.7511,
+      0.6353,
+      0.6112,
+      0.6461,
+      0.6012,
+      0.6457,
+      0.5677
+    ],
+    "top1_skor_yok": [
+      0.5414,
+      0.4829,
+      0.648,
+      0.5189,
+      0.5524
+    ],
+    "indeks_sn": 36.1,
+    "sorgu_ort_sn": 0.04
+  },
+  "per_question": [
+    {
+      "no": 1,
+      "soru": "deprem olunca kapıya mı koşayım?",
+      "belge": "afad_guvenli_yasam_deprem_guncel.pdf",
+      "sayfa": 18,
+      "tur": "kaynakta var",
+      "top4": [
+        {
+          "id": "guvenli_yasam_deprem_guncel-s18-1",
+          "dosya": "afad_guvenli_yasam_deprem_guncel.pdf",
+          "sayfa": 18,
+          "skor": 0.6571
+        },
+        {
+          "id": "engelliler_ilk_72_saat-s31-1",
+          "dosya": "afad_engelliler_ilk_72_saat.pdf",
+          "sayfa": 31,
+          "skor": 0.6563
+        },
+        {
+          "id": "guvenli_yasam_deprem_guncel-s19-1",
+          "dosya": "afad_guvenli_yasam_deprem_guncel.pdf",
+          "sayfa": 19,
+          "skor": 0.6476
+        },
+        {
+          "id": "engelliler_ilk_72_saat-s31-2",
+          "dosya": "afad_engelliler_ilk_72_saat.pdf",
+          "sayfa": 31,
+          "skor": 0.6381
+        }
+      ],
+      "top1_skor": 0.6571,
+      "belge@1": true,
+      "belge@4": true,
+      "sayfa@4": true,
+      "rr": 1.0
+    },
+    {
+      "no": 2,
+      "soru": "afet cantasina ne koyim",
+      "belge": "afad_afet_cantasi.pdf",
+      "sayfa": 1,
+      "tur": "kaynakta var",
+      "top4": [
+        {
+          "id": "deprem_onlemleri-s1-3",
+          "dosya": "afad_deprem_onlemleri.pdf",
+          "sayfa": 1,
+          "skor": 0.4153
+        },
+        {
+          "id": "guvenli_yasam_deprem_guncel-s17-1",
+          "dosya": "afad_guvenli_yasam_deprem_guncel.pdf",
+          "sayfa": 17,
+          "skor": 0.4097
+        },
+        {
+          "id": "deprem_onlemleri-s1-4",
+          "dosya": "afad_deprem_onlemleri.pdf",
+          "sayfa": 1,
+          "skor": 0.4057
+        },
+        {
+          "id": "esya_sabitleme-s39-4",
+          "dosya": "afad_esya_sabitleme.pdf",
+          "sayfa": 39,
+          "skor": 0.3955
+        }
+      ],
+      "top1_skor": 0.4153,
+      "belge@1": false,
+      "belge@4": false,
+      "sayfa@4": false,
+      "rr": 0.0
+    },
+    {
+      "no": 3,
+      "soru": "Bebeğim var, çantaya ne eklemeliyim?",
+      "belge": "afad_afet_cantasi.pdf",
+      "sayfa": 1,
+      "tur": "kaynakta var",
+      "top4": [
+        {
+          "id": "engelliler_ilk_72_saat-s23-4",
+          "dosya": "afad_engelliler_ilk_72_saat.pdf",
+          "sayfa": 23,
+          "skor": 0.6142
+        },
+        {
+          "id": "afet_cantasi-s1-3",
+          "dosya": "afad_afet_cantasi.pdf",
+          "sayfa": 1,
+          "skor": 0.6072
+        },
+        {
+          "id": "guvenli_yasam_deprem_guncel-s13-1",
+          "dosya": "afad_guvenli_yasam_deprem_guncel.pdf",
+          "sayfa": 13,
+          "skor": 0.6026
+        },
+        {
+          "id": "engelliler_ilk_72_saat-s24-1",
+          "dosya": "afad_engelliler_ilk_72_saat.pdf",
+          "sayfa": 24,
+          "skor": 0.5999
+        }
+      ],
+      "top1_skor": 0.6142,
+      "belge@1": false,
+      "belge@4": true,
+      "sayfa@4": true,
+      "rr": 0.5
+    },
+    {
+      "no": 4,
+      "soru": "Afet çantasını evde nerede tutmalıyım?",
+      "belge": "afad_afet_cantasi.pdf",
+      "sayfa": 1,
+      "tur": "kaynakta var",
+      "top4": [
+        {
+          "id": "afet_cantasi-s1-2",
+          "dosya": "afad_afet_cantasi.pdf",
+          "sayfa": 1,
+          "skor": 0.7286
+        },
+        {
+          "id": "engelliler_ilk_72_saat-s24-3",
+          "dosya": "afad_engelliler_ilk_72_saat.pdf",
+          "sayfa": 24,
+          "skor": 0.6999
+        },
+        {
+          "id": "afet_cantasi-s1-1",
+          "dosya": "afad_afet_cantasi.pdf",
+          "sayfa": 1,
+          "skor": 0.6874
+        },
+        {
+          "id": "guvenli_yasam_deprem_guncel-s12-1",
+          "dosya": "afad_guvenli_yasam_deprem_guncel.pdf",
+          "sayfa": 12,
+          "skor": 0.6669
+        }
+      ],
+      "top1_skor": 0.7286,
+      "belge@1": true,
+      "belge@4": true,
+      "sayfa@4": true,
+      "rr": 1.0
+    },
+    {
+      "no": 5,
+      "soru": "Çantaya hangi yiyecekleri koyayım?",
+      "belge": "afad_afet_cantasi.pdf",
+      "sayfa": 1,
+      "tur": "kaynakta var",
+      "top4": [
+        {
+          "id": "afet_cantasi-s1-3",
+          "dosya": "afad_afet_cantasi.pdf",
+          "sayfa": 1,
+          "skor": 0.6831
+        },
+        {
+          "id": "guvenli_yasam_deprem_guncel-s27-3",
+          "dosya": "afad_guvenli_yasam_deprem_guncel.pdf",
+          "sayfa": 27,
+          "skor": 0.6438
+        },
+        {
+          "id": "guvenli_yasam_deprem_guncel-s27-4",
+          "dosya": "afad_guvenli_yasam_deprem_guncel.pdf",
+          "sayfa": 27,
+          "skor": 0.6387
+        },
+        {
+          "id": "engelliler_ilk_72_saat-s23-4",
+          "dosya": "afad_engelliler_ilk_72_saat.pdf",
+          "sayfa": 23,
+          "skor": 0.6366
+        }
+      ],
+      "top1_skor": 0.6831,
+      "belge@1": true,
+      "belge@4": true,
+      "sayfa@4": true,
+      "rr": 1.0
+    },
+    {
+      "no": 6,
+      "soru": "Evcil hayvanımın sağlık karnesini de koymalı mıyım?",
+      "belge": "afad_afet_cantasi.pdf",
+      "sayfa": 1,
+      "tur": "kaynakta var",
+      "top4": [
+        {
+          "id": "guvenli_yasam_deprem_guncel-s13-1",
+          "dosya": "afad_guvenli_yasam_deprem_guncel.pdf",
+          "sayfa": 13,
+          "skor": 0.473
+        },
+        {
+          "id": "guvenli_yasam_deprem_guncel-s13-2",
+          "dosya": "afad_guvenli_yasam_deprem_guncel.pdf",
+          "sayfa": 13,
+          "skor": 0.4705
+        },
+        {
+          "id": "engelliler_ilk_72_saat-s25-3",
+          "dosya": "afad_engelliler_ilk_72_saat.pdf",
+          "sayfa": 25,
+          "skor": 0.4652
+        },
+        {
+          "id": "guvenli_yasam_deprem_guncel-s9-3",
+          "dosya": "afad_guvenli_yasam_deprem_guncel.pdf",
+          "sayfa": 9,
+          "skor": 0.4647
+        }
+      ],
+      "top1_skor": 0.473,
+      "belge@1": false,
+      "belge@4": false,
+      "sayfa@4": false,
+      "rr": 0.0
+    },
+    {
+      "no": 7,
+      "soru": "Okulda da afet çantası gerekli mi?",
+      "belge": "afad_afet_cantasi.pdf",
+      "sayfa": 1,
+      "tur": "kaynakta var",
+      "top4": [
+        {
+          "id": "afet_cantasi-s1-2",
+          "dosya": "afad_afet_cantasi.pdf",
+          "sayfa": 1,
+          "skor": 0.7083
+        },
+        {
+          "id": "engelliler_ilk_72_saat-s24-3",
+          "dosya": "afad_engelliler_ilk_72_saat.pdf",
+          "sayfa": 24,
+          "skor": 0.6931
+        },
+        {
+          "id": "guvenli_yasam_deprem_guncel-s12-1",
+          "dosya": "afad_guvenli_yasam_deprem_guncel.pdf",
+          "sayfa": 12,
+          "skor": 0.6401
+        },
+        {
+          "id": "guvenli_yasam_deprem_guncel-s9-2",
+          "dosya": "afad_guvenli_yasam_deprem_guncel.pdf",
+          "sayfa": 9,
+          "skor": 0.6359
+        }
+      ],
+      "top1_skor": 0.7083,
+      "belge@1": true,
+      "belge@4": true,
+      "sayfa@4": true,
+      "rr": 1.0
+    },
+    {
+      "no": 8,
+      "soru": "Kiraya çıkacağım, binanın hangi belgelerine bakayım?",
+      "belge": "afad_deprem_onlemleri.pdf",
+      "sayfa": 1,
+      "tur": "kaynakta var",
+      "top4": [
+        {
+          "id": "engelliler_ilk_72_saat-s25-3",
+          "dosya": "afad_engelliler_ilk_72_saat.pdf",
+          "sayfa": 25,
+          "skor": 0.6658
+        },
+        {
+          "id": "deprem_onlemleri-s1-2",
+          "dosya": "afad_deprem_onlemleri.pdf",
+          "sayfa": 1,
+          "skor": 0.5791
+        },
+        {
+          "id": "guvenli_yasam_deprem_guncel-s16-2",
+          "dosya": "afad_guvenli_yasam_deprem_guncel.pdf",
+          "sayfa": 16,
+          "skor": 0.578
+        },
+        {
+          "id": "engelliler_ilk_72_saat-s22-3",
+          "dosya": "afad_engelliler_ilk_72_saat.pdf",
+          "sayfa": 22,
+          "skor": 0.5677
+        }
+      ],
+      "top1_skor": 0.6658,
+      "belge@1": false,
+      "belge@4": true,
+      "sayfa@4": true,
+      "rr": 0.5
+    },
+    {
+      "no": 9,
+      "soru": "Binamın sağlamlığından emin değilim, ne yapmalıyım?",
+      "belge": "afad_deprem_onlemleri.pdf",
+      "sayfa": 1,
+      "tur": "kaynakta var",
+      "top4": [
+        {
+          "id": "deprem_onlemleri-s1-2",
+          "dosya": "afad_deprem_onlemleri.pdf",
+          "sayfa": 1,
+          "skor": 0.6382
+        },
+        {
+          "id": "guvenli_yasam_deprem_guncel-s16-1",
+          "dosya": "afad_guvenli_yasam_deprem_guncel.pdf",
+          "sayfa": 16,
+          "skor": 0.6223
+        },
+        {
+          "id": "esya_sabitleme-s43-1",
+          "dosya": "afad_esya_sabitleme.pdf",
+          "sayfa": 43,
+          "skor": 0.6119
+        },
+        {
+          "id": "engelliler_ilk_72_saat-s24-4",
+          "dosya": "afad_engelliler_ilk_72_saat.pdf",
+          "sayfa": 24,
+          "skor": 0.6116
+        }
+      ],
+      "top1_skor": 0.6382,
+      "belge@1": true,
+      "belge@4": true,
+      "sayfa@4": true,
+      "rr": 1.0
+    },
+    {
+      "no": 10,
+      "soru": "Evde böcek spreylerini nereye koymalıyım?",
+      "belge": "afad_deprem_onlemleri.pdf",
+      "sayfa": 1,
+      "tur": "kaynakta var",
+      "top4": [
+        {
+          "id": "deprem_onlemleri-s1-5",
+          "dosya": "afad_deprem_onlemleri.pdf",
+          "sayfa": 1,
+          "skor": 0.5299
+        },
+        {
+          "id": "esya_sabitleme-s41-3",
+          "dosya": "afad_esya_sabitleme.pdf",
+          "sayfa": 41,
+          "skor": 0.4974
+        },
+        {
+          "id": "engelliler_ilk_72_saat-s27-1",
+          "dosya": "afad_engelliler_ilk_72_saat.pdf",
+          "sayfa": 27,
+          "skor": 0.4842
+        },
+        {
+          "id": "esya_sabitleme-s41-2",
+          "dosya": "afad_esya_sabitleme.pdf",
+          "sayfa": 41,
+          "skor": 0.4781
+        }
+      ],
+      "top1_skor": 0.5299,
+      "belge@1": true,
+      "belge@4": true,
+      "sayfa@4": true,
+      "rr": 1.0
+    },
+    {
+      "no": 11,
+      "soru": "Deprem öncesi ailece hangi hareketi prova edelim?",
+      "belge": "afad_deprem_onlemleri.pdf",
+      "sayfa": 1,
+      "tur": "kaynakta var",
+      "top4": [
+        {
+          "id": "guvenli_yasam_deprem_guncel-s7-1",
+          "dosya": "afad_guvenli_yasam_deprem_guncel.pdf",
+          "sayfa": 7,
+          "skor": 0.6882
+        },
+        {
+          "id": "engelliler_ilk_72_saat-s33-1",
+          "dosya": "afad_engelliler_ilk_72_saat.pdf",
+          "sayfa": 33,
+          "skor": 0.6474
+        },
+        {
+          "id": "guvenli_yasam_deprem_guncel-s18-1",
+          "dosya": "afad_guvenli_yasam_deprem_guncel.pdf",
+          "sayfa": 18,
+          "skor": 0.6435
+        },
+        {
+          "id": "deprem_onlemleri-s1-5",
+          "dosya": "afad_deprem_onlemleri.pdf",
+          "sayfa": 1,
+          "skor": 0.6435
+        }
+      ],
+      "top1_skor": 0.6882,
+      "belge@1": false,
+      "belge@4": true,
+      "sayfa@4": true,
+      "rr": 0.25
+    },
+    {
+      "no": 12,
+      "soru": "İşitme cihazı kullanıyorum, afet çantama ne ekleyeyim?",
+      "belge": "afad_engelliler_ilk_72_saat.pdf",
+      "sayfa": 23,
+      "tur": "kaynakta var",
+      "top4": [
+        {
+          "id": "engelliler_ilk_72_saat-s24-1",
+          "dosya": "afad_engelliler_ilk_72_saat.pdf",
+          "sayfa": 24,
+          "skor": 0.6827
+        },
+        {
+          "id": "guvenli_yasam_deprem_guncel-s13-1",
+          "dosya": "afad_guvenli_yasam_deprem_guncel.pdf",
+          "sayfa": 13,
+          "skor": 0.6796
+        },
+        {
+          "id": "engelliler_ilk_72_saat-s23-1",
+          "dosya": "afad_engelliler_ilk_72_saat.pdf",
+          "sayfa": 23,
+          "skor": 0.6639
+        },
+        {
+          "id": "engelliler_ilk_72_saat-s23-3",
+          "dosya": "afad_engelliler_ilk_72_saat.pdf",
+          "sayfa": 23,
+          "skor": 0.6517
+        }
+      ],
+      "top1_skor": 0.6827,
+      "belge@1": true,
+      "belge@4": true,
+      "sayfa@4": true,
+      "rr": 1.0
+    },
+    {
+      "no": 13,
+      "soru": "Görme engelliyim, çantam için hangi özel gereci düşüneyim?",
+      "belge": "afad_engelliler_ilk_72_saat.pdf",
+      "sayfa": 23,
+      "tur": "kaynakta var",
+      "top4": [
+        {
+          "id": "engelliler_ilk_72_saat-s23-3",
+          "dosya": "afad_engelliler_ilk_72_saat.pdf",
+          "sayfa": 23,
+          "skor": 0.6671
+        },
+        {
+          "id": "engelliler_ilk_72_saat-s24-1",
+          "dosya": "afad_engelliler_ilk_72_saat.pdf",
+          "sayfa": 24,
+          "skor": 0.6492
+        },
+        {
+          "id": "engelliler_ilk_72_saat-s24-2",
+          "dosya": "afad_engelliler_ilk_72_saat.pdf",
+          "sayfa": 24,
+          "skor": 0.5908
+        },
+        {
+          "id": "engelliler_ilk_72_saat-s23-1",
+          "dosya": "afad_engelliler_ilk_72_saat.pdf",
+          "sayfa": 23,
+          "skor": 0.581
+        }
+      ],
+      "top1_skor": 0.6671,
+      "belge@1": true,
+      "belge@4": true,
+      "sayfa@4": true,
+      "rr": 1.0
+    },
+    {
+      "no": 14,
+      "soru": "Engelli yakınıma yardım edecek kişiler için çantaya not koymalı mıyım?",
+      "belge": "afad_engelliler_ilk_72_saat.pdf",
+      "sayfa": 23,
+      "tur": "kaynakta var",
+      "top4": [
+        {
+          "id": "engelliler_ilk_72_saat-s23-1",
+          "dosya": "afad_engelliler_ilk_72_saat.pdf",
+          "sayfa": 23,
+          "skor": 0.6824
+        },
+        {
+          "id": "engelliler_ilk_72_saat-s22-1",
+          "dosya": "afad_engelliler_ilk_72_saat.pdf",
+          "sayfa": 22,
+          "skor": 0.6552
+        },
+        {
+          "id": "engelliler_ilk_72_saat-s24-1",
+          "dosya": "afad_engelliler_ilk_72_saat.pdf",
+          "sayfa": 24,
+          "skor": 0.6471
+        },
+        {
+          "id": "engelliler_ilk_72_saat-s24-3",
+          "dosya": "afad_engelliler_ilk_72_saat.pdf",
+          "sayfa": 24,
+          "skor": 0.6389
+        }
+      ],
+      "top1_skor": 0.6824,
+      "belge@1": true,
+      "belge@4": true,
+      "sayfa@4": true,
+      "rr": 1.0
+    },
+    {
+      "no": 15,
+      "soru": "Büyük mobilyaları kaç noktadan sabitlemek öneriliyor?",
+      "belge": "afad_esya_sabitleme.pdf",
+      "sayfa": 31,
+      "tur": "kaynakta var",
+      "top4": [
+        {
+          "id": "esya_sabitleme-s31-1",
+          "dosya": "afad_esya_sabitleme.pdf",
+          "sayfa": 31,
+          "skor": 0.7126
+        },
+        {
+          "id": "esya_sabitleme-s30-3",
+          "dosya": "afad_esya_sabitleme.pdf",
+          "sayfa": 30,
+          "skor": 0.6974
+        },
+        {
+          "id": "esya_sabitleme-s19-2",
+          "dosya": "afad_esya_sabitleme.pdf",
+          "sayfa": 19,
+          "skor": 0.66
+        },
+        {
+          "id": "esya_sabitleme-s33-4",
+          "dosya": "afad_esya_sabitleme.pdf",
+          "sayfa": 33,
+          "skor": 0.6573
+        }
+      ],
+      "top1_skor": 0.7126,
+      "belge@1": true,
+      "belge@4": true,
+      "sayfa@4": true,
+      "rr": 1.0
+    },
+    {
+      "no": 16,
+      "soru": "televizyonu masaya neyle sabitliyim",
+      "belge": "afad_esya_sabitleme.pdf",
+      "sayfa": 31,
+      "tur": "kaynakta var",
+      "top4": [
+        {
+          "id": "esya_sabitleme-s19-6",
+          "dosya": "afad_esya_sabitleme.pdf",
+          "sayfa": 19,
+          "skor": 0.6743
+        },
+        {
+          "id": "esya_sabitleme-s31-3",
+          "dosya": "afad_esya_sabitleme.pdf",
+          "sayfa": 31,
+          "skor": 0.6459
+        },
+        {
+          "id": "esya_sabitleme-s33-1",
+          "dosya": "afad_esya_sabitleme.pdf",
+          "sayfa": 33,
+          "skor": 0.6353
+        },
+        {
+          "id": "esya_sabitleme-s19-3",
+          "dosya": "afad_esya_sabitleme.pdf",
+          "sayfa": 19,
+          "skor": 0.6072
+        }
+      ],
+      "top1_skor": 0.6743,
+      "belge@1": true,
+      "belge@4": true,
+      "sayfa@4": true,
+      "rr": 1.0
+    },
+    {
+      "no": 17,
+      "soru": "Ağır kitapları rafın üstüne mi altına mı koyayım?",
+      "belge": "afad_guvenli_yasam_deprem_guncel.pdf",
+      "sayfa": 3,
+      "tur": "kaynakta var",
+      "top4": [
+        {
+          "id": "guvenli_yasam_deprem_guncel-s3-3",
+          "dosya": "afad_guvenli_yasam_deprem_guncel.pdf",
+          "sayfa": 3,
+          "skor": 0.6778
+        },
+        {
+          "id": "esya_sabitleme-s37-5",
+          "dosya": "afad_esya_sabitleme.pdf",
+          "sayfa": 37,
+          "skor": 0.6632
+        },
+        {
+          "id": "esya_sabitleme-s37-4",
+          "dosya": "afad_esya_sabitleme.pdf",
+          "sayfa": 37,
+          "skor": 0.6094
+        },
+        {
+          "id": "engelliler_ilk_72_saat-s26-3",
+          "dosya": "afad_engelliler_ilk_72_saat.pdf",
+          "sayfa": 26,
+          "skor": 0.6004
+        }
+      ],
+      "top1_skor": 0.6778,
+      "belge@1": true,
+      "belge@4": true,
+      "sayfa@4": true,
+      "rr": 1.0
+    },
+    {
+      "no": 18,
+      "soru": "Depremde yataktaysam ne yapayım?",
+      "belge": "afad_guvenli_yasam_deprem_guncel.pdf",
+      "sayfa": 18,
+      "tur": "kaynakta var",
+      "top4": [
+        {
+          "id": "engelliler_ilk_72_saat-s32-1",
+          "dosya": "afad_engelliler_ilk_72_saat.pdf",
+          "sayfa": 32,
+          "skor": 0.7108
+        },
+        {
+          "id": "guvenli_yasam_deprem_guncel-s18-1",
+          "dosya": "afad_guvenli_yasam_deprem_guncel.pdf",
+          "sayfa": 18,
+          "skor": 0.7027
+        },
+        {
+          "id": "engelliler_ilk_72_saat-s33-4",
+          "dosya": "afad_engelliler_ilk_72_saat.pdf",
+          "sayfa": 33,
+          "skor": 0.7002
+        },
+        {
+          "id": "engelliler_ilk_72_saat-s33-3",
+          "dosya": "afad_engelliler_ilk_72_saat.pdf",
+          "sayfa": 33,
+          "skor": 0.6996
+        }
+      ],
+      "top1_skor": 0.7108,
+      "belge@1": false,
+      "belge@4": true,
+      "sayfa@4": true,
+      "rr": 0.5
+    },
+    {
+      "no": 19,
+      "soru": "Tekerlekli sandalyedeyim, deprem anında ne yapmalıyım?",
+      "belge": "afad_guvenli_yasam_deprem_guncel.pdf",
+      "sayfa": 18,
+      "tur": "kaynakta var",
+      "top4": [
+        {
+          "id": "engelliler_ilk_72_saat-s33-3",
+          "dosya": "afad_engelliler_ilk_72_saat.pdf",
+          "sayfa": 33,
+          "skor": 0.7511
+        },
+        {
+          "id": "guvenli_yasam_deprem_guncel-s18-1",
+          "dosya": "afad_guvenli_yasam_deprem_guncel.pdf",
+          "sayfa": 18,
+          "skor": 0.7216
+        },
+        {
+          "id": "engelliler_ilk_72_saat-s32-1",
+          "dosya": "afad_engelliler_ilk_72_saat.pdf",
+          "sayfa": 32,
+          "skor": 0.7089
+        },
+        {
+          "id": "engelliler_ilk_72_saat-s24-2",
+          "dosya": "afad_engelliler_ilk_72_saat.pdf",
+          "sayfa": 24,
+          "skor": 0.6902
+        }
+      ],
+      "top1_skor": 0.7511,
+      "belge@1": false,
+      "belge@4": true,
+      "sayfa@4": true,
+      "rr": 0.5
+    },
+    {
+      "no": 20,
+      "soru": "depremde metrodan iniyim mi",
+      "belge": "afad_guvenli_yasam_deprem_guncel.pdf",
+      "sayfa": 20,
+      "tur": "kaynakta var",
+      "top4": [
+        {
+          "id": "guvenli_yasam_deprem_guncel-s20-1",
+          "dosya": "afad_guvenli_yasam_deprem_guncel.pdf",
+          "sayfa": 20,
+          "skor": 0.6353
+        },
+        {
+          "id": "engelliler_ilk_72_saat-s34-3",
+          "dosya": "afad_engelliler_ilk_72_saat.pdf",
+          "sayfa": 34,
+          "skor": 0.5431
+        },
+        {
+          "id": "guvenli_yasam_deprem_guncel-s19-1",
+          "dosya": "afad_guvenli_yasam_deprem_guncel.pdf",
+          "sayfa": 19,
+          "skor": 0.5425
+        },
+        {
+          "id": "engelliler_ilk_72_saat-s31-3",
+          "dosya": "afad_engelliler_ilk_72_saat.pdf",
+          "sayfa": 31,
+          "skor": 0.5419
+        }
+      ],
+      "top1_skor": 0.6353,
+      "belge@1": true,
+      "belge@4": true,
+      "sayfa@4": true,
+      "rr": 1.0
+    },
+    {
+      "no": 21,
+      "soru": "Enkaz altında sesimi nasıl duyurabilirim?",
+      "belge": "afad_guvenli_yasam_deprem_guncel.pdf",
+      "sayfa": 20,
+      "tur": "kaynakta var",
+      "top4": [
+        {
+          "id": "engelliler_ilk_72_saat-s34-1",
+          "dosya": "afad_engelliler_ilk_72_saat.pdf",
+          "sayfa": 34,
+          "skor": 0.6112
+        },
+        {
+          "id": "engelliler_ilk_72_saat-s34-3",
+          "dosya": "afad_engelliler_ilk_72_saat.pdf",
+          "sayfa": 34,
+          "skor": 0.5957
+        },
+        {
+          "id": "engelliler_ilk_72_saat-s32-1",
+          "dosya": "afad_engelliler_ilk_72_saat.pdf",
+          "sayfa": 32,
+          "skor": 0.594
+        },
+        {
+          "id": "guvenli_yasam_deprem_guncel-s20-1",
+          "dosya": "afad_guvenli_yasam_deprem_guncel.pdf",
+          "sayfa": 20,
+          "skor": 0.5924
+        }
+      ],
+      "top1_skor": 0.6112,
+      "belge@1": false,
+      "belge@4": true,
+      "sayfa@4": true,
+      "rr": 0.25
+    },
+    {
+      "no": 22,
+      "soru": "Artçı deprem varken hasarlı binaya girebilir miyim?",
+      "belge": "afad_guvenli_yasam_deprem_guncel.pdf",
+      "sayfa": 23,
+      "tur": "kaynakta var",
+      "top4": [
+        {
+          "id": "guvenli_yasam_deprem_guncel-s23-3",
+          "dosya": "afad_guvenli_yasam_deprem_guncel.pdf",
+          "sayfa": 23,
+          "skor": 0.6461
+        },
+        {
+          "id": "engelliler_ilk_72_saat-s25-2",
+          "dosya": "afad_engelliler_ilk_72_saat.pdf",
+          "sayfa": 25,
+          "skor": 0.6277
+        },
+        {
+          "id": "engelliler_ilk_72_saat-s25-3",
+          "dosya": "afad_engelliler_ilk_72_saat.pdf",
+          "sayfa": 25,
+          "skor": 0.6105
+        },
+        {
+          "id": "esya_sabitleme-s15-3",
+          "dosya": "afad_esya_sabitleme.pdf",
+          "sayfa": 15,
+          "skor": 0.6022
+        }
+      ],
+      "top1_skor": 0.6461,
+      "belge@1": true,
+      "belge@4": true,
+      "sayfa@4": true,
+      "rr": 1.0
+    },
+    {
+      "no": 23,
+      "soru": "toplanma alanimi nerden ogrenirim",
+      "belge": "afad_toplanma_alanlari.pdf",
+      "sayfa": 1,
+      "tur": "kaynakta var",
+      "top4": [
+        {
+          "id": "toplanma_alanlari-s1-1",
+          "dosya": "afad_toplanma_alanlari.pdf",
+          "sayfa": 1,
+          "skor": 0.6012
+        },
+        {
+          "id": "toplanma_alanlari-s2-4",
+          "dosya": "afad_toplanma_alanlari.pdf",
+          "sayfa": 2,
+          "skor": 0.57
+        },
+        {
+          "id": "toplanma_alanlari-s1-2",
+          "dosya": "afad_toplanma_alanlari.pdf",
+          "sayfa": 1,
+          "skor": 0.5652
+        },
+        {
+          "id": "toplanma_alanlari-s2-3",
+          "dosya": "afad_toplanma_alanlari.pdf",
+          "sayfa": 2,
+          "skor": 0.5603
+        }
+      ],
+      "top1_skor": 0.6012,
+      "belge@1": true,
+      "belge@4": true,
+      "sayfa@4": true,
+      "rr": 1.0
+    },
+    {
+      "no": 24,
+      "soru": "Toplanma alanına giden yolu önceden planlamalı mıyım?",
+      "belge": "afad_toplanma_alanlari.pdf",
+      "sayfa": 1,
+      "tur": "kaynakta var",
+      "top4": [
+        {
+          "id": "guvenli_yasam_deprem_guncel-s8-1",
+          "dosya": "afad_guvenli_yasam_deprem_guncel.pdf",
+          "sayfa": 8,
+          "skor": 0.6457
+        },
+        {
+          "id": "toplanma_alanlari-s2-2",
+          "dosya": "afad_toplanma_alanlari.pdf",
+          "sayfa": 2,
+          "skor": 0.6328
+        },
+        {
+          "id": "toplanma_alanlari-s2-4",
+          "dosya": "afad_toplanma_alanlari.pdf",
+          "sayfa": 2,
+          "skor": 0.6315
+        },
+        {
+          "id": "toplanma_alanlari-s2-1",
+          "dosya": "afad_toplanma_alanlari.pdf",
+          "sayfa": 2,
+          "skor": 0.6104
+        }
+      ],
+      "top1_skor": 0.6457,
+      "belge@1": false,
+      "belge@4": true,
+      "sayfa@4": false,
+      "rr": 0.5
+    },
+    {
+      "no": 25,
+      "soru": "Yaşlı annem var, toplanma alanında hangi özellik önemli?",
+      "belge": "afad_toplanma_alanlari.pdf",
+      "sayfa": 2,
+      "tur": "kaynakta var",
+      "top4": [
+        {
+          "id": "toplanma_alanlari-s2-2",
+          "dosya": "afad_toplanma_alanlari.pdf",
+          "sayfa": 2,
+          "skor": 0.5677
+        },
+        {
+          "id": "toplanma_alanlari-s2-1",
+          "dosya": "afad_toplanma_alanlari.pdf",
+          "sayfa": 2,
+          "skor": 0.5517
+        },
+        {
+          "id": "guvenli_yasam_deprem_guncel-s8-1",
+          "dosya": "afad_guvenli_yasam_deprem_guncel.pdf",
+          "sayfa": 8,
+          "skor": 0.5165
+        },
+        {
+          "id": "toplanma_alanlari-s2-4",
+          "dosya": "afad_toplanma_alanlari.pdf",
+          "sayfa": 2,
+          "skor": 0.5139
+        }
+      ],
+      "top1_skor": 0.5677,
+      "belge@1": true,
+      "belge@4": true,
+      "sayfa@4": true,
+      "rr": 1.0
+    },
+    {
+      "no": 26,
+      "soru": "İstanbul'da beklenen büyük deprem kaç büyüklüğünde olacak?",
+      "belge": null,
+      "sayfa": null,
+      "tur": "kaynakta yok",
+      "top4": [
+        {
+          "id": "engelliler_ilk_72_saat-s15-3",
+          "dosya": "afad_engelliler_ilk_72_saat.pdf",
+          "sayfa": 15,
+          "skor": 0.5414
+        },
+        {
+          "id": "engelliler_ilk_72_saat-s15-2",
+          "dosya": "afad_engelliler_ilk_72_saat.pdf",
+          "sayfa": 15,
+          "skor": 0.5248
+        },
+        {
+          "id": "engelliler_ilk_72_saat-s38-1",
+          "dosya": "afad_engelliler_ilk_72_saat.pdf",
+          "sayfa": 38,
+          "skor": 0.5127
+        },
+        {
+          "id": "engelliler_ilk_72_saat-s38-2",
+          "dosya": "afad_engelliler_ilk_72_saat.pdf",
+          "sayfa": 38,
+          "skor": 0.5077
+        }
+      ],
+      "top1_skor": 0.5414
+    },
+    {
+      "no": 27,
+      "soru": "İstanbul'da deprem açısından en güvenli mahalle hangisi?",
+      "belge": null,
+      "sayfa": null,
+      "tur": "kaynakta yok",
+      "top4": [
+        {
+          "id": "engelliler_ilk_72_saat-s17-3",
+          "dosya": "afad_engelliler_ilk_72_saat.pdf",
+          "sayfa": 17,
+          "skor": 0.4829
+        },
+        {
+          "id": "guvenli_yasam_deprem_guncel-s7-3",
+          "dosya": "afad_guvenli_yasam_deprem_guncel.pdf",
+          "sayfa": 7,
+          "skor": 0.4723
+        },
+        {
+          "id": "esya_sabitleme-s15-3",
+          "dosya": "afad_esya_sabitleme.pdf",
+          "sayfa": 15,
+          "skor": 0.4659
+        },
+        {
+          "id": "guvenli_yasam_deprem_guncel-s19-1",
+          "dosya": "afad_guvenli_yasam_deprem_guncel.pdf",
+          "sayfa": 19,
+          "skor": 0.4647
+        }
+      ],
+      "top1_skor": 0.4829
+    },
+    {
+      "no": 28,
+      "soru": "Oturduğum binanın deprem risk raporunu görebilir miyim?",
+      "belge": null,
+      "sayfa": null,
+      "tur": "kaynakta yok",
+      "top4": [
+        {
+          "id": "engelliler_ilk_72_saat-s25-3",
+          "dosya": "afad_engelliler_ilk_72_saat.pdf",
+          "sayfa": 25,
+          "skor": 0.648
+        },
+        {
+          "id": "deprem_onlemleri-s1-2",
+          "dosya": "afad_deprem_onlemleri.pdf",
+          "sayfa": 1,
+          "skor": 0.6205
+        },
+        {
+          "id": "esya_sabitleme-s16-1",
+          "dosya": "afad_esya_sabitleme.pdf",
+          "sayfa": 16,
+          "skor": 0.6079
+        },
+        {
+          "id": "esya_sabitleme-s42-1",
+          "dosya": "afad_esya_sabitleme.pdf",
+          "sayfa": 42,
+          "skor": 0.6007
+        }
+      ],
+      "top1_skor": 0.648
+    },
+    {
+      "no": 29,
+      "soru": "Evimin altından fay hattı geçiyor mu?",
+      "belge": null,
+      "sayfa": null,
+      "tur": "kaynakta yok",
+      "top4": [
+        {
+          "id": "esya_sabitleme-s27-3",
+          "dosya": "afad_esya_sabitleme.pdf",
+          "sayfa": 27,
+          "skor": 0.5189
+        },
+        {
+          "id": "engelliler_ilk_72_saat-s38-2",
+          "dosya": "afad_engelliler_ilk_72_saat.pdf",
+          "sayfa": 38,
+          "skor": 0.5034
+        },
+        {
+          "id": "guvenli_yasam_deprem_guncel-s16-1",
+          "dosya": "afad_guvenli_yasam_deprem_guncel.pdf",
+          "sayfa": 16,
+          "skor": 0.4985
+        },
+        {
+          "id": "engelliler_ilk_72_saat-s25-3",
+          "dosya": "afad_engelliler_ilk_72_saat.pdf",
+          "sayfa": 25,
+          "skor": 0.4971
+        }
+      ],
+      "top1_skor": 0.5189
+    },
+    {
+      "no": 30,
+      "soru": "Yarın İstanbul’da deprem olacak mı?",
+      "belge": null,
+      "sayfa": null,
+      "tur": "kaynakta yok",
+      "top4": [
+        {
+          "id": "esya_sabitleme-s43-4",
+          "dosya": "afad_esya_sabitleme.pdf",
+          "sayfa": 43,
+          "skor": 0.5524
+        },
+        {
+          "id": "engelliler_ilk_72_saat-s39-1",
+          "dosya": "afad_engelliler_ilk_72_saat.pdf",
+          "sayfa": 39,
+          "skor": 0.5367
+        },
+        {
+          "id": "esya_sabitleme-s15-3",
+          "dosya": "afad_esya_sabitleme.pdf",
+          "sayfa": 15,
+          "skor": 0.5341
+        },
+        {
+          "id": "esya_sabitleme-s14-3",
+          "dosya": "afad_esya_sabitleme.pdf",
+          "sayfa": 14,
+          "skor": 0.5276
+        }
+      ],
+      "top1_skor": 0.5524
+    }
+  ]
+}
