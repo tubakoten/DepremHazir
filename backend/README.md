@@ -2,7 +2,7 @@
 
 İlk sürüm: veritabanı yok. `data/raw/` içindeki İBB ve TÜİK CSV'leri açılışta belleğe okunur
 (PostGIS'e geçince `veri.py` değişecek, uçlar aynı kalacak). Hane profili çıkarma `llm/extract.py`'yi
-(hibrit v3) olduğu gibi çağırır.
+(hibrit v3), AFAD kaynaklarında arama `rag/search.py`'yi olduğu gibi çağırır.
 
 ## Çalıştırma
 
@@ -33,6 +33,19 @@ Backend açılışta modeli arka planda belleğe yükler (ilk istek 20 sn sını
 Ayarlar (isteğe bağlı ortam değişkenleri): `DEPREMHAZIR_MODEL` (varsayılan `qwen2.5:3b`),
 `DEPREMHAZIR_LLM_TIMEOUT` (varsayılan 20 sn), `OLLAMA_URL` (varsayılan `http://localhost:11434`).
 
+### AFAD kaynaklarında arama (isteğe bağlı: Gemini)
+
+`POST /kaynaklar/ara` her zaman çalışır. Varsayılan arama yöntemi Gemini embedding (ölçümle seçildi,
+`rag/README.md`); bunun için bir kez, repo kökünde:
+
+```bash
+cp .env.example .env        # GEMINI_API_KEY'i doldur (Google AI Studio)
+python rag/search.py --indeks   # AFAD parçalarının vektörleri, ~3-4 dk, bir kez
+```
+
+Anahtar ya da indeks yoksa veya internet kesikse arama kendiliğinden `bm25`'e düşer (cevapta `"yedek": true`);
+açılışta terminal bunu söyler. Tamamen çevrimdışı çalışmak için: `RAG_BACKEND=bm25`.
+
 `--host 0.0.0.0` telefonun bilgisayara bağlanabilmesi için gerekli. macOS "Python'un gelen
 bağlantıları kabul etmesine izin verilsin mi?" diye sorarsa **İzin Ver** deyin.
 
@@ -46,7 +59,8 @@ python -m pytest -q
 Testler gerçek veriyi kontrol eder (ör. Kadıköy Acıbadem: geçici barınma 953, nüfus 28.143) ve
 API alan adlarının `mobile/src/data/types.ts` ile **birebir aynı** olduğunu doğrular.
 Hane testleri Ollama'yı çalıştırmaz (cevabı taklit eder) ama `extract.py`'nin gerçek hibrit kodundan geçer;
-Ollama kapalı / zaman aşımı / bozuk çıktı durumlarını da dener.
+Ollama kapalı / zaman aşımı / bozuk çıktı durumlarını da dener. Kaynak arama testleri internete gitmez
+(`conftest.py` testlerde `RAG_BACKEND=bm25` yapar; `.env`'deki anahtar etkilemez).
 Birinde alan değiştirirseniz diğerini de değiştirin, yoksa test kırılır.
 
 ## Uçlar
@@ -60,9 +74,13 @@ Birinde alan değiştirirseniz diğerini de değiştirin, yoksa test kırılır.
 | `GET /mahalleler/{mahalleId}` | `Mahalle` | ör. `kadikoy-acibadem` |
 | `GET /mahalleler/{mahalleId}/risk` | `MahalleRisk` | eşleşmeyen 11 mahallede 404 + açıklama |
 | `POST /hane/cikar` `{"metin": "..."}` | `HaneCikarimSonucu` | profil + `eksikAlanlar` + `uyarilar`; Ollama kapalı/yavaş → 503, bozuk çıktı → 502 |
+| `POST /kaynaklar/ara` `{"soru": "...", "k": 4}` | `KaynakAramaSonucu` | AFAD parçaları (belge, sayfa, url, metin); `ekipNotu: true` olan AFAD metni değildir; `yedek: true` → bm25 ile arandı |
 
 **Gizlilik:** Hane metni sağlık bilgisi içerebilir (KVKK özel nitelikli veri). Backend metni loglamaz,
 diske yazmaz; yalnızca aynı bilgisayardaki Ollama'ya gönderir. Log'da sadece hata türü görünür.
+Kaynak arama sorusu da loglanmaz ve POST gövdesinde gider (URL'ye / erişim kaydına girmez); ancak
+varsayılan yöntemde Gemini API'ye (Google) gönderilir. Asistan ve plan buraya serbest hane metni ya da
+sağlık ayrıntısı göndermemeli (`rag/README.md`, Gizlilik).
 
 Kimlikler (`id`) Türkçe karakterleri sadeleştirilmiş adlardır: `kadikoy`, `kadikoy-acibadem`,
 `maltepe-kucukyali-merkez`. Mobil sahte veriyle aynı kimlikleri kullanır.
@@ -101,6 +119,7 @@ Kimlikler (`id`) Türkçe karakterleri sadeleştirilmiş adlardır: `kadikoy`, `
 4. Telefon ve bilgisayar aynı Wi-Fi'da olmalı. Telefonun tarayıcısında
    `http://192.168.1.34:8000/` açılıyorsa bağlantı tamamdır.
 
-API modunda konum, risk ve hane çıkarma sunucudan gelir. Toplanma alanı ve asistan uçları henüz
-yazılmadı; onlar sahte veride kalır (`mobile/src/data/repositories.ts` → `API_HAZIR`).
+API modunda konum, risk, hane çıkarma ve toplanma alanları sunucudan gelir. Asistan ucu (#13) henüz
+yazılmadı; sahte veride kalır (`mobile/src/data/repositories.ts` → `API_HAZIR`). Asistan `kaynaklar.ara()`'yı
+backend içinden çağırmalı; `/kaynaklar/ara` ucu deneme ve kişisel plan için.
 Hane çıkarma hata verirse mobilde "Formla doldur" seçeneği çıkar (yapay zekâsız aynı form).

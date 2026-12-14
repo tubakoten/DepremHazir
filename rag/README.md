@@ -9,6 +9,17 @@ search("bebeğim var, çantaya ne eklemeliyim?", k=4)
 # [{"id", "belge", "kurum", "dosya", "sayfa", "url", "metin", "skor"}, ...]  skora göre azalan
 ```
 
+## Backend'den kullanım (#13 asistan, #14 kişisel plan)
+
+- Backend içinden: `import kaynaklar` → `kaynaklar.ara(soru, k=4)` → `{"parcalar", "aramaYontemi", "yedek"}`
+  (`backend/kaynaklar.py`, `rag/search.py`'yi sarar). Uç: `POST /kaynaklar/ara {"soru", "k"}`.
+- Tipler: `KaynakParca`, `KaynakAramaSonucu` (`backend/modeller.py` = `mobile/src/data/types.ts`).
+- Asistan için kurallar:
+  - Cevap yalnızca dönen parçalara dayanmalı ve kaynak göstermeli: `belge, s. sayfa` (+ `url`).
+  - "Kaynaklarda yok" kararını skor eşiği değil, cevabı üreten model vermeli (ölçümde skor tek başına ayıramadı).
+  - `ekipNotu: true` parça AFAD metni değildir; "AFAD'a göre" diye sunulmaz.
+  - Gemini'ye serbest hane metni ve sağlık ayrıntısı gönderilmez (aşağıda Gizlilik).
+
 ## Dosyalar
 
 | dosya | ne |

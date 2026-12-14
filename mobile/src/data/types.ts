@@ -128,6 +128,30 @@ export type HaneCikarimSonucu = {
   model: string;
 };
 
+/* ---------- AFAD kaynakları (rag/, #15) ---------- */
+
+/** POST /kaynaklar/ara cevabındaki bir parça. Cevapta kaynak gösterimi: `${belge}, s. ${sayfa}`. */
+export type KaynakParca = {
+  id: string; // "afet_cantasi-s1-3"
+  belge: string; // "Afet ve Acil Durum Çantası Nasıl Hazırlanmalı?"
+  kurum: string; // "AFAD" ya da ekip notu için "DepremHazır ekibi"
+  sayfa: number; // fiziksel PDF sayfası (kapak = 1)
+  url: string;
+  metin: string;
+  /** Benzerlik; ölçeği arama yöntemine göre değişir, eşik olarak kullanılmaz. */
+  skor: number;
+  /** true: AFAD metni değil, ekibin eklediği not → AFAD'ın sözü gibi gösterilmez. */
+  ekipNotu: boolean;
+};
+
+/** POST /kaynaklar/ara {soru, k} cevabı. */
+export type KaynakAramaSonucu = {
+  parcalar: KaynakParca[];
+  aramaYontemi: string; // "gemini:gemini-embedding-001" ya da "bm25"
+  /** true: varsayılan yönteme ulaşılamadı (anahtar/internet yok), bm25 ile arandı. */
+  yedek: boolean;
+};
+
 /* ---------- Asistan ---------- */
 
 export type AsistanCevap = {

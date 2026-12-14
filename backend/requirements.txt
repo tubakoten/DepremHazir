@@ -3,3 +3,5 @@ uvicorn[standard]>=0.30
 # llm/extract.py için (hane profili ucu)
 requests>=2.31
 jsonschema>=4.20
+# rag/search.py için (AFAD kaynaklarında arama)
+numpy>=1.26

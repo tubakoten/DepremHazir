@@ -135,6 +135,30 @@ class HaneCikarimSonucu(BaseModel):
     model: str
 
 
+class KaynakAramaIstek(BaseModel):
+    soru: str = Field(min_length=3, max_length=500, description="Kullanıcının sorusu ya da plan için üretilen arama cümlesi")
+    k: int = Field(4, ge=1, le=10, description="Kaç parça dönsün")
+
+
+class KaynakParca(BaseModel):
+    """AFAD belgelerinden bir parça (rag/data/chunks.jsonl). Cevapta kaynak: belge + sayfa."""
+
+    id: str = Field(description='Parça kimliği, ör. "afet_cantasi-s1-3"')
+    belge: str = Field(description="Belge başlığı (data/afad/KAYNAKLAR.md)")
+    kurum: str = Field(description='"AFAD" ya da ekip notu için "DepremHazır ekibi"')
+    sayfa: int = Field(description="Fiziksel PDF sayfası (kapak = 1)")
+    url: str
+    metin: str
+    skor: float = Field(description="Benzerlik; ölçeği arama yöntemine göre değişir, eşik olarak kullanılmaz")
+    ekipNotu: bool = Field(description="true: AFAD metni değil, ekibin eklediği not; AFAD'ın sözü gibi sunulmaz")
+
+
+class KaynakAramaSonucu(BaseModel):
+    parcalar: list[KaynakParca]
+    aramaYontemi: str = Field(description='Kullanılan yöntem, ör. "gemini:gemini-embedding-001" ya da "bm25"')
+    yedek: bool = Field(description="true: varsayılan yönteme ulaşılamadı, bm25 ile arandı")
+
+
 class Saglik(BaseModel):
     durum: str
     ilceSayisi: int

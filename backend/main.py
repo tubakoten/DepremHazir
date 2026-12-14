@@ -14,12 +14,15 @@ from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 
 import hane
+import kaynaklar
 import veri
 from modeller import (
     Coordinate,
     HaneCikarimSonucu,
     HaneCikarIstek,
     Ilce,
+    KaynakAramaIstek,
+    KaynakAramaSonucu,
     Mahalle,
     MahalleRisk,
     MahalleSiniri,
@@ -53,13 +56,14 @@ async def lifespan(_: FastAPI):
     if DB.eslesmeyen:
         log.info("UAVT ile İBB'ye bağlanamayan %d mahalle: %s", len(DB.eslesmeyen), "; ".join(DB.eslesmeyen))
     hane.modeli_isit()
+    kaynaklar.hazirla()
     yield
 
 
 app = FastAPI(
     title="DepremHazır İstanbul API",
     version="0.1.0",
-    description="İlçe, mahalle, İBB 2020 deprem senaryosu ve hane profili çıkarma. Alan adları mobile/src/data/types.ts ile aynıdır.",
+    description="İlçe, mahalle, İBB 2020 deprem senaryosu, hane profili çıkarma ve AFAD kaynaklarında arama. Alan adları mobile/src/data/types.ts ile aynıdır.",
     lifespan=lifespan,
 )
 
@@ -165,4 +169,22 @@ def hane_cikar(istek: HaneCikarIstek):
     try:
         return hane.cikar(istek.metin)
     except hane.HaneHatasi as e:
+        raise HTTPException(e.status, detail=e.mesaj) from None
+
+
+@app.post(
+    "/kaynaklar/ara",
+    response_model=KaynakAramaSonucu,
+    tags=["kaynaklar"],
+    responses={503: {"description": "Kaynak parçaları yok"}},
+)
+def kaynaklarda_ara(istek: KaynakAramaIstek):
+    """
+    AFAD belgelerinde soruya en yakın parçalar (belge + sayfa ile). Asistan (#13) ve kişisel plan (#14) için.
+    POST: soru sağlık bilgisi içerebilir, URL'ye / erişim kaydına girmesin. Soru loglanmaz.
+    Varsayılan yönteme ulaşılamazsa bm25 ile aranır ("yedek": true).
+    """
+    try:
+        return kaynaklar.ara(istek.soru, istek.k)
+    except kaynaklar.KaynakHatasi as e:
         raise HTTPException(e.status, detail=e.mesaj) from None
