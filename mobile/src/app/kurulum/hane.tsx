@@ -78,8 +78,8 @@ export default function Hane() {
           {isDemoData
             ? 'Demo analiz · Canlı AI kullanılmaz. '
             : 'Metniniz yalnızca kendi sunucumuzdaki açık kaynak modele gönderilir, kaydedilmez. '}
-          Gerçek sağlık bilgisi, adres veya kimlik bilgisi yazmayın. Yalnızca kurgu bilgiler kullanın;
-          bilgiler sayfa yenilenince silinir.
+          Gerçek sağlık bilgisi, adres veya kimlik bilgisi yazmayın. Yalnızca kurgu bilgiler kullanın.
+          Onayladığınız hane profili yalnızca bu cihazda saklanır.
         </AppText>
       </Card>
 

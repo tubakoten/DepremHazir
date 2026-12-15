@@ -14,6 +14,7 @@ import {
   SegmentBar,
   Wordmark,
 } from '@/components';
+import { tarihYazi } from '@/lib/cevrimdisi';
 import { basHarfler } from '@/lib/utils';
 import type { AdimId } from '@/lib/plan';
 import { useApp } from '@/state/AppState';
@@ -219,12 +220,17 @@ export default function AnaSayfa() {
         </View>
       </View>
 
-      <View style={styles.offline}>
+      {/* Çevrimdışı durumu (#26): dokununca Profil'deki "Güncelle" kartına gider */}
+      <Pressable style={styles.offline} onPress={() => router.navigate('/profil')} accessibilityRole="button">
         <Feather name="wifi-off" size={18} color={colors.textMuted} />
         <AppText variant="bodySm" color={colors.textMuted} style={{ marginLeft: 8 }}>
-          Temel rehber bu oturumda çevrimdışı hazır
+          {app.cevrimdisiDurumu.guncelleniyor
+            ? 'Çevrimdışı kullanım için kaydediliyor…'
+            : app.cevrimdisi?.mahalleId === app.mahalle?.id && app.cevrimdisi
+              ? `İnternetsiz de açılır · ${tarihYazi(app.cevrimdisi.tarih)}`
+              : 'Çevrimdışı kayıt yok · Profil\'den kaydedin'}
         </AppText>
-      </View>
+      </Pressable>
     </Screen>
   );
 }

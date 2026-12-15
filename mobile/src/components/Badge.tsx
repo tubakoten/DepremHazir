@@ -19,9 +19,9 @@ export function Badge({ label, tone = 'mint', style }: Props) {
   );
 }
 
-/** Figma'daki "DEMO · YALNIZCA BU OTURUM" rozeti. */
+/** Figma'daki demo rozeti. #26'dan beri veriler oturumla silinmiyor, bu cihazda saklanıyor. */
 export function DemoBadge({ style }: { style?: ViewStyle }) {
-  return <Badge label="Demo · Yalnızca bu oturum" style={style} />;
+  return <Badge label="Demo hesap · Veriler bu cihazda" style={style} />;
 }
 
 const styles = StyleSheet.create({

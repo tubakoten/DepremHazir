@@ -2,15 +2,25 @@ import { StyleSheet, View } from 'react-native';
 import { router } from 'expo-router';
 import { AppText, Badge, Button, Card, DemoBadge, IconBox, Screen } from '@/components';
 import { DATA_SOURCE } from '@/data/config';
+import { tarihYazi } from '@/lib/cevrimdisi';
 import { haneOzetMetni } from '@/lib/hane';
 import { basHarfler } from '@/lib/utils';
 import { useApp } from '@/state/AppState';
 import { colors, spacing } from '@/theme';
 
-/** Profil sekmesi — demo hesap, konum ve hane bilgisi, oturumu kapatma. */
+/** Profil sekmesi — demo hesap, konum ve hane bilgisi, çevrimdışı kullanım, oturumu kapatma. */
 export default function Profil() {
   const app = useApp();
   const k = app.kullanici!;
+
+  // Çevrimdışı kullanım (#26): seçili mahallenin sunucu verisi cihazda mı, ne zaman indirildi
+  const { guncelleniyor, hata } = app.cevrimdisiDurumu;
+  const kayitli = app.cevrimdisi?.mahalleId === app.mahalle?.id ? app.cevrimdisi : null;
+  const cevrimdisiMetni = guncelleniyor
+    ? 'Güncelleniyor…'
+    : kayitli
+      ? `Hazır · ${tarihYazi(kayitli.tarih)}`
+      : 'Henüz kaydedilmedi';
 
   // Oturum kapanınca (tabs)/_layout.tsx kendiliğinden /hosgeldin'e yönlendirir.
   const cikis = () => app.cikisYap();
@@ -73,8 +83,35 @@ export default function Profil() {
             Buluşma noktası
           </AppText>
           <AppText variant="h3">{app.bulusmaNoktasi?.ad ?? 'Seçilmedi'}</AppText>
+          {app.bulusmaNoktasi?.adres && (
+            <AppText variant="caption" color={colors.textMuted}>
+              {app.bulusmaNoktasi.adres}
+            </AppText>
+          )}
         </View>
         <Button title="Harita" variant="link" style={styles.link} onPress={() => router.navigate('/harita')} />
+      </Card>
+
+      <Card style={styles.row}>
+        <IconBox name="download-cloud" tone="mint" size={48} />
+        <View style={styles.text}>
+          <AppText variant="caption" color={colors.textMuted}>
+            Çevrimdışı kullanım
+          </AppText>
+          <AppText variant="h3">{cevrimdisiMetni}</AppText>
+          <AppText variant="caption" color={hata && !guncelleniyor ? colors.text : colors.textMuted}>
+            {hata && !guncelleniyor
+              ? `${hata}${kayitli ? ' Önceki kayıt kullanılmaya devam ediyor.' : ''}`
+              : 'Risk kartı, toplanma alanları ve buluşma noktanız internet yokken de açılır.'}
+          </AppText>
+        </View>
+        <Button
+          title="Güncelle"
+          variant="link"
+          style={styles.link}
+          loading={guncelleniyor}
+          onPress={app.cevrimdisiGuncelle}
+        />
       </Card>
 
       <Card tone="info" style={{ marginTop: spacing.md }}>
@@ -83,13 +120,19 @@ export default function Profil() {
           <Badge label={DATA_SOURCE === 'mock' ? 'Sahte veri' : 'API'} tone="white" />
         </View>
         <AppText variant="bodySm" color={colors.textMuted}>
-          Bilgileriniz yalnızca bu oturumda, cihazın belleğinde tutulur ve uygulama kapanınca silinir.
+          Hane profiliniz, mahalleniz ve seçimleriniz yalnızca bu cihazda saklanır; sunucuya gönderilmez.
+          Oturumu kapatınca bu cihazdan da silinir.
           Risk ve toplanma alanı bilgileri {DATA_SOURCE === 'mock' ? 'demo amaçlıdır' : 'sunucudan gelir'}.
           DepremHazır İstanbul, Doğuş Üniversitesi COME 491 bitirme projesidir.
         </AppText>
       </Card>
 
-      <Button title="Demo oturumu kapat" variant="secondary" onPress={cikis} style={{ marginTop: spacing.xl }} />
+      <Button
+        title="Oturumu kapat ve verileri sil"
+        variant="secondary"
+        onPress={cikis}
+        style={{ marginTop: spacing.xl }}
+      />
     </Screen>
   );
 }

@@ -40,23 +40,93 @@ export const http = {
     request<T>(path, { method: 'POST', body: JSON.stringify(body) }, timeoutMs),
 };
 
+/* ---------------- Çevrimdışı önbellek (#26) ---------------- */
+
 const CACHE_PREFIX = 'dh-cache:';
 
+/** Önbellek kaydı: v = veri, t = kaydedildiği an (ms). Eski sürümde kaydedilenlerde t yok. */
+type Kayit<T> = { t: number | null; v: T };
+
+function kaydiOku<T>(ham: string): Kayit<T> {
+  const p = JSON.parse(ham) as unknown;
+  if (p && typeof p === 'object' && !Array.isArray(p) && 't' in p && 'v' in p) return p as Kayit<T>;
+  return { t: null, v: p as T }; // eski biçim: doğrudan veri
+}
+
+async function kaydet<T>(path: string, data: T) {
+  await AsyncStorage.setItem(CACHE_PREFIX + path, JSON.stringify({ t: Date.now(), v: data }));
+}
+
 /**
- * Önce ağdan dener; başarılı cevabı cihaza yazar. Ağ yoksa son kaydı döndürür.
- * ("Başarıyla alınan konum verileri çevrimdışı kullanım için bu cihazda önbelleğe alınır.")
+ * Ekranların "şu an cihazdaki kayıt gösteriliyor" uyarısı için küçük bir yayın.
+ * Bir GET ağdan alınamayıp önbellekten verilince açılır; ağdan bir GET başarılı olunca kapanır.
+ */
+export type CevrimdisiSinyal = {
+  onbellektenGosteriliyor: boolean;
+  /** Gösterilen kayıtların en eskisinin tarihi (ms); bilinmiyorsa null */
+  enEskiKayit: number | null;
+};
+
+let sinyal: CevrimdisiSinyal = { onbellektenGosteriliyor: false, enEskiKayit: null };
+const dinleyiciler = new Set<() => void>();
+
+function yay(s: CevrimdisiSinyal) {
+  sinyal = s;
+  dinleyiciler.forEach((f) => f());
+}
+
+export const cevrimdisiSinyal = {
+  al: () => sinyal,
+  abone: (f: () => void) => {
+    dinleyiciler.add(f);
+    return () => {
+      dinleyiciler.delete(f);
+    };
+  },
+};
+
+/**
+ * Önce ağdan dener; başarılı cevabı tarihiyle cihaza yazar. Ağ yoksa son kaydı döndürür.
+ * Kayıt da yoksa ne olduğunu açıkça söyleyen bir hata verir.
  */
 export async function getWithOfflineCache<T>(path: string): Promise<T> {
   const key = CACHE_PREFIX + path;
   try {
     const data = await http.get<T>(path);
-    AsyncStorage.setItem(key, JSON.stringify(data)).catch(() => {});
+    kaydet(path, data).catch(() => {});
+    if (sinyal.onbellektenGosteriliyor) yay({ onbellektenGosteriliyor: false, enEskiKayit: null });
     return data;
   } catch (e) {
     // Sunucu cevap verdiyse (ör. 404) önbelleğe düşme; hatayı göster
     if (e instanceof ApiError && e.status) throw e;
-    const cached = await AsyncStorage.getItem(key).catch(() => null);
-    if (cached) return JSON.parse(cached) as T;
-    throw e;
+    const ham = await AsyncStorage.getItem(key).catch(() => null);
+    if (ham) {
+      const kayit = kaydiOku<T>(ham);
+      const enEski =
+        kayit.t === null
+          ? sinyal.enEskiKayit
+          : sinyal.enEskiKayit === null
+            ? kayit.t
+            : Math.min(sinyal.enEskiKayit, kayit.t);
+      yay({ onbellektenGosteriliyor: true, enEskiKayit: enEski });
+      return kayit.v;
+    }
+    throw new ApiError(
+      'Sunucuya ulaşılamadı ve bu bilgi bu cihaza daha önce kaydedilmemiş. İnternete bağlıyken bir kez açılan bilgiler sonra internetsiz de görünür.',
+    );
   }
+}
+
+/** Ağdan alıp cihaza yazar; ağ yoksa hata verir (önbelleğe düşmez). "Çevrimdışı için güncelle" bunu kullanır. */
+export async function onbellegeAl(path: string): Promise<void> {
+  const data = await http.get<unknown>(path);
+  await kaydet(path, data);
+  if (sinyal.onbellektenGosteriliyor) yay({ onbellektenGosteriliyor: false, enEskiKayit: null });
+}
+
+/** Oturum kapanınca: kayıtlı sunucu verisini siler (yollar kullanıcının mahallesini ele verir). */
+export async function onbellegiTemizle(): Promise<void> {
+  const anahtarlar = await AsyncStorage.getAllKeys();
+  await AsyncStorage.multiRemove(anahtarlar.filter((k) => k.startsWith(CACHE_PREFIX)));
+  yay({ onbellektenGosteriliyor: false, enEskiKayit: null });
 }

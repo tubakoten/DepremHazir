@@ -12,7 +12,7 @@
  *   POST /asistan/sor       { soru, profil }   → AsistanCevap       (Gemini + AFAD RAG)
  */
 import { DATA_SOURCE, MOCK_DELAY_MS } from './config';
-import { getWithOfflineCache, http } from './http';
+import { ApiError, getWithOfflineCache, http, onbellegeAl } from './http';
 import { mockCevap } from './mock/asistan';
 import { mockHaneCikar } from './mock/haneCikarici';
 import { ILCELER, KONUM_KAYNAGI, MAHALLELER } from './mock/konum';
@@ -157,3 +157,28 @@ export const asistanRepo = kullan('asistan') ? apiAsistan : mockAsistan;
 export const isDemoData = !kullan('hane');
 /** Asistan ekranındaki "Demo · Canlı AI yok" rozeti için */
 export const isAsistanDemo = !kullan('asistan');
+
+/* ---------------- Çevrimdışı hazırlık (#26) ---------------- */
+
+/**
+ * Seçili mahallenin internetsiz gerekecek sunucu verisini şimdi indirip cihaza yazar:
+ * ilçe/mahalle listesi, mahalle sınırları (harita), risk kartı, toplanma alanları.
+ * Ağ yoksa hata verir. Sunucunun "bu mahallede yok" cevabı (ör. risk 404) hata sayılmaz: kaydedilecek veri yok.
+ * Mock modunda veri zaten uygulamanın içinde, bir şey yapmaz.
+ */
+export async function cevrimdisiHazirla(ilce: Ilce, mahalle: Mahalle): Promise<void> {
+  if (!api) return;
+  const yollar = [
+    '/ilceler',
+    `/ilceler/${ilce.id}/mahalleler`,
+    `/mahalleler/${mahalle.id}`,
+    ...(kullan('konum') ? [`/ilceler/${ilce.id}/mahalle-sinirlari`] : []),
+    ...(kullan('risk') ? [`/mahalleler/${mahalle.id}/risk`] : []),
+    ...(kullan('toplanma') ? [`/mahalleler/${mahalle.id}/toplanma-alanlari`] : []),
+  ];
+  const sonuclar = await Promise.allSettled(yollar.map(onbellegeAl));
+  const agHatasi = sonuclar.find(
+    (r) => r.status === 'rejected' && !(r.reason instanceof ApiError && r.reason.status),
+  );
+  if (agHatasi) throw new ApiError('Sunucuya ulaşılamadı. İnternete bağlıyken tekrar deneyin.');
+}

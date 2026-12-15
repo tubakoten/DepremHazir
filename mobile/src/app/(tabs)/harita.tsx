@@ -7,6 +7,7 @@ import { Feather } from '@expo/vector-icons';
 import { AppText, Badge, Button, Card, RISK_ETIKET, RiskCard, SegmentedControl } from '@/components';
 import { konumRepo, riskRepo, toplanmaRepo } from '@/data/repositories';
 import type { Coordinate, MahalleSiniri, RiskSinifi, ToplanmaAlani } from '@/data/types';
+import { tarihYazi, useCevrimdisi } from '@/lib/cevrimdisi';
 import { useKullaniciKonumu } from '@/lib/konum';
 import { mesafeYazi, sayiYazi, useAsync } from '@/lib/utils';
 import { useApp } from '@/state/AppState';
@@ -38,6 +39,7 @@ export default function Harita() {
   const zoom = mahalle.merkez ? 0.018 : 0.06;
 
   const risk = useAsync(() => riskRepo.mahalleRiski(mahalle), [mahalle.id]);
+  const cevrimdisi = useCevrimdisi();
 
   // Sıralama ölçütü: mahalle merkezi (varsayılan) ya da kullanıcının o anki konumu
   const konum = useKullaniciKonumu();
@@ -209,6 +211,15 @@ export default function Harita() {
       )}
 
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
+        {cevrimdisi.onbellektenGosteriliyor && (
+          <Card tone="info" style={{ marginBottom: spacing.md }}>
+            <AppText variant="label">İnternet yok · cihazdaki kayıt gösteriliyor</AppText>
+            <AppText variant="bodySm" color={colors.textMuted}>
+              {cevrimdisi.enEskiKayit ? `Son güncelleme: ${tarihYazi(cevrimdisi.enEskiKayit)}. ` : ''}
+              Harita zemini görünmeyebilir; toplanma alanına gitmek için aşağıdaki ad ve adresi kullanın.
+            </AppText>
+          </Card>
+        )}
         <RiskCard mahalleAdi={mahalle.ad} risk={risk.data} loading={risk.loading} error={risk.error} />
 
         <View style={styles.sectionRow}>
