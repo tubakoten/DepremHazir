@@ -16,6 +16,7 @@ from fastapi.middleware.cors import CORSMiddleware
 import hane
 import kaynaklar
 import veri
+import yuruyus
 from modeller import (
     Coordinate,
     HaneCikarimSonucu,
@@ -27,6 +28,8 @@ from modeller import (
     MahalleRisk,
     MahalleSiniri,
     Saglik,
+    RotaIstek,
+    RotaSonucu,
     ToplanmaAlani,
     YakinAlanIstek,
 )
@@ -56,6 +59,7 @@ async def lifespan(_: FastAPI):
         log.warning("Toplanma alanı yok: önce `python data/scripts/geocode_toplanma.py` çalıştırın.")
     if DB.eslesmeyen:
         log.info("UAVT ile İBB'ye bağlanamayan %d mahalle: %s", len(DB.eslesmeyen), "; ".join(DB.eslesmeyen))
+    yuruyus.yukle()
     hane.modeli_isit()
     kaynaklar.hazirla()
     yield
@@ -205,6 +209,34 @@ def yakindaki_toplanma_alanlari(istek: YakinAlanIstek):
     if not pilot_icinde(ref):
         return []
     return _en_yakin(ref, istek.limit, YAKIN_SINIR_M)
+
+
+@app.post(
+    "/rota/yuru",
+    response_model=RotaSonucu,
+    tags=["toplanma"],
+    responses={
+        404: {"description": "Yaya yolu bulunamadı ya da alan yok"},
+        422: {"description": "Konum pilot dışında / yaya ağına uzak"},
+        503: {"description": "Yürüme ağı yüklü değil"},
+    },
+)
+def yuru_rotasi(istek: RotaIstek):
+    """
+    Kullanıcı konumundan bir toplanma alanına yaya yolu (OSM) ve mesafe/süre.
+    POST: konum URL'ye / erişim kaydına girmesin. Konum loglanmaz, saklanmaz.
+    Yalnızca pilot ilçelerde (Kadıköy, Maltepe) çalışır; dışında 422 döner.
+    """
+    alan = next((a for a in DB.toplanma if a.id == istek.alanId), None)
+    if alan is None or alan.konum is None:
+        raise HTTPException(404, detail=f"Toplanma alanı bulunamadı ya da koordinatı yok: {istek.alanId}")
+    ref = Coordinate(latitude=istek.latitude, longitude=istek.longitude)
+    if not pilot_icinde(ref):
+        raise HTTPException(422, detail="Konum pilot ilçelerin (Kadıköy, Maltepe) dışında; rota gösterilemiyor.")
+    try:
+        return yuruyus.rota(ref, alan)
+    except yuruyus.RotaHatasi as e:
+        raise HTTPException(e.status, detail=e.mesaj) from None
 
 
 @app.post(

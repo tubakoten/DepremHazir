@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import MapView, { Marker, Polygon } from 'react-native-maps';
+import MapView, { Marker, Polygon, Polyline } from 'react-native-maps';
 import { router } from 'expo-router';
 import { Feather } from '@expo/vector-icons';
 import { AppText, Badge, Button, Card, RISK_ETIKET, RiskCard, SegmentedControl } from '@/components';
+import { ApiError } from '@/data/http';
 import { konumRepo, riskRepo, toplanmaRepo } from '@/data/repositories';
-import type { Coordinate, MahalleSiniri, RiskSinifi, ToplanmaAlani } from '@/data/types';
+import type { Coordinate, MahalleSiniri, RiskSinifi, RotaSonucu, ToplanmaAlani } from '@/data/types';
 import { tarihYazi, useCevrimdisi } from '@/lib/cevrimdisi';
 import { useKullaniciKonumu } from '@/lib/konum';
 import { mesafeYazi, sayiYazi, useAsync } from '@/lib/utils';
@@ -60,6 +61,26 @@ export default function Harita() {
   };
   const sinirlar = useAsync(() => konumRepo.sinirlar(ilce.id), [ilce.id]);
 
+  // Yürüme rotası: yalnızca "Konumuma göre" modunda, kullanıcının o anki konumundan. Konum ekranda kalır.
+  const [rota, setRota] = useState<{ alanId: string; veri: RotaSonucu | null; hata: string | null } | null>(null);
+  useEffect(() => {
+    setRota(null); // konum ya da mahalle değişince eski rota silinir
+  }, [konumAnahtari, mahalle.id]);
+  const rotaIste = async (a: ToplanmaAlani) => {
+    if (!kullanici) return;
+    setRota({ alanId: a.id, veri: null, hata: null });
+    try {
+      const veri = await toplanmaRepo.yuruyusRotasi(kullanici, a);
+      setRota({ alanId: a.id, veri, hata: null });
+      mapRef.current?.fitToCoordinates(veri.cizgi, {
+        edgePadding: { top: 60, right: 40, bottom: 60, left: 40 },
+        animated: true,
+      });
+    } catch (e) {
+      setRota({ alanId: a.id, veri: null, hata: e instanceof ApiError ? e.message : 'Rota alınamadı.' });
+    }
+  };
+
   const seciliSinir = useMemo(
     () => sinirlar.data?.find((s) => s.mahalleId === mahalle.id) ?? null,
     [sinirlar.data, mahalle.id],
@@ -103,6 +124,16 @@ export default function Harita() {
     mapRef.current?.animateToRegion({ ...c, latitudeDelta: 0.008, longitudeDelta: 0.008 }, 400);
 
   const secili = app.bulusmaNoktasi;
+
+  // Haritadaki pinler: dokununca buluşma noktası olur; seçili alanın balonu açık, diğerleri kapalı kalır
+  const pinRef = useRef<Record<string, InstanceType<typeof Marker> | null>>({});
+  useEffect(() => {
+    for (const [id, pin] of Object.entries(pinRef.current)) {
+      if (!pin) continue;
+      if (secili?.id === id) pin.showCallout();
+      else pin.hideCallout();
+    }
+  }, [secili?.id, alanlar.data]);
   const renk = (s: RiskSinifi | null) => (s ? colors.risk[s] : SINIFSIZ_RENK);
 
   return (
@@ -165,12 +196,20 @@ export default function Harita() {
             .map((a) => (
               <Marker
                 key={a.id}
+                ref={(r) => {
+                  pinRef.current[a.id] = r;
+                }}
                 coordinate={a.konum}
                 title={a.ad}
                 description={a.demo ? 'Temsili konum (demo)' : a.mahalleAd}
                 pinColor={secili?.id === a.id ? colors.primary : colors.navy}
+                onPress={() => app.bulusmaSec(a)}
+                onCalloutPress={() => app.bulusmaSec(a)}
               />
             ))}
+          {rota?.veri && (
+            <Polyline coordinates={rota.veri.cizgi} strokeColor={colors.primary} strokeWidth={4} zIndex={5} />
+          )}
         </MapView>
 
         {dokunulan && (
@@ -242,7 +281,7 @@ export default function Harita() {
             : siralama === 'konum'
               ? 'Konumunuz yalnızca en yakın alanları bulmak için kullanılır; cihazda ve sunucuda saklanmaz.'
               : 'Mahalle merkezine en yakın alanlar. Birini hanenizin buluşma noktası olarak seçin.'}{' '}
-          Mesafeler kuş uçuşudur; yürüme rotası sonraki sürümde.
+          Listedeki mesafeler kuş uçuşudur. Yürüme rotası için "Konumuma göre" modunda bir alanın altındaki düğmeye dokunun.
         </AppText>
 
         {siralama === 'konum' && konum.durum === 'aliniyor' && (
@@ -318,6 +357,7 @@ export default function Harita() {
           const komsu = kullanici || a.mahalleId !== mahalle.id ? `${a.mahalleAd} Mah.` : null;
           return (
             <Card key={a.id} style={[styles.area, seciliMi ? styles.areaSecili : {}]}>
+              <View style={{ flex: 1 }}>
               <Pressable style={{ flex: 1 }} onPress={() => a.konum && odakla(a.konum)}>
                 <AppText variant="h3">{a.ad}</AppText>
                 <AppText variant="bodySm" color={colors.textMuted}>
@@ -330,7 +370,28 @@ export default function Harita() {
                     {a.adres}
                   </AppText>
                 )}
+                {rota?.alanId === a.id && rota.veri && (
+                  <AppText variant="bodySm" color={colors.primary}>
+                    Yürüyerek {mesafeYazi(rota.veri.yuruyusM)} · yaklaşık {rota.veri.sureDk} dk
+                    {rota.veri.kullaniciDugumM > 50 ? ' (konumunuz yol ağına biraz uzak)' : ''}
+                  </AppText>
+                )}
+                {rota?.alanId === a.id && rota.hata && (
+                  <AppText variant="caption" color={colors.danger}>
+                    {rota.hata}
+                  </AppText>
+                )}
               </Pressable>
+              {kullanici && a.konum && !(rota?.alanId === a.id && rota.veri) && (
+                <Button
+                  title={rota?.alanId === a.id && !rota.hata ? 'Rota hesaplanıyor…' : 'Yürüyerek yol'}
+                  variant="link"
+                  disabled={rota?.alanId === a.id && !rota.hata}
+                  onPress={() => rotaIste(a)}
+                  style={{ minHeight: 40, paddingHorizontal: 0 }}
+                />
+              )}
+              </View>
               <Pressable
                 onPress={() => app.bulusmaSec(seciliMi ? null : a)}
                 style={[styles.pick, seciliMi && styles.pickOn]}

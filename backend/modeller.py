@@ -143,6 +143,23 @@ class YakinAlanIstek(BaseModel):
     limit: int = Field(3, ge=1, le=20)
 
 
+class RotaIstek(BaseModel):
+    """Kullanıcının konumu ve hedef toplanma alanı. POST gövdesinde gelir: URL'ye / erişim kaydına girmez."""
+
+    latitude: float = Field(ge=-90, le=90)
+    longitude: float = Field(ge=-180, le=180)
+    alanId: str = Field(min_length=1, max_length=40)
+
+
+class RotaSonucu(BaseModel):
+    alanId: str
+    yuruyusM: int = Field(description="Yaya ağı üzerinde toplam mesafe (m)")
+    sureDk: int = Field(description="Ortalama 4,5 km/sa yürüyüşle dakika (yukarı yuvarlanmış)")
+    cizgi: list[Coordinate] = Field(description="Kullanıcı → yol düğümleri → alan. Harita için çizgi.")
+    kullaniciDugumM: int = Field(description="Konumdan yaya ağındaki en yakın düğüme kuş uçuşu mesafe (m)")
+    kaynak: str
+
+
 class KaynakAramaIstek(BaseModel):
     soru: str = Field(min_length=3, max_length=500, description="Kullanıcının sorusu ya da plan için üretilen arama cümlesi")
     k: int = Field(4, ge=1, le=10, description="Kaç parça dönsün")

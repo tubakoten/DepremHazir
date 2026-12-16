@@ -88,6 +88,16 @@ export type ToplanmaAlani = {
   demo: boolean;
 };
 
+/** Kullanıcı konumundan bir toplanma alanına yaya yolu (POST /rota/yuru). Mesafeler yaya ağı üzerindedir. */
+export type RotaSonucu = {
+  alanId: string;
+  yuruyusM: number;
+  sureDk: number; // ~4,5 km/sa
+  cizgi: Coordinate[]; // kullanıcı → yol → alan
+  kullaniciDugumM: number; // konumdan yaya ağına kuş uçuşu uzaklık
+  kaynak: string;
+};
+
 /* ---------- Hane profili (household_profile.schema.json v2) ---------- */
 
 export type PetType = 'cat' | 'dog' | 'bird' | 'fish' | 'other';

@@ -1,5 +1,5 @@
 import { mesafeMetre } from '@/lib/utils';
-import type { Coordinate, Mahalle, MahalleRisk, ToplanmaAlani } from '../types';
+import type { Coordinate, Mahalle, MahalleRisk, RotaSonucu, ToplanmaAlani } from '../types';
 
 /**
  * DEMO DEĞERLER — gerçek İBB/TÜİK sayıları DEĞİLDİR.
@@ -92,4 +92,18 @@ export function mockYakindakiler(konum: Coordinate, mahalle: Mahalle): ToplanmaA
     .flatMap((a) => (a.konum ? [{ ...a, mesafeM: Math.round(mesafeMetre(konum, a.konum)) }] : []))
     .filter((a) => a.mesafeM <= 5000)
     .sort((a, b) => a.mesafeM - b.mesafeM);
+}
+
+/** Demo: gerçek yol değil, düz çizgi. Yürüme mesafesini kuş uçuşunun ~%25 fazlası kabul eder. */
+export function mockRota(konum: Coordinate, alan: ToplanmaAlani): RotaSonucu {
+  if (!alan.konum) throw new Error('Demo alanın konumu yok');
+  const yuruyus = Math.round(mesafeMetre(konum, alan.konum) * 1.25);
+  return {
+    alanId: alan.id,
+    yuruyusM: yuruyus,
+    sureDk: Math.ceil(yuruyus / 75),
+    cizgi: [konum, alan.konum],
+    kullaniciDugumM: 0,
+    kaynak: 'Demo: düz çizgi (gerçek yol değil)',
+  };
 }

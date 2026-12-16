@@ -15,3 +15,9 @@ rag/data/index/
 
 # Gizli anahtarlar (ileride Gemini API key vb.)
 .env
+
+# Yürüme ağı (#21): OSM verisi, boyutu büyük; her ekip üyesi kendi makinesinde üretir
+data/processed/yuruyus_agi.graphml
+
+# OSMnx önbelleği (yuruyus_agi.py çalıştırınca oluşur)
+cache/

@@ -4,3 +4,5 @@ openpyxl>=3.1      # toplanma_alanlari.xlsx okumak için
 shapely>=2.0       # poligon, alan (m²), nokta-mahalle kontrolü
 requests>=2.31     # OSM Overpass API
 pytest>=8          # python -m pytest -q data/scripts/tests
+osmnx>=2.0         # yuruyus_agi.py: yaya ağını OSM'den indirme (#21)
+geopandas>=1.0     # yuruyus_agi.py: buffer ve koordinat dönüşümü

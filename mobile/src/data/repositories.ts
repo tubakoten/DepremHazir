@@ -16,7 +16,7 @@ import { ApiError, getWithOfflineCache, http, onbellegeAl } from './http';
 import { mockCevap } from './mock/asistan';
 import { mockHaneCikar } from './mock/haneCikarici';
 import { ILCELER, KONUM_KAYNAGI, MAHALLELER } from './mock/konum';
-import { mockRisk, mockToplanmaAlanlari, mockYakindakiler } from './mock/riskVeToplanma';
+import { mockRisk, mockRota, mockToplanmaAlanlari, mockYakindakiler } from './mock/riskVeToplanma';
 import type {
   AsistanCevap,
   Coordinate,
@@ -28,6 +28,7 @@ import type {
   MahalleSiniri,
   ToplanmaAlani,
   VeriKaynagiBilgisi,
+  RotaSonucu,
 } from './types';
 
 const wait = <T>(v: T) => new Promise<T>((r) => setTimeout(() => r(v), MOCK_DELAY_MS));
@@ -82,11 +83,17 @@ export interface ToplanmaRepository {
    * Konum kişisel veri: POST gövdesinde gider, önbelleğe yazılmaz.
    */
   yakindakiler(konum: Coordinate, mahalle: Mahalle): Promise<ToplanmaAlani[]>;
+  /**
+   * Kullanıcı konumundan alana yürüme rotası. Konum POST gövdesinde gider, önbelleğe yazılmaz.
+   * Yalnızca pilot ilçelerde ve yaya ağı yüklüyse çalışır; yoksa ApiError (Türkçe mesaj) fırlatır.
+   */
+  yuruyusRotasi(konum: Coordinate, alan: ToplanmaAlani): Promise<RotaSonucu>;
 }
 
 const mockToplanma: ToplanmaRepository = {
   mahalledekiler: (m) => wait(mockToplanmaAlanlari(m)),
   yakindakiler: (konum, m) => wait(mockYakindakiler(konum, m)),
+  yuruyusRotasi: (konum, alan) => wait(mockRota(konum, alan)),
 };
 
 const apiToplanma: ToplanmaRepository = {
@@ -94,6 +101,8 @@ const apiToplanma: ToplanmaRepository = {
     getWithOfflineCache<ToplanmaAlani[]>(`/mahalleler/${m.id}/toplanma-alanlari`),
   yakindakiler: (konum) =>
     http.post<ToplanmaAlani[]>('/toplanma-alanlari/yakin', { ...konum, limit: 3 }),
+  yuruyusRotasi: (konum, alan) =>
+    http.post<RotaSonucu>('/rota/yuru', { ...konum, alanId: alan.id }),
 };
 
 /* ---------------- Hane profili ---------------- */
