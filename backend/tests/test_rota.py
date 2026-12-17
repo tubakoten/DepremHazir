@@ -132,3 +132,49 @@ def test_endpoint_ag_yok_503(client, monkeypatch):
     yuruyus._AG = None
     r = client.post("/rota/yuru", json={"latitude": BASLANGIC[0], "longitude": BASLANGIC[1], "alanId": "test-alan"})
     assert r.status_code == 503
+
+
+# --- Liste: yürüme mesafesi ve sıralama (rota_olcumu.md) ---
+
+
+def test_toplanma_mesafeleri_kapidan_kapiya(ag_ayarli):
+    ref = Coordinate(latitude=BASLANGIC[0], longitude=BASLANGIC[1])
+    karsi = _alan(Coordinate(latitude=BASLANGIC[0] + 0.001, longitude=BASLANGIC[1] + 0.001))  # düğüm 3
+    kopuk = _alan(Coordinate(latitude=BASLANGIC[0] + 0.002, longitude=BASLANGIC[1] + 0.002)).model_copy(
+        update={"id": "kopuk"}
+    )  # düğüm 99, yol yok
+    m = yuruyus.toplanma_mesafeleri(ref, [karsi, kopuk])
+    assert m == {"test-alan": 222, "kopuk": None}
+    # Tek rota ile liste aynı mesafeyi verir (kart ile rota çelişmesin)
+    assert yuruyus.rota(ref, karsi).yuruyusM == m["test-alan"]
+
+
+def test_toplanma_mesafeleri_ag_yoksa_bos():
+    yuruyus._AG = None
+    assert yuruyus.toplanma_mesafeleri(Coordinate(latitude=0, longitude=0), []) == {}
+
+
+def test_liste_yurume_mesafesine_gore_siralanir(monkeypatch):
+    # 1–4 arasındaki kenar yok (ör. demiryolu): 4'e kuş uçuşu 111 m ama yürüme 1→2→3→4 = 333 m.
+    G = _ag()
+    G.remove_edge(1, 4)
+    G.remove_edge(4, 1)
+    yuruyus._ayarla(G)
+    try:
+        lat0, lon0 = BASLANGIC
+        yakin_kus = _alan(Coordinate(latitude=lat0 + 0.001, longitude=lon0)).model_copy(update={"id": "dugum4"})
+        yakin_yuru = _alan(Coordinate(latitude=lat0 + 0.001, longitude=lon0 + 0.001)).model_copy(
+            update={"id": "dugum3"}
+        )
+        monkeypatch.setattr(main.DB, "toplanma", [yakin_kus, yakin_yuru])
+        sonuc = main._en_yakin(Coordinate(latitude=lat0, longitude=lon0), 2)
+        assert [a.id for a in sonuc] == ["dugum3", "dugum4"]  # kuş uçuşu sırası tersine döndü
+        assert [a.yuruyusM for a in sonuc] == [222, 333]
+        assert sonuc[0].mesafeM > sonuc[1].mesafeM
+        assert sonuc[0].yuruyusDk == 3
+        # Ağ yoksa kuş uçuşu sırası, yürüme alanları null
+        yuruyus._AG = None
+        sonuc = main._en_yakin(Coordinate(latitude=lat0, longitude=lon0), 2)
+        assert [a.id for a in sonuc] == ["dugum4", "dugum3"] and sonuc[0].yuruyusM is None
+    finally:
+        yuruyus._AG = None

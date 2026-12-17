@@ -4,7 +4,9 @@ Yürüme rotası (#21). OSM yaya ağı üzerinde en kısa yol (networkx Dijkstra
 Ağ dosyası data/processed/yuruyus_agi.graphml, data/scripts/yuruyus_agi.py ile üretilir (Overpass'e internet gerekir,
 repoya eklenmez). Dosya yoksa uygulama yine açılır; /rota/yuru 503 döner.
 
-Konum ve hedef, yaya ağındaki en yakın düğüme "yapıştırılır". Bu uzaklık ayrıca raporlanır.
+Konum ve hedef, yaya ağındaki en yakın düğüme "yapıştırılır". Yürüme mesafesi "kapıdan kapıya" sayılır:
+başlangıç → en yakın düğüm (kuş uçuşu) + ağ üzerindeki yol + hedef düğüm → alan (kuş uçuşu).
+Liste sıralaması (toplanma_mesafeleri) ve tek rota (rota) aynı tanımı kullanır; ölçüm: data/processed/rota_olcumu.md.
 Konum loglanmaz, saklanmaz.
 """
 
@@ -24,6 +26,7 @@ log = logging.getLogger("uvicorn.error")
 AG_YOLU = Path(__file__).resolve().parent.parent / "data" / "processed" / "yuruyus_agi.graphml"
 YURUME_M_DK = 75  # ~4,5 km/sa, ortalama yetişkin yürüyüşü
 EN_FAZLA_BAGLANTI_M = 500  # konum / hedef yaya ağından bu kadar uzaksa rota yok
+KESIM_M = 8000  # liste için Dijkstra bu ağ mesafesinde durur (pilot ilçelerde en uzak "en yakın alan" ~3,1 km)
 KAYNAK = "OpenStreetMap (ODbL)"
 _R = 6_371_000
 
@@ -44,6 +47,7 @@ class _Ag:
 
 
 _AG: _Ag | None = None
+_ALAN_DUGUM: dict[str, tuple[int, float]] = {}  # alan id → (en yakın düğüm, uzaklık m); ağ yüklenince dolar
 
 
 def yukle(yol: Path = AG_YOLU) -> bool:
@@ -60,6 +64,7 @@ def yukle(yol: Path = AG_YOLU) -> bool:
     for u, v, d in _kenarlar(G):
         d["length"] = float(d.get("length", 0.0))
     _AG = _Ag(G)
+    _ALAN_DUGUM.clear()
     log.info("Yürüme ağı: %d düğüm, %d kenar (%.1f sn).", G.number_of_nodes(), G.number_of_edges(), time.time() - t)
     return True
 
@@ -68,6 +73,7 @@ def _ayarla(G) -> None:
     """Testler için: hazır bir ağı yükler."""
     global _AG
     _AG = _Ag(G)
+    _ALAN_DUGUM.clear()
 
 
 def hazir() -> bool:
@@ -122,12 +128,43 @@ def _kenar_koordinatlari(G, u, v) -> list[tuple[float, float]]:
     return pts
 
 
+def _alan_dugumu(alan: ToplanmaAlani) -> tuple[int, float]:
+    if alan.id not in _ALAN_DUGUM:
+        _ALAN_DUGUM[alan.id] = _en_yakin_dugum(_AG, alan.konum.latitude, alan.konum.longitude)
+    return _ALAN_DUGUM[alan.id]
+
+
+def toplanma_mesafeleri(ref: Coordinate, alanlar: list[ToplanmaAlani]) -> dict[str, int | None]:
+    """
+    Bir noktadan birden çok alana kapıdan kapıya yürüme mesafesi (m), tek Dijkstra ile.
+    Ağ yüklü değilse {} döner; yol yoksa / nokta ağa çok uzaksa o alan için None.
+    """
+    if _AG is None:
+        return {}
+    s, ds = _en_yakin_dugum(_AG, ref.latitude, ref.longitude)
+    if ds > EN_FAZLA_BAGLANTI_M:
+        return {a.id: None for a in alanlar}
+    uzaklik = nx.single_source_dijkstra_path_length(_AG.G, s, cutoff=KESIM_M, weight="length")
+    sonuc: dict[str, int | None] = {}
+    for a in alanlar:
+        if a.konum is None:
+            sonuc[a.id] = None
+            continue
+        t, dt = _alan_dugumu(a)
+        sonuc[a.id] = None if dt > EN_FAZLA_BAGLANTI_M or t not in uzaklik else round(ds + uzaklik[t] + dt)
+    return sonuc
+
+
+def sure_dk(m: int) -> int:
+    return math.ceil(m / YURUME_M_DK) if m else 0
+
+
 def rota(ref: Coordinate, alan: ToplanmaAlani) -> RotaSonucu:
     if _AG is None or alan.konum is None:
         raise RotaHatasi(503, "Yürüme ağı yüklü değil.")
     G = _AG.G
     s, ds = _en_yakin_dugum(_AG, ref.latitude, ref.longitude)
-    t, dt = _en_yakin_dugum(_AG, alan.konum.latitude, alan.konum.longitude)
+    t, dt = _alan_dugumu(alan)
     if ds > EN_FAZLA_BAGLANTI_M:
         raise RotaHatasi(422, "Konumunuz yaya yolu ağına çok uzak; yürüme rotası hesaplanamıyor.")
     if dt > EN_FAZLA_BAGLANTI_M:
@@ -144,11 +181,11 @@ def rota(ref: Coordinate, alan: ToplanmaAlani) -> RotaSonucu:
         noktalar.extend(_kenar_koordinatlari(G, u, v)[1:])
 
     cizgi = [ref, *[Coordinate(latitude=la, longitude=lo) for la, lo in noktalar], alan.konum]
-    m = round(toplam)
+    m = round(ds + toplam + dt)  # kapıdan kapıya: listedeki yuruyusM ile aynı tanım
     return RotaSonucu(
         alanId=alan.id,
         yuruyusM=m,
-        sureDk=math.ceil(m / YURUME_M_DK) if m else 0,
+        sureDk=sure_dk(m),
         cizgi=cizgi,
         kullaniciDugumM=round(ds),
         kaynak=KAYNAK,

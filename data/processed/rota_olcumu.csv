@@ -1,0 +1,196 @@
+﻿ilce;mahalle;mahalle_id;kus_sira;alan_id;alan;alan_mahalle;kus_m;yuru_ag_m;yuru_kapi_m;baslangic_baglanti_m;hedef_baglanti_m;yuru_sira
+kadikoy;19 Mayıs;kadikoy-19-mayis;1;kad-005;Hürriyet Parkı;19 Mayıs;278;324;412;84;4;1
+kadikoy;19 Mayıs;kadikoy-19-mayis;2;kad-006;Helin Palandöken Parkı;19 Mayıs;308;427;523;84;12;3
+kadikoy;19 Mayıs;kadikoy-19-mayis;3;kad-010;Ormen Sitesi Parkı;19 Mayıs;313;347;449;84;18;2
+kadikoy;19 Mayıs;kadikoy-19-mayis;4;kad-002;19 Mayıs Parkı;19 Mayıs;340;686;789;84;19;5
+kadikoy;19 Mayıs;kadikoy-19-mayis;5;kad-012;Mustafa Nazmi Ersin Camii;19 Mayıs;345;598;730;84;48;4
+kadikoy;Acıbadem;kadikoy-acibadem;1;kad-023;Ahmet Süt Camii;Acıbadem;371;788;846;34;24;3
+kadikoy;Acıbadem;kadikoy-acibadem;2;kad-020;Mehtap Bülbül Parkı;Acıbadem;382;605;658;34;18;1
+kadikoy;Acıbadem;kadikoy-acibadem;3;kad-016;J.Er Cemal Tüfekcioğlu Parkı;Acıbadem;417;692;736;34;11;2
+kadikoy;Acıbadem;kadikoy-acibadem;4;kad-101;Manolya Parkı;Koşuyolu;591;1064;1102;34;4;5
+kadikoy;Acıbadem;kadikoy-acibadem;5;kad-094;Doğa Koleji Ve Camii Avlusu;Hasanpaşa;624;810;898;34;53;4
+kadikoy;Bostancı;kadikoy-bostanci;1;kad-034;Atatürk Ortaokulu;Bostancı;124;61;135;24;50;1
+kadikoy;Bostancı;kadikoy-bostanci;2;kad-040;23 Nisan Zehra Hanım İmam Hatip Orta Okulu;Bostancı;291;316;374;24;34;2
+kadikoy;Bostancı;kadikoy-bostanci;3;kad-031;Hayrullah Kefoğlu Anadolu Lisesi;Bostancı;296;518;568;24;26;4
+kadikoy;Bostancı;kadikoy-bostanci;4;kad-033;Kuloğlu Camii;Bostancı;423;485;549;24;40;3
+kadikoy;Bostancı;kadikoy-bostanci;5;kad-039;Tatarağası Camii;Bostancı;607;635;704;24;45;5
+kadikoy;Caddebostan;kadikoy-caddebostan;1;kad-044;Göztepe 60. Yıl Parkı;Caddebostan;504;664;722;36;23;1
+kadikoy;Caddebostan;kadikoy-caddebostan;2;kad-046;50. Yıl Tarhan Anadolu Lisesi;Caddebostan;680;828;924;36;61;2
+kadikoy;Caddebostan;kadikoy-caddebostan;3;kad-088;İlhami Ahmed Örnekal İlkokulu;Göztepe;752;1000;1061;36;25;4
+kadikoy;Caddebostan;kadikoy-caddebostan;4;kad-085;Ali Haydar Ersoy Orta Okulu;Göztepe;797;961;1035;36;39;3
+kadikoy;Caddebostan;kadikoy-caddebostan;5;kad-080;Özgecan Aslan Parkı;Göztepe;842;1048;1135;36;51;5
+kadikoy;Caferağa;kadikoy-caferaga;1;kad-048;Moda Parkı;Caferağa;552;680;696;7;8;1
+kadikoy;Caferağa;kadikoy-caferaga;2;kad-133;Gazi Mustafa Kemal Paşa Ortaokulu;Osmanağa;972;1047;1093;7;39;2
+kadikoy;Caferağa;kadikoy-caferaga;3;kad-136;İhsan Sungu İlkokulu Bahçesi;Rasimpaşa;1089;1221;1269;7;40;3
+kadikoy;Caferağa;kadikoy-caferaga;4;kad-021;Özdemiroğlu İmam Hatip Orta Okulu;Acıbadem;1271;1408;1458;7;43;4
+kadikoy;Caferağa;kadikoy-caferaga;5;kad-073;Sanat Parkı;Feneryolu;1590;2173;2200;7;19;5
+kadikoy;Dumlupınar;kadikoy-dumlupinar;1;kad-053;Ahmet Sani Gezici Çok Programlı Anadolu Lisesi;Dumlupınar;299;860;940;37;43;4
+kadikoy;Dumlupınar;kadikoy-dumlupinar;2;kad-078;Tepe Camii Avlusu;Fikirtepe;445;438;518;37;43;1
+kadikoy;Dumlupınar;kadikoy-dumlupinar;3;kad-125;Dumlupınar Parkı;Merdivenköy;553;756;803;37;10;2
+kadikoy;Dumlupınar;kadikoy-dumlupinar;4;kad-060;Atatürk Fen Lisesi;Eğitim;780;1163;1266;37;66;5
+kadikoy;Dumlupınar;kadikoy-dumlupinar;5;kad-123;Çamlık Parkı;Merdivenköy;794;808;871;37;26;3
+kadikoy;Erenköy;kadikoy-erenkoy;1;kad-065;Zihni Paşa Çami Avlusu;Erenköy;94;137;170;9;24;1
+kadikoy;Erenköy;kadikoy-erenkoy;2;kad-063;Erenköy Kız Lisesi;Erenköy;574;754;840;9;77;3
+kadikoy;Erenköy;kadikoy-erenkoy;3;kad-087;Avni Akyol Güzel Sanatlar Lisesi;Göztepe;670;743;836;9;85;2
+kadikoy;Erenköy;kadikoy-erenkoy;4;kad-012;Mustafa Nazmi Ersin Camii;19 Mayıs;826;1145;1202;9;48;5
+kadikoy;Erenköy;kadikoy-erenkoy;5;kad-008;Kuşluk Parkı;19 Mayıs;834;1124;1167;9;34;4
+kadikoy;Eğitim;kadikoy-egitim;1;kad-060;Atatürk Fen Lisesi;Eğitim;268;419;535;50;66;1
+kadikoy;Eğitim;kadikoy-egitim;2;kad-061;Marmara Üniversitesi;Eğitim;384;730;794;50;13;3
+kadikoy;Eğitim;kadikoy-egitim;3;kad-056;Kemal Sunal Parkı;Eğitim;499;704;813;50;59;4
+kadikoy;Eğitim;kadikoy-egitim;4;kad-073;Sanat Parkı;Feneryolu;501;662;731;50;19;2
+kadikoy;Eğitim;kadikoy-egitim;5;kad-072;26 Mart Parkı;Feneryolu;734;812;872;50;11;5
+kadikoy;Fenerbahçe;kadikoy-fenerbahce;1;kad-069;Nurettin Teksan Orta Okulu;Fenerbahçe;23;270;391;70;52;2
+kadikoy;Fenerbahçe;kadikoy-fenerbahce;2;kad-067;Behice Yazgan Parkı;Fenerbahçe;203;253;346;70;23;1
+kadikoy;Fenerbahçe;kadikoy-fenerbahce;3;kad-072;26 Mart Parkı;Feneryolu;1076;1369;1450;70;11;3
+kadikoy;Fenerbahçe;kadikoy-fenerbahce;4;kad-046;50. Yıl Tarhan Anadolu Lisesi;Caddebostan;1140;1495;1626;70;61;5
+kadikoy;Fenerbahçe;kadikoy-fenerbahce;5;kad-075;Mustafa Aykın İlkokulu;Feneryolu;1202;1367;1517;70;80;4
+kadikoy;Feneryolu;kadikoy-feneryolu;1;kad-072;26 Mart Parkı;Feneryolu;268;389;439;39;11;2
+kadikoy;Feneryolu;kadikoy-feneryolu;2;kad-075;Mustafa Aykın İlkokulu;Feneryolu;315;308;427;39;80;1
+kadikoy;Feneryolu;kadikoy-feneryolu;3;kad-061;Marmara Üniversitesi;Eğitim;656;756;809;39;13;3
+kadikoy;Feneryolu;kadikoy-feneryolu;4;kad-083;Özgürlük Parkı;Göztepe;707;920;973;39;14;4
+kadikoy;Feneryolu;kadikoy-feneryolu;5;kad-073;Sanat Parkı;Feneryolu;742;931;989;39;19;5
+kadikoy;Fikirtepe;kadikoy-fikirtepe;1;kad-078;Tepe Camii Avlusu;Fikirtepe;294;734;826;50;43;1
+kadikoy;Fikirtepe;kadikoy-fikirtepe;2;kad-095;Kadıköy İmam Hatip Orta Okulu;Hasanpaşa;433;998;1100;50;52;3
+kadikoy;Fikirtepe;kadikoy-fikirtepe;3;kad-091;Kadıköy Anadolu İmam Hatip Lisesi;Hasanpaşa;522;1121;1225;50;54;4
+kadikoy;Fikirtepe;kadikoy-fikirtepe;4;kad-060;Atatürk Fen Lisesi;Eğitim;593;756;872;50;66;2
+kadikoy;Fikirtepe;kadikoy-fikirtepe;5;kad-053;Ahmet Sani Gezici Çok Programlı Anadolu Lisesi;Dumlupınar;615;1144;1237;50;43;5
+kadikoy;Göztepe;kadikoy-goztepe;1;kad-084;İhsan Kurşunoğlu Anadolu Lisesi;Göztepe;378;434;521;30;56;1
+kadikoy;Göztepe;kadikoy-goztepe;2;kad-081;Nadirağa Parkı;Göztepe;406;585;634;30;19;2
+kadikoy;Göztepe;kadikoy-goztepe;3;kad-080;Özgecan Aslan Parkı;Göztepe;471;756;838;30;51;3
+kadikoy;Göztepe;kadikoy-goztepe;4;kad-083;Özgürlük Parkı;Göztepe;568;846;890;30;14;4
+kadikoy;Göztepe;kadikoy-goztepe;5;kad-088;İlhami Ahmed Örnekal İlkokulu;Göztepe;624;880;935;30;25;5
+kadikoy;Hasanpaşa;kadikoy-hasanpasa;1;kad-095;Kadıköy İmam Hatip Orta Okulu;Hasanpaşa;239;570;669;47;52;1
+kadikoy;Hasanpaşa;kadikoy-hasanpasa;2;kad-094;Doğa Koleji Ve Camii Avlusu;Hasanpaşa;461;768;868;47;53;2
+kadikoy;Hasanpaşa;kadikoy-hasanpasa;3;kad-020;Mehtap Bülbül Parkı;Acıbadem;611;892;958;47;18;3
+kadikoy;Hasanpaşa;kadikoy-hasanpasa;4;kad-056;Kemal Sunal Parkı;Eğitim;764;1145;1251;47;59;4
+kadikoy;Hasanpaşa;kadikoy-hasanpasa;5;kad-091;Kadıköy Anadolu İmam Hatip Lisesi;Hasanpaşa;775;1290;1392;47;54;5
+kadikoy;Kozyatağı;kadikoy-kozyatagi;1;kad-118;Şükran Karabelli İlkokulu;Kozyatağı;224;313;370;25;32;1
+kadikoy;Kozyatağı;kadikoy-kozyatagi;2;kad-110;Firuzan Toprak Parkı;Kozyatağı;410;678;741;25;38;2
+kadikoy;Kozyatağı;kadikoy-kozyatagi;3;kad-107;Ahmet Taner Kışlalı Parkı;Kozyatağı;468;702;741;25;15;3
+kadikoy;Kozyatağı;kadikoy-kozyatagi;4;kad-114;Hakkı Değer Orta Okulu;Kozyatağı;480;777;876;25;74;5
+kadikoy;Kozyatağı;kadikoy-kozyatagi;5;kad-009;Zübeyde Hanım Parkı;19 Mayıs;601;842;867;25;0;4
+kadikoy;Koşuyolu;kadikoy-kosuyolu;1;kad-101;Manolya Parkı;Koşuyolu;95;336;369;30;4;2
+kadikoy;Koşuyolu;kadikoy-kosuyolu;2;kad-096;Koşuyolu Parkı;Koşuyolu;97;214;256;30;13;1
+kadikoy;Koşuyolu;kadikoy-kosuyolu;3;kad-098;Şeker Parkı;Koşuyolu;219;384;437;30;23;3
+kadikoy;Koşuyolu;kadikoy-kosuyolu;4;kad-103;Cenap Şehabettın İlkokulu Bahçesi;Koşuyolu;302;384;442;30;29;4
+kadikoy;Koşuyolu;kadikoy-kosuyolu;5;kad-105;Reşat Nuri Gültekin Ortaokulu;Koşuyolu;358;402;466;30;35;5
+kadikoy;Merdivenköy;kadikoy-merdivenkoy;1;kad-128;Mustafa Saffert Anadolu Lisesi;Merdivenköy;198;252;347;48;47;1
+kadikoy;Merdivenköy;kadikoy-merdivenkoy;2;kad-123;Çamlık Parkı;Merdivenköy;297;566;639;48;26;2
+kadikoy;Merdivenköy;kadikoy-merdivenkoy;3;kad-122;Leylak Parkı;Merdivenköy;593;740;792;48;5;3
+kadikoy;Merdivenköy;kadikoy-merdivenkoy;4;kad-121;Eylül Parkı;Merdivenköy;666;947;1002;48;7;5
+kadikoy;Merdivenköy;kadikoy-merdivenkoy;5;kad-125;Dumlupınar Parkı;Merdivenköy;689;763;820;48;10;4
+kadikoy;Osmanağa;kadikoy-osmanaga;1;kad-133;Gazi Mustafa Kemal Paşa Ortaokulu;Osmanağa;425;515;591;37;39;1
+kadikoy;Osmanağa;kadikoy-osmanaga;2;kad-136;İhsan Sungu İlkokulu Bahçesi;Rasimpaşa;443;615;692;37;40;2
+kadikoy;Osmanağa;kadikoy-osmanaga;3;kad-021;Özdemiroğlu İmam Hatip Orta Okulu;Acıbadem;634;876;956;37;43;3
+kadikoy;Osmanağa;kadikoy-osmanaga;4;kad-056;Kemal Sunal Parkı;Eğitim;1086;1693;1789;37;59;5
+kadikoy;Osmanağa;kadikoy-osmanaga;5;kad-073;Sanat Parkı;Feneryolu;1122;1532;1588;37;19;4
+kadikoy;Rasimpaşa;kadikoy-rasimpasa;1;kad-133;Gazi Mustafa Kemal Paşa Ortaokulu;Osmanağa;522;772;825;15;39;1
+kadikoy;Rasimpaşa;kadikoy-rasimpasa;2;kad-021;Özdemiroğlu İmam Hatip Orta Okulu;Acıbadem;674;814;871;15;43;2
+kadikoy;Rasimpaşa;kadikoy-rasimpasa;3;kad-104;Halil Türkkan Ortaokulu;Koşuyolu;719;1111;1169;15;44;4
+kadikoy;Rasimpaşa;kadikoy-rasimpasa;4;kad-136;İhsan Sungu İlkokulu Bahçesi;Rasimpaşa;729;963;1018;15;40;3
+kadikoy;Rasimpaşa;kadikoy-rasimpasa;5;kad-100;Öğretmenler Parkı;Koşuyolu;770;1241;1320;15;65;5
+kadikoy;Sahrayıcedit;kadikoy-sahrayicedit;1;kad-139;23 Nisan Parkı;Sahrayıcedit;158;301;323;16;6;1
+kadikoy;Sahrayıcedit;kadikoy-sahrayicedit;2;kad-141;Doğa Park;Sahrayıcedit;247;306;330;16;9;2
+kadikoy;Sahrayıcedit;kadikoy-sahrayicedit;3;kad-142;Dostluk Parkı;Sahrayıcedit;344;662;772;16;94;4
+kadikoy;Sahrayıcedit;kadikoy-sahrayicedit;4;kad-143;Erguvan Parkı;Sahrayıcedit;440;526;612;16;70;3
+kadikoy;Sahrayıcedit;kadikoy-sahrayicedit;5;kad-140;Defne Parkı;Sahrayıcedit;520;781;809;16;12;5
+kadikoy;Suadiye;kadikoy-suadiye;1;kad-152;Suadiye Camii;Suadiye;211;767;863;69;26;1
+kadikoy;Suadiye;kadikoy-suadiye;2;kad-043;Miltaş Spor Tesisleri;Bostancı;593;778;885;69;37;3
+kadikoy;Suadiye;kadikoy-suadiye;3;kad-151;Hacı Mustafa Tarman Anadolu Lisesi;Suadiye;625;970;1099;69;60;4
+kadikoy;Suadiye;kadikoy-suadiye;4;kad-150;Mehmet Karamancı İlkokulu;Suadiye;685;772;877;69;36;2
+kadikoy;Suadiye;kadikoy-suadiye;5;kad-110;Firuzan Toprak Parkı;Kozyatağı;1200;1567;1674;69;38;5
+kadikoy;Zühtüpaşa;kadikoy-zuhtupasa;1;kad-073;Sanat Parkı;Feneryolu;458;495;552;38;19;1
+kadikoy;Zühtüpaşa;kadikoy-zuhtupasa;2;kad-056;Kemal Sunal Parkı;Eğitim;580;775;872;38;59;2
+kadikoy;Zühtüpaşa;kadikoy-zuhtupasa;3;kad-072;26 Mart Parkı;Feneryolu;743;971;1020;38;11;4
+kadikoy;Zühtüpaşa;kadikoy-zuhtupasa;4;kad-136;İhsan Sungu İlkokulu Bahçesi;Rasimpaşa;852;901;979;38;40;3
+kadikoy;Zühtüpaşa;kadikoy-zuhtupasa;5;kad-021;Özdemiroğlu İmam Hatip Orta Okulu;Acıbadem;993;1081;1162;38;43;5
+maltepe;Altayçeşme;maltepe-altaycesme;1;mal-005;Sanatçılar Parkı;Altayçeşme;135;248;321;20;53;3
+maltepe;Altayçeşme;maltepe-altaycesme;2;mal-054;Altayçeşme İlkokulu;Altayçeşme;142;131;187;20;35;1
+maltepe;Altayçeşme;maltepe-altaycesme;3;mal-058;OSMANGAZİİMAMHATİPORTAOKUL;Altayçeşme;150;264;325;20;41;4
+maltepe;Altayçeşme;maltepe-altaycesme;4;mal-002;Bomaç Sokak Parkı;Altayçeşme;189;201;238;20;17;2
+maltepe;Altayçeşme;maltepe-altaycesme;5;mal-004;Güvercinlik Parkı;Altayçeşme;386;421;468;20;26;5
+maltepe;Altıntepe;maltepe-altintepe;1;mal-065;Altıntepe Cami Bahçesi;Altıntepe;252;350;437;40;46;1
+maltepe;Altıntepe;maltepe-altintepe;2;mal-007;Selahattin Konan Çocuk Parkı;Altıntepe;422;586;689;40;63;2
+maltepe;Altıntepe;maltepe-altintepe;3;kad-041;Kılıç Spor Tesisleri;Bostancı;438;1040;1111;40;31;5
+maltepe;Altıntepe;maltepe-altintepe;4;mal-045;Şehit Anneleri Vakfı Parkı;Küçükyalı Merkez;551;757;825;40;28;3
+maltepe;Altıntepe;maltepe-altintepe;5;mal-006;Değirmenyolu Parkı;Altıntepe;607;818;892;40;34;4
+maltepe;Aydınevler;maltepe-aydinevler;1;mal-011;Seren Sokak Parkı;Aydınevler;345;416;445;16;13;1
+maltepe;Aydınevler;maltepe-aydinevler;2;mal-073;Küçükyalı Mesleki Ve Teknik Anadolu Lisesi;Aydınevler;374;641;681;16;24;4
+maltepe;Aydınevler;maltepe-aydinevler;3;mal-010;Cumhuriyet Parkı;Aydınevler;386;544;574;16;14;2
+maltepe;Aydınevler;maltepe-aydinevler;4;mal-009;Altmışlılar Parkı;Aydınevler;538;590;619;16;13;3
+maltepe;Aydınevler;maltepe-aydinevler;5;mal-176;Kadir Rezan Has İlkokulu;Küçükyalı Merkez;723;1087;1144;16;41;5
+maltepe;Bağlarbaşı;maltepe-baglarbasi;1;mal-086;Tan Sokak Parkı;Bağlarbaşı;153;166;231;62;3;1
+maltepe;Bağlarbaşı;maltepe-baglarbasi;2;mal-012;Gülyolu Parkı;Bağlarbaşı;262;393;463;62;8;4
+maltepe;Bağlarbaşı;maltepe-baglarbasi;3;mal-087;Ümitli Sokak Parkı;Bağlarbaşı;262;230;317;62;25;2
+maltepe;Bağlarbaşı;maltepe-baglarbasi;4;mal-081;E.C.A Elginkan Anadolu Lisesi;Bağlarbaşı;296;403;518;62;54;5
+maltepe;Bağlarbaşı;maltepe-baglarbasi;5;mal-080;Bağlarbaşı İlkokulu;Bağlarbaşı;347;285;394;62;48;3
+maltepe;Başıbüyük;maltepe-basibuyuk;1;mal-101;Şehit İbrahim Cengiz İmam Hatip Ortaokulu;Başıbüyük;41;118;188;28;43;1
+maltepe;Başıbüyük;maltepe-basibuyuk;2;mal-019;Şehit Yaşar Yeniören Parkı;Başıbüyük;216;295;349;28;27;2
+maltepe;Başıbüyük;maltepe-basibuyuk;3;mal-103;Yılmaz Mızrak Ortaokulu;Başıbüyük;410;587;640;28;26;3
+maltepe;Başıbüyük;maltepe-basibuyuk;4;mal-099;Fahri Kasapoğlu Cami Bahçesi;Başıbüyük;440;588;648;28;33;4
+maltepe;Başıbüyük;maltepe-basibuyuk;5;mal-094;Atatürk İlkokulu;Başıbüyük;478;818;866;28;21;5
+maltepe;Büyükbakkalköy;maltepe-buyukbakkalkoy;1;mal-196;Şehit Mustafa Kaymakçı Anadolu İmam Hatip Lisesi;Zümrütevler;2015;2835;3113;249;29;1
+maltepe;Büyükbakkalköy;maltepe-buyukbakkalkoy;2;mal-100;İmamı Rabbani Cami Bahçesi;Başıbüyük;2040;3020;3305;249;36;2
+maltepe;Büyükbakkalköy;maltepe-buyukbakkalkoy;3;mal-102;Tepe İnşaat İlkokulu;Başıbüyük;2171;3117;3370;249;4;3
+maltepe;Büyükbakkalköy;maltepe-buyukbakkalkoy;4;mal-038;İETT Spor Tesisleri Durağı Karşısı Spor Alan;Gülensu;2299;3204;3496;249;43;4
+maltepe;Büyükbakkalköy;maltepe-buyukbakkalkoy;5;mal-190;İBB Barbaros Hayrettin Paşa Ortaokulu;Zümrütevler;2314;3319;3610;249;42;5
+maltepe;Cevizli;maltepe-cevizli;1;mal-023;Şht. Astsubay Başçvş. Parkı;Cevizli;232;326;375;11;38;1
+maltepe;Cevizli;maltepe-cevizli;2;mal-024;Toros Parkı;Cevizli;290;412;462;11;39;2
+maltepe;Cevizli;maltepe-cevizli;3;mal-118;Şehit Alaattin Buluç Parkı;Cevizli;382;442;485;11;32;3
+maltepe;Cevizli;maltepe-cevizli;4;mal-113;Maltepe Kız Anadolu İmam Hatip Lisesi;Cevizli;388;448;515;11;56;4
+maltepe;Cevizli;maltepe-cevizli;5;mal-116;Orhangazi İlkokulu;Cevizli;399;605;665;11;49;5
+maltepe;Esenkent;maltepe-esenkent;1;mal-128;Ertuğrul Gazi Anadolu Lisesi;Esenkent;138;106;176;27;43;1
+maltepe;Esenkent;maltepe-esenkent;2;mal-032;Özgecan Aslan Parkı;Esenkent;201;346;419;27;46;3
+maltepe;Esenkent;maltepe-esenkent;3;mal-125;50 Yıl Besim Kadırgan İlkokulu;Esenkent;311;314;380;27;40;2
+maltepe;Esenkent;maltepe-esenkent;4;mal-130;Esenkent Ulu Cami Bahçesi;Esenkent;351;391;457;27;40;4
+maltepe;Esenkent;maltepe-esenkent;5;mal-041;Boğaziçi Cami Parkı;Gülsuyu;481;687;773;27;60;5
+maltepe;Feyzullah;maltepe-feyzullah;1;mal-033;Gazeteci Erol Dernek Parkı;Feyzullah;312;398;448;19;30;1
+maltepe;Feyzullah;maltepe-feyzullah;2;mal-138;İmdat Vakfı Dumlupınar Ortaokulu;Feyzullah;388;821;873;19;33;3
+maltepe;Feyzullah;maltepe-feyzullah;3;mal-004;Güvercinlik Parkı;Altayçeşme;502;691;737;19;26;2
+maltepe;Feyzullah;maltepe-feyzullah;4;mal-059;Prof. Abdullah Türkoğlu Ortaokulu;Altayçeşme;619;922;973;19;31;4
+maltepe;Feyzullah;maltepe-feyzullah;5;mal-056;Mevlana Cami Bahçesi;Altayçeşme;689;1033;1103;19;51;5
+maltepe;Fındıklı;maltepe-findikli;1;mal-034;Petrol Sokak Parkı;Fındıklı;290;493;628;118;17;1
+maltepe;Fındıklı;maltepe-findikli;2;mal-018;Başıbüyük Yolu Piknik Alanı;Başıbüyük;715;795;962;118;50;2
+maltepe;Fındıklı;maltepe-findikli;3;mal-016;Asude Sokak Parkı;Başıbüyük;1499;2057;2200;118;26;3
+maltepe;Fındıklı;maltepe-findikli;4;mal-103;Yılmaz Mızrak Ortaokulu;Başıbüyük;1557;2295;2439;118;26;4
+maltepe;Fındıklı;maltepe-findikli;5;mal-101;Şehit İbrahim Cengiz İmam Hatip Ortaokulu;Başıbüyük;1818;2448;2609;118;43;5
+maltepe;Girne;maltepe-girne;1;mal-156;Mehmet Salih Bal Mesleki Ve Teknik Anadolu Lisesi;Girne;148;188;204;9;6;2
+maltepe;Girne;maltepe-girne;2;mal-037;Narlıpınar Parkı;Girne;160;171;203;9;24;1
+maltepe;Girne;maltepe-girne;3;mal-036;Muhtarlık Parkı;Girne;223;268;288;9;11;3
+maltepe;Girne;maltepe-girne;4;mal-035;Irmak Sokak Parkı;Girne;278;394;425;9;22;4
+maltepe;Girne;maltepe-girne;5;mal-152;Evliya Çelebi İlkokulu;Girne;280;428;487;9;50;5
+maltepe;Gülensu;maltepe-gulensu;1;mal-159;Gülensu İlkokulu;Gülensu;283;579;697;54;63;1
+maltepe;Gülensu;maltepe-gulensu;2;mal-039;Nurettin Sözen Parkı;Gülensu;286;636;722;54;32;2
+maltepe;Gülensu;maltepe-gulensu;3;mal-038;İETT Spor Tesisleri Durağı Karşısı Spor Alan;Gülensu;339;764;861;54;43;3
+maltepe;Gülensu;maltepe-gulensu;4;mal-189;Hz.Ali Cami Bahçesi;Zümrütevler;532;1147;1236;54;35;4
+maltepe;Gülensu;maltepe-gulensu;5;mal-051;Üçyürek Parkı;Zümrütevler;645;1514;1614;54;46;5
+maltepe;Gülsuyu;maltepe-gulsuyu;1;mal-042;Gülsuyu Parkı;Gülsuyu;329;726;795;15;54;1
+maltepe;Gülsuyu;maltepe-gulsuyu;2;mal-028;2 Temmuz Parkı;Esenkent;373;1674;1757;15;68;5
+maltepe;Gülsuyu;maltepe-gulsuyu;3;mal-160;Kaşgarlı Mahmut Ortaokulu;Gülensu;572;1022;1091;15;53;2
+maltepe;Gülsuyu;maltepe-gulsuyu;4;mal-040;Asım Kara Gülsuyu Spor Tesisi;Gülsuyu;659;1136;1177;15;27;3
+maltepe;Gülsuyu;maltepe-gulsuyu;5;mal-125;50 Yıl Besim Kadırgan İlkokulu;Esenkent;669;1545;1599;15;40;4
+maltepe;Küçükyalı Merkez;maltepe-kucukyali-merkez;1;mal-026;Atatürk Parkı;Çınar;348;376;434;27;31;1
+maltepe;Küçükyalı Merkez;maltepe-kucukyali-merkez;2;mal-044;Kemal Sunal Parkı;Küçükyalı Merkez;365;482;524;27;15;2
+maltepe;Küçükyalı Merkez;maltepe-kucukyali-merkez;3;mal-007;Selahattin Konan Çocuk Parkı;Altıntepe;434;690;780;27;63;5
+maltepe;Küçükyalı Merkez;maltepe-kucukyali-merkez;4;mal-025;Adnan Kahveci Bulvarı;Çınar;482;564;613;27;22;3
+maltepe;Küçükyalı Merkez;maltepe-kucukyali-merkez;5;mal-121;Aslıhan Kahveci Parkı;Çınar;504;631;678;27;19;4
+maltepe;Yalı;maltepe-yali;1;mal-181;Maltepe Hasan Polat Stadyumu;Yalı;135;294;391;27;70;1
+maltepe;Yalı;maltepe-yali;2;mal-179;Ataköseoğlu İlkokulu;Yalı;261;433;505;27;46;2
+maltepe;Yalı;maltepe-yali;3;mal-046;Kamuran Kumkuoğlu Parkı;Yalı;761;1269;1343;27;48;5
+maltepe;Yalı;maltepe-yali;4;mal-014;Pazar Yeri Bağlarbaşı Mah.;Bağlarbaşı;796;1197;1255;27;32;4
+maltepe;Yalı;maltepe-yali;5;mal-012;Gülyolu Parkı;Bağlarbaşı;851;1187;1222;27;8;3
+maltepe;Zümrütevler;maltepe-zumrutevler;1;mal-049;Karaca Parkı;Zümrütevler;346;520;600;31;49;1
+maltepe;Zümrütevler;maltepe-zumrutevler;2;mal-198;Zümrütevler İlkokulu;Zümrütevler;381;545;609;31;32;2
+maltepe;Zümrütevler;maltepe-zumrutevler;3;mal-195;Şehit Er Çağlar Mengü Kız Anadolu İmam Hatip Lisesi;Zümrütevler;423;626;698;31;40;3
+maltepe;Zümrütevler;maltepe-zumrutevler;4;mal-051;Üçyürek Parkı;Zümrütevler;450;1554;1631;31;46;5
+maltepe;Zümrütevler;maltepe-zumrutevler;5;mal-189;Hz.Ali Cami Bahçesi;Zümrütevler;451;850;917;31;35;4
+maltepe;Çınar;maltepe-cinar;1;mal-027;Çınar Camii Karşısı Boş Alan;Çınar;133;196;293;45;52;1
+maltepe;Çınar;maltepe-cinar;2;mal-025;Adnan Kahveci Bulvarı;Çınar;216;361;428;45;22;2
+maltepe;Çınar;maltepe-cinar;3;mal-121;Aslıhan Kahveci Parkı;Çınar;310;497;561;45;19;3
+maltepe;Çınar;maltepe-cinar;4;mal-026;Atatürk Parkı;Çınar;318;644;720;45;31;5
+maltepe;Çınar;maltepe-cinar;5;mal-172;Mutluhan-uzunal-çolakoğlu Ortaokulu;İdealtepe;419;604;705;45;55;4
+maltepe;İdealtepe;maltepe-idealtepe;1;mal-173;Sani Malaz Parkı;İdealtepe;129;161;200;16;24;1
+maltepe;İdealtepe;maltepe-idealtepe;2;mal-170;Kulluk Cami Bahçesi;İdealtepe;293;450;485;16;19;4
+maltepe;İdealtepe;maltepe-idealtepe;3;mal-169;Hasan Şadoğlu Ortaokulu;İdealtepe;304;388;456;16;53;2
+maltepe;İdealtepe;maltepe-idealtepe;4;mal-043;İdealtepe 50. Yıl Korusu;İdealtepe;336;434;465;16;15;3
+maltepe;İdealtepe;maltepe-idealtepe;5;mal-172;Mutluhan-uzunal-çolakoğlu Ortaokulu;İdealtepe;431;554;625;16;55;5

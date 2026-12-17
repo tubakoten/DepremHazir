@@ -80,6 +80,8 @@ export function mockToplanmaAlanlari(mahalle: Mahalle): ToplanmaAlani[] {
       konum,
       konumKaynagi: null,
       mesafeM: Math.round(mesafeMetre(merkez, konum)),
+      yuruyusM: null, // demo: yürüme hesaplanmaz, kuş uçuşu gösterilir
+      yuruyusDk: null,
       kaynak: 'Demo — API modunda belediye listesi gelir',
       demo: true,
     };

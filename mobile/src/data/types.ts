@@ -82,8 +82,15 @@ export type ToplanmaAlani = {
   alanM2Kaynagi: 'belediye' | 'osm' | null;
   konum: Coordinate | null;
   konumKaynagi: 'belediye' | 'osm' | 'elle' | null;
-  /** Mahalle merkezine (ya da kullanıcı konumuna) kuş uçuşu mesafe, metre. Yürüme mesafesi değildir. */
+  /** Mahalle merkezine (ya da kullanıcı konumuna) kuş uçuşu mesafe, metre. */
   mesafeM: number | null;
+  /**
+   * Yaya yolu ağı (OSM) üzerinde kapıdan kapıya yürüme mesafesi, metre. Liste buna göre sıralı.
+   * Ağ yüklü değilse ya da yol bulunamadıysa null (o zaman sıra kuş uçuşu). Ölçüm: data/processed/rota_olcumu.md
+   */
+  yuruyusM: number | null;
+  yuruyusDk: number | null; // ~4,5 km/sa'
+
   kaynak: string;
   demo: boolean;
 };

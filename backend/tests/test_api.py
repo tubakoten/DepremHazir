@@ -167,13 +167,21 @@ def test_alan_adlari_types_ts_ile_ayni(client):
 # --- Toplanma alanları (#8) ---
 
 
+def _sirali(alanlar) -> bool:
+    """Yürüme ağı yüklüyse yürüme mesafesine (yolu olmayanlar sonda), değilse kuş uçuşuna göre artan sıra."""
+    if any(a["yuruyusM"] is not None for a in alanlar):
+        anahtar = [(a["yuruyusM"] is None, a["yuruyusM"] or 0) for a in alanlar]
+    else:
+        anahtar = [a["mesafeM"] for a in alanlar]
+    return anahtar == sorted(anahtar)
+
+
 def test_toplanma_her_pilot_mahallede_en_az_bir(client):
     for ilce in ("kadikoy", "maltepe"):
         for m in client.get(f"/ilceler/{ilce}/mahalleler").json():
             alanlar = client.get(f"/mahalleler/{m['id']}/toplanma-alanlari").json()
             assert 1 <= len(alanlar) <= 3, m["id"]
-            mesafeler = [a["mesafeM"] for a in alanlar]
-            assert mesafeler == sorted(mesafeler)  # en yakından uzağa
+            assert _sirali(alanlar), m["id"]  # en yakından uzağa
             assert all(a["konum"] and a["konumKaynagi"] in ("belediye", "osm", "elle") for a in alanlar)
             assert all(not a["demo"] for a in alanlar)
 
@@ -195,8 +203,7 @@ def test_toplanma_yakin_kullanici_konumu(client):
     merkez = client.get("/ilceler/maltepe/mahalleler").json()[0]["merkez"]
     alanlar = client.post(url, json=merkez).json()
     assert len(alanlar) == 3 and all(a["ilceId"] == "maltepe" for a in alanlar)
-    mesafeler = [a["mesafeM"] for a in alanlar]
-    assert mesafeler == sorted(mesafeler) and mesafeler[-1] <= 5000
+    assert _sirali(alanlar) and all(a["mesafeM"] <= 5000 for a in alanlar)
     assert set(alanlar[0]) == _ts_alanlari("ToplanmaAlani")
     # Mahalle merkezine göre GET ile aynı sıralama (aynı nokta → aynı sonuç)
     m = client.get("/mahalleler/kadikoy-acibadem").json()["merkez"]

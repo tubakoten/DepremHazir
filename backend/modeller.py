@@ -56,7 +56,11 @@ class ToplanmaAlani(BaseModel):
     alanM2Kaynagi: Literal["belediye", "osm"] | None
     konum: Coordinate | None
     konumKaynagi: Literal["belediye", "osm", "elle"] | None
-    mesafeM: int | None = Field(description="Referans noktasına kuş uçuşu mesafe (m); yürüme mesafesi değildir")
+    mesafeM: int | None = Field(description="Referans noktasına kuş uçuşu mesafe (m)")
+    yuruyusM: int | None = Field(
+        None, description="Yaya ağı üzerinde kapıdan kapıya yürüme mesafesi (m). Ağ yoksa / yol yoksa null"
+    )
+    yuruyusDk: int | None = Field(None, description="~4,5 km/sa ile dakika (yukarı yuvarlanmış)")
     kaynak: str
     demo: bool = False
 
@@ -153,7 +157,7 @@ class RotaIstek(BaseModel):
 
 class RotaSonucu(BaseModel):
     alanId: str
-    yuruyusM: int = Field(description="Yaya ağı üzerinde toplam mesafe (m)")
+    yuruyusM: int = Field(description="Kapıdan kapıya yürüme mesafesi (m): konum→ağ + ağ üzerindeki yol + ağ→alan")
     sureDk: int = Field(description="Ortalama 4,5 km/sa yürüyüşle dakika (yukarı yuvarlanmış)")
     cizgi: list[Coordinate] = Field(description="Kullanıcı → yol düğümleri → alan. Harita için çizgi.")
     kullaniciDugumM: int = Field(description="Konumdan yaya ağındaki en yakın düğüme kuş uçuşu mesafe (m)")

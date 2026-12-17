@@ -26,7 +26,7 @@ const SINIFSIZ_RENK = '#9AA5B1';
  * Veri: konumRepo.sinirlar (OSM poligonları, yalnızca pilot ilçeler), riskRepo, toplanmaRepo.
  * Toplanma alanları: API modunda belediye listesi + OSM (#5, #8). Varsayılan: mahalle merkezine en yakın 3 alan.
  * "Konumuma göre": izin yalnızca o an istenir; konum bu ekranın belleğinde kalır, POST ile gider (lib/konum.ts).
- * Sonraki adım: OSMnx yürüme rotası.
+ * Sıralama: API yürüme mesafesine göre sıralar (OSM yaya ağı, #21; ölçüm data/processed/rota_olcumu.md).
  */
 export default function Harita() {
   const app = useApp();
@@ -281,7 +281,8 @@ export default function Harita() {
             : siralama === 'konum'
               ? 'Konumunuz yalnızca en yakın alanları bulmak için kullanılır; cihazda ve sunucuda saklanmaz.'
               : 'Mahalle merkezine en yakın alanlar. Birini hanenizin buluşma noktası olarak seçin.'}{' '}
-          Listedeki mesafeler kuş uçuşudur. Yürüme rotası için "Konumuma göre" modunda bir alanın altındaki düğmeye dokunun.
+          Liste yürüme mesafesine göre sıralı (OpenStreetMap yaya yolları; hesaplanamazsa kuş uçuşu). Rotayı
+          haritada görmek için "Konumuma göre" modunda bir alanın altındaki düğmeye dokunun.
         </AppText>
 
         {siralama === 'konum' && konum.durum === 'aliniyor' && (
@@ -352,7 +353,13 @@ export default function Harita() {
 
         {alanlar.data?.map((a) => {
           const seciliMi = secili?.id === a.id;
-          const mesafe = a.mesafeM !== null ? mesafeYazi(a.mesafeM) : null;
+          // Yürüme mesafesi varsa o (listenin sıralandığı ölçüt), yoksa kuş uçuşu olduğu açıkça yazılır
+          const mesafe =
+            a.yuruyusM !== null
+              ? `Yürüyerek ${mesafeYazi(a.yuruyusM)} · ~${a.yuruyusDk} dk`
+              : a.mesafeM !== null
+                ? `${mesafeYazi(a.mesafeM)} kuş uçuşu`
+                : null;
           // Konuma göre listede alanın mahallesi her zaman yazılır (kullanıcı başka mahallede olabilir)
           const komsu = kullanici || a.mahalleId !== mahalle.id ? `${a.mahalleAd} Mah.` : null;
           return (

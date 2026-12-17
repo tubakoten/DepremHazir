@@ -149,10 +149,11 @@ def toplanma_alanlari(
     limit: int = Query(3, ge=1, le=20),
 ):
     """
-    Mahalle merkezine (ya da lat/lon verilirse verilen noktaya) kuş uçuşu en yakın toplanma alanları.
+    Mahalle merkezine (ya da lat/lon verilirse verilen noktaya) yürüyerek en yakın toplanma alanları
+    (yürüme ağı yoksa kuş uçuşu). Bkz. _en_yakin.
     Kullanıcının kendi konumu için POST /toplanma-alanlari/yakin kullanın (lat/lon burada URL'ye ve erişim kaydına girer).
     Komşu mahalledeki bir alan daha yakınsa o da gelir (mahalleAd ile belirtilir).
-    Yalnızca pilot ilçelerde veri var; diğer mahallelerde [] döner. Yürüme rotası ayrı iş.
+    Yalnızca pilot ilçelerde veri var; diğer mahallelerde [] döner.
     """
     m = _mahalle(mahalleId)
     if (lat is None) != (lon is None):
@@ -168,11 +169,36 @@ def toplanma_alanlari(
 YAKIN_SINIR_M = 5000
 
 
+# Yürüme mesafesi kuş uçuşu en yakın bu kadar aday için hesaplanır. Ölçüm (data/processed/rota_olcumu.md):
+# 39 mahalle merkezinin hepsinde gerçek yürüme birincisi kuş uçuşu ilk 5'in içinde.
+YURUME_ADAY = 5
+
+
 def _en_yakin(ref: Coordinate, limit: int, sinir_m: float | None = None) -> list[ToplanmaAlani]:
+    """
+    En yakın toplanma alanları. Yürüme ağı yüklüyse kuş uçuşu en yakın YURUME_ADAY alan yürüme mesafesine göre
+    sıralanır (yolu bulunamayanlar sona, kendi aralarında kuş uçuşuna göre). Ağ yoksa kuş uçuşu sırası.
+    Neden: 39 mahallenin 7'sinde kuş uçuşu en yakın alan yürüyerek en yakın değil (D-100, Marmaray hattı gibi
+    engeller); bu mahallelerde fark ortalama 131 m, en çok 422 m (rota_olcumu.md).
+    """
     sirali = sorted(((mesafe_m(ref, a.konum), a) for a in DB.toplanma if a.konum), key=lambda x: x[0])
     if sinir_m is not None:
         sirali = [(d, a) for d, a in sirali if d <= sinir_m]
-    return [a.model_copy(update={"mesafeM": round(d)}) for d, a in sirali[:limit]]
+    adaylar = sirali[: max(limit, YURUME_ADAY)]
+    yuru = yuruyus.toplanma_mesafeleri(ref, [a for _, a in adaylar])
+    sonuc = [
+        a.model_copy(
+            update={
+                "mesafeM": round(d),
+                "yuruyusM": yuru.get(a.id),
+                "yuruyusDk": None if yuru.get(a.id) is None else yuruyus.sure_dk(yuru[a.id]),
+            }
+        )
+        for d, a in adaylar
+    ]
+    if yuru:
+        sonuc.sort(key=lambda a: (a.yuruyusM is None, a.yuruyusM or 0, a.mesafeM))
+    return sonuc[:limit]
 
 
 def _halkada(nokta: Coordinate, halka: list[Coordinate]) -> bool:
