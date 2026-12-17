@@ -1,11 +1,13 @@
 """
 DepremHazır İstanbul — Hane ihtiyaç profili çıkarma (Ollama)
 
-İki yöntem:
-    prompt : LLM 14 alanlı profili doğrudan üretir (başlangıç ölçümü, 29 Kasım).
-    hybrid : LLM kişileri listeler + ihtiyaçları işaretler; kişi sayısı ve bebek/çocuk/yaşlı/ara sıra
-             alanlarını kod hesaplar (varsayılan).
-Her iki yöntemin son çıktısı household_profile.schema.json'a uyar.
+Yöntemler:
+    prompt    : LLM 14 alanlı profili doğrudan üretir (başlangıç ölçümü, 29 Kasım).
+    hybrid    : (= hibrit v3, donduruldu, varsayılan) LLM kişileri listeler + ihtiyaçları işaretler; kişi sayısı ve
+                bebek/çocuk/yaşlı/ara sıra alanlarını kod hesaplar.
+    hybrid_v4 : hybrid + pets/floor/special_diet için metne bakan kod kuralları (#25). Prompt ve LLM çağrısı v3 ile
+                AYNI; yalnızca LLM çıktısından sonra çalışır. Yeni ayrılmış setle doğrulanınca varsayılan olacak.
+Hepsinin son çıktısı household_profile.schema.json'a uyar.
 
 Kullanım:
     python extract.py "Eşim, ben ve 2 yaşındaki kızımla 5. katta oturuyoruz"
@@ -32,7 +34,8 @@ from jsonschema import Draft202012Validator
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434")
 DEFAULT_MODEL = "qwen2.5:3b"
 DEFAULT_MODE = "hybrid"
-MODES = ("prompt", "hybrid")
+MODES = ("prompt", "hybrid", "hybrid_v4")
+HYBRID_MODES = ("hybrid", "hybrid_v4")
 
 HERE = Path(__file__).parent
 SCHEMA = json.loads((HERE / "household_profile.schema.json").read_text(encoding="utf-8"))
@@ -455,6 +458,129 @@ def derive_profile(llm: dict, text: str) -> tuple[dict, list[dict], list[str]]:
 
 
 # ---------------------------------------------------------------------------
+# Hibrit v4 (#25): pets / floor / special_diet için metne bakan kurallar
+# v3'ün çıktısını alır, yalnızca bu üç alanı düzeltir. Kurallar "metinde dayanak yoksa değer yazma" yönündedir;
+# tek istisna açık "hayvanımız yok" cümlesi ve açık diyet kelimeleri.
+# ---------------------------------------------------------------------------
+
+# Metinde hayvan geçtiğini gösteren kelimeler (aksansız, fold() sonrası). Tür → pets değeri.
+# Kelime bu köklerden biriyle BAŞLAMALI ("kedimiz", "köpeğimiz" → "kopegimiz"). "kuş" kısa olduğu için yalnızca
+# ekli halleri sayılır: "kusur", "kusma", "kuşak" hayvan değildir.
+PET_STEMS = {
+    "cat": ("kedi",),
+    "dog": ("kopek", "kopeg"),
+    "bird": ("muhabbet", "kanarya", "papagan"),
+    "fish": ("balik", "akvaryum"),
+    "other": ("hamster", "tavsan", "kaplumbaga", "iguana", "kirpi", "sincap"),
+}
+KUS_RE = re.compile(r"kus(u|um|umuz|umuzu|un|umun|a|ta|lar|lari|larimiz|larimizi|larimiz\w*|umuz\w*)?")
+
+
+def pets_in_text(text_f: str) -> set[str]:
+    """fold() edilmiş metinde adı geçen hayvan türleri."""
+    turler = set()
+    for kelime in re.findall(r"[a-z]+", text_f):
+        for tur, kokler in PET_STEMS.items():
+            if kelime.startswith(kokler):
+                turler.add(tur)
+        if KUS_RE.fullmatch(kelime):
+            turler.add("bird")
+    return turler
+# Genel "hayvan yok" cümleleri: "evcil hayvanımız yok", "hayvan beslemiyoruz", "hayvanımız bulunmuyor"
+NO_PET_RE = re.compile(
+    r"hayvan\w*\s+(yok|bulunmuyor|beslemiyor\w*|bakmiyor\w*|sahibi\s+degil\w*)|hayvan\w*\s+(da\s+)?yok"
+)
+
+# Kat bilgisinin metinde geçtiğini gösteren ifadeler: "3. kat", "5. kattayız", "katında", "zemin", "giriş katı",
+# "bodrum", "bahçe katı", "çatı katı", "en üst kat". "2+1" oda sayısıdır, buraya girmez.
+# "kat" ile başlayan her kelime (katta, katda (yazım hatası), katındayız, katlı…) ama "katılmak", "katkı", "katarakt",
+# "katır" hariç.
+FLOOR_HINT_RE = re.compile(
+    r"(?<![a-z])kat(?!k|il|ir|ar)[a-z]*|zemin|giris kat|bodrum|bahce kat|cati kat|yuksek giris"
+)
+
+# Diyetin metinde geçtiğini gösteren ifadeler (aksansız). Pozitif kural: bunlardan biri varsa special_diet = true.
+DIET_STRONG_RE = re.compile(r"colyak|glutensiz|gluten|laktoz|ozel mama|ozel beslen|ozel diyet|sonda ile beslen")
+# Gıda alerjisi: "alerji/alerjik" aynı cümlede bir gıda kelimesiyle. "polen/ilaç/penisilin alerjisi" sayılmaz.
+FOOD_WORDS = (
+    "fistik", "findik", "ceviz", "badem", "yumurta", "sut", "susam", "bugday", "soya", "balik", "kabuklu",
+    "deniz urun", "cilek", "kivi", "domates", "gida", "yiyecek", "besin", "yemek", "mama",
+)
+ALLERGY_RE = re.compile(r"alerj\w*")
+NEGATION_AFTER_RE = re.compile(r"^\W*(\w+\s+){0,2}(yok|degil|olmayan|bulunmuyor)")
+# Diyete dair HERHANGİ bir dayanak (koruma kuralı: LLM true dediyse ve bunların hiçbiri yoksa → null)
+DIET_ANY_RE = re.compile(DIET_STRONG_RE.pattern + r"|alerj|diyet|tuzsuz|sekersiz|vegan|vejetaryen|yiyemi|icemi")
+
+
+def _sentences(text_f: str) -> list[str]:
+    return [s for s in SENTENCE_SPLIT_RE.split(text_f) if s.strip()]
+
+
+def diet_in_text(text_f: str) -> bool:
+    """
+    Hanedeki bir kişinin özel beslenmesi metinde açıkça geçiyor mu? Cümle cümle bakılır; bir hayvanın anlatıldığı
+    cümle sayılmaz ("köpeğimizin özel maması var" kişinin diyeti değildir).
+    """
+    for sent in _sentences(text_f):
+        if pets_in_text(sent):
+            continue
+        if DIET_STRONG_RE.search(sent) or _food_allergy(sent):
+            return True
+    return False
+
+
+def _food_allergy(text_f: str) -> bool:
+    for sent in _sentences(text_f):
+        for m in ALLERGY_RE.finditer(sent):
+            if NEGATION_AFTER_RE.match(sent[m.end():]):
+                continue  # "alerjisi yok"
+            if any(w in sent for w in FOOD_WORDS):
+                return True
+    return False
+
+
+def apply_v4_rules(profile: dict, text: str) -> tuple[dict, list[str]]:
+    """
+    v3 profilini alır, pets/floor/special_diet'i metne göre düzeltir. Dönüş: (yeni profil, notlar).
+    - pets:  tekrarları sil; metinde geçmeyen türü at; metinde hiç hayvan yoksa ve model liste yazdıysa → null;
+             model null bıraktıysa ve metinde açık "hayvan yok" cümlesi varsa (ve hiçbir hayvan adı yoksa) → [].
+    - floor: metinde kat ifadesi yoksa → null (model sayı uydurmasın).
+    - special_diet: bir kişi için açık diyet ifadesi ya da gıda alerjisi varsa → true (hayvanın maması sayılmaz);
+             model true dediyse ama metinde diyete dair hiçbir dayanak yoksa (ör. sadece "mama, biberon") → null.
+             Asla false yazılmaz.
+    """
+    p = dict(profile)
+    notes: list[str] = []
+    t = fold(text)
+
+    # pets
+    gecen = pets_in_text(t)
+    pets = p.get("pets")
+    if pets:
+        temiz = sorted({x for x in pets if x in gecen}, key=pets.index)
+        if temiz != pets:
+            notes.append(f"pets düzeltildi: {pets} -> {temiz or None}")
+        p["pets"] = temiz or None
+    elif pets is None and not gecen and NO_PET_RE.search(t):
+        p["pets"] = []
+        notes.append("pets: metinde 'hayvan yok' -> []")
+
+    # floor
+    if p.get("floor") is not None and not FLOOR_HINT_RE.search(t):
+        notes.append(f"floor: metinde kat ifadesi yok -> null (model {p['floor']} yazmıştı)")
+        p["floor"] = None
+
+    # special_diet
+    if p.get("special_diet") is not True and diet_in_text(t):
+        p["special_diet"] = True
+        notes.append("special_diet: metinde diyet/gıda alerjisi -> true")
+    elif p.get("special_diet") is True and not DIET_ANY_RE.search(t):
+        p["special_diet"] = None
+        notes.append("special_diet: metinde diyete dair dayanak yok -> null")
+    return p, notes
+
+
+# ---------------------------------------------------------------------------
 # Ortak
 # ---------------------------------------------------------------------------
 
@@ -516,7 +642,7 @@ def extract_profile(text: str, model: str = DEFAULT_MODEL, mode: str = DEFAULT_M
     payload = {
         "model": model,
         "messages": build_messages(text, mode),
-        "format": SCHEMA if mode == "prompt" else LLM_SCHEMA,   # Ollama structured output
+        "format": SCHEMA if mode == "prompt" else LLM_SCHEMA,   # Ollama structured output (hybrid_v4 = hybrid ile aynı çağrı)
         "stream": False,
         "keep_alive": "10m",
         "options": {
@@ -549,7 +675,7 @@ def extract_profile(text: str, model: str = DEFAULT_MODEL, mode: str = DEFAULT_M
         result["error"] = f"json_parse_error: {e}"
         return result
 
-    if mode == "hybrid":
+    if mode in HYBRID_MODES:
         err = schema_errors(LLM_VALIDATOR, parsed)
         if err:
             result["error"] = "llm_schema_error: " + err
@@ -557,6 +683,9 @@ def extract_profile(text: str, model: str = DEFAULT_MODEL, mode: str = DEFAULT_M
             return result
         result["llm_output"] = parsed
         profile, clean, notes = derive_profile(parsed, text)
+        if mode == "hybrid_v4":
+            profile, v4_notes = apply_v4_rules(profile, text)
+            notes = notes + v4_notes
         result["clean_members"] = clean
         result["corrections"] = notes
     else:
