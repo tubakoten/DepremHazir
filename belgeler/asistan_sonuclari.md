@@ -22,6 +22,13 @@ Bebeğin özel ihtiyaçları belirtilmiş ancak bebeğe özgü malzemeler yeteri
 **17. soru · Doğru**
 Ağır kitapların alt raflara yerleştirilmesi gerektiği doğru açıklanmış ve sorunun temel amacı karşılanmıştır.
 
+## 3 ve 17. soruların kaynak kontrolü
+
+Sayfa numaraları [projedeki PDF sürümlerine](../data/afad/KAYNAKLAR.md) aittir. Güvenli Yaşam 1 Eğitimi seçilmiş sayfalardan oluştuğu için çevrimiçi tam kitapçığın sayfa sırası farklıdır.
+
+- **3. soru.** Testteki Afet ve Acil Durum Çantası Nasıl Hazırlanmalı? (s. 1) bebeklerin ihtiyaçlarını açıkça kapsar. Asistanın gösterdiği Güvenli Yaşam 1 Eğitimi (s. 11) ise örnekleri genel olarak çocuklar için verir. Yanıt çocukların özel ihtiyaçlarını anmış, bu örneklerin bebeğe uygunluğunu açıklamamıştır. Kısmi puanın gerekçesi bu kapsam farkıdır. Test belirli bir malzeme listesi zorunlu tutmaz.
+- **17. soru.** Güvenli Yaşam 1 Eğitimi (s. 3) ağır ve hafif eşyanın yerleşimini birlikte açıklar. Depreme Karşı Yapısal Olmayan Risklerin Azaltılması (s. 37) ağır kitapların alt raflara konmasını doğrudan destekler. Soru yalnız ağır kitapları sorduğu için hafif eşyalara ilişkin ek bilginin eksikliği ortak kararda puan kaybı sayılmamıştır.
+
 ## Soru bazında kararlar
 
 | No | Soru | İlk form | İkinci form | Nihai | Puan |
