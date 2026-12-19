@@ -1,6 +1,8 @@
 import { useRef, useState } from 'react';
 import {
   ActivityIndicator,
+  Alert,
+  Linking,
   FlatList,
   KeyboardAvoidingView,
   Platform,
@@ -14,6 +16,7 @@ import { Feather } from '@expo/vector-icons';
 import { AppText, Badge, Card } from '@/components';
 import { asistanRepo, isAsistanDemo } from '@/data/repositories';
 import { ORNEK_SORULAR } from '@/data/mock/asistan';
+import { gorunenKaynaklar } from '@/data/asistanKaynaklari';
 import type { AsistanCevap } from '@/data/types';
 import { useApp } from '@/state/AppState';
 import { colors, fonts, radius, spacing } from '@/theme';
@@ -29,11 +32,14 @@ export default function Asistan() {
   const [mesajlar, setMesajlar] = useState<Mesaj[]>([]);
   const [girdi, setGirdi] = useState('');
   const [bekliyor, setBekliyor] = useState(false);
+  const gonderiliyor = useRef(false);
   const listRef = useRef<FlatList<Mesaj>>(null);
 
   const sor = async (soru: string) => {
     const q = soru.trim();
-    if (!q || bekliyor) return;
+    // Aynı render içinde klavye ve düğme art arda tetiklenebilir.
+    if (!q || gonderiliyor.current) return;
+    gonderiliyor.current = true;
     setGirdi('');
     setMesajlar((m) => [...m, { id: `${Date.now()}-k`, rol: 'kullanici', metin: q }]);
     setBekliyor(true);
@@ -41,11 +47,13 @@ export default function Asistan() {
       const c = await asistanRepo.sor(q, household);
       setMesajlar((m) => [...m, { id: `${Date.now()}-a`, rol: 'asistan', metin: c.cevap, kaynaklar: c.kaynaklar }]);
     } catch (e) {
+      setGirdi((draft) => draft || q);
       setMesajlar((m) => [
         ...m,
         { id: `${Date.now()}-h`, rol: 'asistan', metin: e instanceof Error ? e.message : 'Cevap alınamadı.' },
       ]);
     } finally {
+      gonderiliyor.current = false;
       setBekliyor(false);
       setTimeout(() => listRef.current?.scrollToEnd({ animated: true }), 50);
     }
@@ -72,7 +80,7 @@ export default function Asistan() {
             <Card tone="mint" style={{ marginBottom: spacing.lg }}>
               <AppText variant="body">
                 Deprem hazırlığıyla ilgili sorularınızı sorun. Cevaplar AFAD kaynaklarına dayanır ve
-                kaynağı gösterilir. Acil durumda <AppText variant="bodyMedium">112</AppText>'yi arayın.
+                kaynağı gösterilir. Acil durumda <AppText variant="bodyMedium">112</AppText>’yi arayın.
               </AppText>
             </Card>
           }
@@ -100,9 +108,20 @@ export default function Asistan() {
               {!!item.kaynaklar?.length && (
                 <View style={styles.sources}>
                   <Feather name="book-open" size={14} color={colors.primary} />
-                  <AppText variant="caption" color={colors.primary} style={{ marginLeft: 6, flex: 1 }}>
-                    Kaynak: {item.kaynaklar.map((k) => `${k.kurum} — ${k.baslik}`).join(', ')}
-                  </AppText>
+                  <View style={{ marginLeft: 6, flex: 1 }}>
+                    {gorunenKaynaklar(item.kaynaklar).map((k, i) => {
+                      const url = k.url;
+                      const ac = url && /^https:\/\/([a-z0-9-]+\.)*afad\.gov\.tr\//i.test(url)
+                        ? () => Linking.openURL(url).catch(() => Alert.alert('Kaynak açılamadı.'))
+                        : undefined;
+                      return (
+                        <AppText key={k.id ?? i} variant="caption" color={colors.primary}
+                          accessibilityRole={ac ? 'link' : undefined} onPress={ac}>
+                          Kaynak: {k.kurum} — {k.baslik}{k.sayfa ? ', s. ' + k.sayfa : ''}
+                        </AppText>
+                      );
+                    })}
+                  </View>
                 </View>
               )}
             </View>
@@ -113,6 +132,7 @@ export default function Asistan() {
           <TextInput
             value={girdi}
             onChangeText={setGirdi}
+            maxLength={500}
             placeholder="Bir soru yazın…"
             placeholderTextColor={colors.textSubtle}
             style={styles.input}

@@ -15,9 +15,11 @@ from fastapi.middleware.cors import CORSMiddleware
 
 import hane
 import kaynaklar
+import asistan
 import veri
 import yuruyus
 from modeller import (
+    AsistanIstek, AsistanCevap,
     Coordinate,
     HaneCikarimSonucu,
     HaneCikarIstek,
@@ -295,3 +297,13 @@ def kaynaklarda_ara(istek: KaynakAramaIstek):
         return kaynaklar.ara(istek.soru, istek.k)
     except kaynaklar.KaynakHatasi as e:
         raise HTTPException(e.status, detail=e.mesaj) from None
+
+
+@app.post("/asistan/sor", response_model=AsistanCevap, tags=["asistan"])
+def asistan_sor(istek: AsistanIstek):
+    try:
+        return asistan.sor(istek)
+    except kaynaklar.KaynakHatasi as e:
+        raise HTTPException(e.status, detail=e.mesaj) from None
+    except asistan.gemini.ServisHatasi as e:
+        raise HTTPException(e.status, detail="Asistan şu anda yanıt veremiyor. Lütfen tekrar deneyin.") from None

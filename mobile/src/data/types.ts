@@ -173,7 +173,9 @@ export type KaynakAramaSonucu = {
 
 export type AsistanCevap = {
   cevap: string;
-  kaynaklar: { baslik: string; kurum: string }[];
+  kaynaklar: { baslik: string; kurum: string; id?: string; sayfa?: number; url?: string | null }[];
+  kaynaktaVar?: boolean;
+  aramaYontemi?: string;
   demo: boolean;
 };
 
