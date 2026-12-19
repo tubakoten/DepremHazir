@@ -43,6 +43,7 @@ export type MahalleRisk = {
   uavtKodu: string | null;
   /** 0–100, göreli (belgeler/risk_yontemi.md). data/processed/mahalle_risk.csv yoksa null. */
   riskPuani: number | null;
+  aciklama?: string | null;
   riskSinifi: RiskSinifi | null;
   /** İBB ham değerleri, değiştirilmeden. */
   gostergeler: {

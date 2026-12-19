@@ -96,6 +96,7 @@ class IbbKaydi(BaseModel):
 
 
 class MahalleRisk(BaseModel):
+    aciklama: str | None = None
     mahalleId: str
     uavtKodu: str | None
     riskPuani: float | None = Field(description="Yöntem belgelenene kadar null")

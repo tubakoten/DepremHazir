@@ -14,6 +14,7 @@ from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 
 import hane
+import risk_explain
 import kaynaklar
 import asistan
 import veri
@@ -134,7 +135,33 @@ def mahalle_riski(mahalleId: str):
             404,
             detail=f"{m.ad} için İBB 2020 senaryo kaydı UAVT koduyla eşleşmedi; senaryo verisi gösterilemiyor.",
         )
-    return r
+    return r.model_copy(update=mahalle_risk_aciklama(mahalleId))
+
+@app.get("/mahalleler/{mahalleId}/risk/aciklama", tags=["risk"])
+def mahalle_risk_aciklama(mahalleId: str):
+    _mahalle(mahalleId)
+    r = DB.riskler.get(mahalleId)
+    if r is None:
+        raise HTTPException(404, detail="Risk kaydi bulunamadi.")
+
+    puanlar = [
+        kayit.riskPuani
+        for kayit in DB.riskler.values()
+        if kayit.ibbKaydi.ilce == r.ibbKaydi.ilce
+        and kayit.riskPuani is not None
+    ]
+
+    ilce_ortalamasi = (
+        sum(puanlar) / len(puanlar)
+        if puanlar else None
+    )
+
+    aciklama = risk_explain.risk_explain(
+        r.model_dump(mode="json"),
+        ilce_ortalamasi
+    )
+
+    return {"aciklama": aciklama}
 
 
 def mesafe_m(a: Coordinate, b: Coordinate) -> float:
