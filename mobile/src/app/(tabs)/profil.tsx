@@ -120,7 +120,8 @@ export default function Profil() {
           <Badge label={DATA_SOURCE === 'mock' ? 'Sahte veri' : 'API'} tone="white" />
         </View>
         <AppText variant="bodySm" color={colors.textMuted}>
-          Hane profiliniz, mahalleniz ve seçimleriniz yalnızca bu cihazda saklanır; sunucuya gönderilmez.
+          Hane profiliniz, mahalleniz ve seçimleriniz bu cihazda saklanır.
+          {DATA_SOURCE === 'api' && ' Kişisel plan istediğinizde onaylı profil ve mahalle kodu uygulama sunucusunda işlenir. Bu bilgiler Gemini’ye gönderilmez.'}
           Oturumu kapatınca bu cihazdan da silinir.
           Risk ve toplanma alanı bilgileri {DATA_SOURCE === 'mock' ? 'demo amaçlıdır' : 'sunucudan gelir'}.
           DepremHazır İstanbul, Doğuş Üniversitesi COME 491 bitirme projesidir.

@@ -17,6 +17,7 @@ import hane
 import kaynaklar
 import veri
 import yuruyus
+from llm import kisisel_plan
 from modeller import (
     Coordinate,
     HaneCikarimSonucu,
@@ -27,6 +28,8 @@ from modeller import (
     Mahalle,
     MahalleRisk,
     MahalleSiniri,
+    PlanIstek,
+    PlanSonucu,
     Saglik,
     RotaIstek,
     RotaSonucu,
@@ -295,3 +298,17 @@ def kaynaklarda_ara(istek: KaynakAramaIstek):
         return kaynaklar.ara(istek.soru, istek.k)
     except kaynaklar.KaynakHatasi as e:
         raise HTTPException(e.status, detail=e.mesaj) from None
+
+
+@app.post("/plan", response_model=PlanSonucu, tags=["plan"])
+def kisisel_plan_uret(istek: PlanIstek):
+    """Onaylanan profili ve mahalle riskini yalnız sunucuda eşleştirir."""
+    if not istek.onaylandi:
+        raise HTTPException(422, detail="Önce hane profilinizi onaylayın.")
+    m = next((m for m in DB.mahalleler.values() if m.uavtKodu == istek.uavtKodu), None)
+    if not m:
+        raise HTTPException(404, detail="Mahalle bulunamadı.")
+    try:
+        return kisisel_plan.olustur(istek.profil, DB.riskler.get(m.id))
+    except (OSError, ValueError, KeyError):
+        raise HTTPException(503, detail="AFAD kaynakları doğrulanamadı.") from None

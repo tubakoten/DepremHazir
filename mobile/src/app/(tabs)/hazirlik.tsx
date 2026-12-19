@@ -1,7 +1,11 @@
+import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { router } from 'expo-router';
 import { Feather } from '@expo/vector-icons';
 import { AppText, Badge, Card, Screen } from '@/components';
+import { KisiselPlanKartlari } from '@/components/KisiselPlanKartlari';
+import { DATA_SOURCE } from '@/data/config';
+import { Button } from '@/components/Button';
 import type { Adim, AdimId } from '@/lib/plan';
 import { useApp } from '@/state/AppState';
 import { colors, radius, spacing } from '@/theme';
@@ -10,6 +14,10 @@ import { colors, radius, spacing } from '@/theme';
 export default function Hazirlik() {
   const app = useApp();
   const { plan, canta } = app;
+  const [takipAcik, setTakipAcik] = useState(false);
+  const kod = app.mahalle?.uavtKodu;
+  const profil = app.household;
+  const hazir = DATA_SOURCE === 'api' && profil && kod;
 
   const adimaBas = (a: Adim & { tamam: boolean }) => {
     if (a.elle) return app.adimToggle(a.id);
@@ -27,6 +35,9 @@ export default function Hazirlik() {
         <AppText variant="overline" color={colors.primary}>
           Hazırlık planınız
         </AppText>
+        {hazir && (
+          <KisiselPlanKartlari key={kod + JSON.stringify(profil)} kod={kod} profil={profil} />
+        )}
         <AppText variant="h1" style={{ marginTop: 4 }}>
           {plan.tamamSayisi} / {plan.adimlar.length} adım
         </AppText>
@@ -40,7 +51,11 @@ export default function Hazirlik() {
         </AppText>
       </View>
 
-      {plan.adimlar.map((a) => (
+      {hazir && (
+        <Button title={takipAcik ? 'Adım takibini gizle' : 'Adım takibini aç'} variant="secondary"
+          onPress={() => setTakipAcik(!takipAcik)} />
+      )}
+      {(!hazir || takipAcik) && plan.adimlar.map((a) => (
         <Card key={a.id} onPress={() => adimaBas(a)} style={styles.step}>
           <View style={[styles.check, a.tamam && styles.checkOn]}>
             {a.tamam && <Feather name="check" size={18} color={colors.textOnDark} />}
