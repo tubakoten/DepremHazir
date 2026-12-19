@@ -39,7 +39,8 @@ planla düşün hangi mümkün gerekir zorunlu sakın sadece olmadan
 ESLEME = {"bebe": "bebek", "çant": "çanta", "sabit": "sabitle", "büyüklü": "büyüklük",
           "ogren": "öğren", "kapi": "kapı", "canta": "çanta", "ogr": "öğren",
           "alan": "alan", "yiyece": "yiyecek", "sağlamlığ": "sağlamlık", "dayanıklılığ": "dayanıklılık",
-          "gerec": "gereç", "değil": "değil", "buluş": "buluşma", "bulus": "buluşma"}
+          "gerec": "gereç", "değil": "değil", "buluş": "buluşma", "bulus": "buluşma",
+          "çocuğ": "çocuk", "cocug": "çocuk"}
 
 
 SOZLUK = sorted(set(KONULAR).union(ESLEME), key=len, reverse=True)

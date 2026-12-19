@@ -7,21 +7,31 @@ import {
   KeyboardAvoidingView,
   Platform,
   Pressable,
+  ScrollView,
   StyleSheet,
   TextInput,
   View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Feather } from '@expo/vector-icons';
+import { router } from 'expo-router';
 import { AppText, Badge, Card } from '@/components';
 import { asistanRepo, isAsistanDemo } from '@/data/repositories';
-import { ORNEK_SORULAR } from '@/data/mock/asistan';
+import { asistanEylemi, onerilenSorular } from '@/data/asistanOneriler';
 import { gorunenKaynaklar } from '@/data/asistanKaynaklari';
 import type { AsistanCevap } from '@/data/types';
 import { useApp } from '@/state/AppState';
 import { colors, fonts, radius, spacing } from '@/theme';
 
-type Mesaj = { id: string; rol: 'kullanici' | 'asistan'; metin: string; kaynaklar?: AsistanCevap['kaynaklar'] };
+type Mesaj = {
+  id: string;
+  rol: 'kullanici' | 'asistan';
+  metin: string;
+  kaynaklar?: AsistanCevap['kaynaklar'];
+  /** Asistan cevabının yanıtladığı soru ("uygulamada aç" düğmesi için). */
+  soru?: string;
+  hata?: boolean;
+};
 
 /**
  * AI Asistan sekmesi. Mock: anahtar kelimeyle hazır AFAD cevapları.
@@ -45,12 +55,12 @@ export default function Asistan() {
     setBekliyor(true);
     try {
       const c = await asistanRepo.sor(q, household);
-      setMesajlar((m) => [...m, { id: `${Date.now()}-a`, rol: 'asistan', metin: c.cevap, kaynaklar: c.kaynaklar }]);
+      setMesajlar((m) => [...m, { id: `${Date.now()}-a`, rol: 'asistan', metin: c.cevap, kaynaklar: c.kaynaklar, soru: q }]);
     } catch (e) {
       setGirdi((draft) => draft || q);
       setMesajlar((m) => [
         ...m,
-        { id: `${Date.now()}-h`, rol: 'asistan', metin: e instanceof Error ? e.message : 'Cevap alınamadı.' },
+        { id: `${Date.now()}-h`, rol: 'asistan', metin: e instanceof Error ? e.message : 'Cevap alınamadı.', hata: true },
       ]);
     } finally {
       gonderiliyor.current = false;
@@ -58,6 +68,13 @@ export default function Asistan() {
       setTimeout(() => listRef.current?.scrollToEnd({ animated: true }), 50);
     }
   };
+
+  // Hazır sorular giriş kutusunun hemen üstünde, yatay kaydırılır: başparmağa
+  // yakın, her zaman ulaşılabilir ve sohbet alanını kaplamaz. Sorulanlar çıkar.
+  const oneriler = onerilenSorular(
+    household,
+    mesajlar.filter((m) => m.rol === 'kullanici').map((m) => m.metin),
+  );
 
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
@@ -75,6 +92,7 @@ export default function Asistan() {
           ref={listRef}
           data={mesajlar}
           keyExtractor={(m) => m.id}
+          style={{ flex: 1 }}
           contentContainerStyle={styles.list}
           ListHeaderComponent={
             <Card tone="mint" style={{ marginBottom: spacing.lg }}>
@@ -85,22 +103,11 @@ export default function Asistan() {
             </Card>
           }
           ListFooterComponent={
-            <>
-              {bekliyor && <ActivityIndicator color={colors.primary} style={{ marginVertical: spacing.md }} />}
-              {mesajlar.length === 0 && (
-                <View style={styles.chips}>
-                  {ORNEK_SORULAR.map((s) => (
-                    <Pressable key={s} onPress={() => sor(s)} style={styles.chip}>
-                      <AppText variant="bodySm" color={colors.primaryOnSoft}>
-                        {s}
-                      </AppText>
-                    </Pressable>
-                  ))}
-                </View>
-              )}
-            </>
+            bekliyor ? <ActivityIndicator color={colors.primary} style={{ marginVertical: spacing.md }} /> : undefined
           }
-          renderItem={({ item }) => (
+          renderItem={({ item }) => {
+            const eylem = item.rol === 'asistan' && !item.hata && item.soru ? asistanEylemi(item.soru) : null;
+            return (
             <View style={[styles.bubble, item.rol === 'kullanici' ? styles.user : styles.bot]}>
               <AppText variant="body" color={item.rol === 'kullanici' ? colors.textOnDark : colors.text}>
                 {item.metin}
@@ -124,9 +131,41 @@ export default function Asistan() {
                   </View>
                 </View>
               )}
+              {eylem && (
+                <Pressable
+                  onPress={() => router.navigate(eylem.hedef)}
+                  style={styles.action}
+                  accessibilityRole="button"
+                >
+                  <Feather name={eylem.hedef === '/harita' ? 'map' : 'check-square'} size={16} color={colors.primary} />
+                  <AppText variant="bodySm" color={colors.primary} style={{ flex: 1 }}>
+                    {eylem.etiket}
+                  </AppText>
+                  <Feather name="chevron-right" size={16} color={colors.primary} />
+                </Pressable>
+              )}
             </View>
-          )}
+            );
+          }}
         />
+
+        {oneriler.length > 0 && !bekliyor && (
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            keyboardShouldPersistTaps="handled"
+            contentContainerStyle={styles.chips}
+            style={styles.chipsBar}
+          >
+            {oneriler.map((s) => (
+              <Pressable key={s} onPress={() => sor(s)} style={styles.chip}>
+                <AppText variant="bodySm" color={colors.primaryOnSoft}>
+                  {s}
+                </AppText>
+              </Pressable>
+            ))}
+          </ScrollView>
+        )}
 
         <View style={styles.inputRow}>
           <TextInput
@@ -173,9 +212,21 @@ const styles = StyleSheet.create({
     borderBottomLeftRadius: 6,
   },
   sources: { flexDirection: 'row', alignItems: 'center', marginTop: spacing.sm },
-  chips: { gap: spacing.xs },
+  action: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    marginTop: spacing.sm,
+    paddingVertical: 10,
+    paddingHorizontal: 12,
+    borderRadius: radius.md,
+    borderWidth: 1,
+    borderColor: colors.primary,
+  },
+  // Sohbet uzayınca liste bu satırı ezmesin (yazılar alttan kesiliyordu).
+  chipsBar: { flexGrow: 0, flexShrink: 0, backgroundColor: colors.background },
+  chips: { gap: spacing.xs, paddingHorizontal: spacing.screen, paddingVertical: spacing.sm, alignItems: 'center' },
   chip: {
-    alignSelf: 'flex-start',
     backgroundColor: colors.primarySoft,
     borderRadius: radius.pill,
     paddingHorizontal: 14,

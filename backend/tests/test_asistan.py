@@ -170,6 +170,8 @@ def test_kanit_yerelde_alinir(monkeypatch):
     # "buluşma" sözlükte yoktu; soru afet konusu sayılmayıp hiç aranmıyordu.
     ("Buluşma noktasını nasıl seçerim?", "buluşma nokta nasıl seç"),
     ("Ailece nerede buluşacağız?", "aile nerede buluşma"),
+    # "çocuğum" ğ yüzünden "çocuk" ile eşleşmiyordu.
+    ("Çocuğum için çantaya ne eklemeliyim?", "çocuk çanta ne eklemeliyim"),
 ])
 def test_niyet(soru, beklenen):
     assert asistan.konu(soru, None) == beklenen
