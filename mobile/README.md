@@ -64,6 +64,16 @@ JSON alan adları `src/data/types.ts` ile birebir aynı olmalı.
 npx tsc --noEmit
 ```
 
+## Asistan 13
+
+Yerel .env.local içinde EXPO_PUBLIC_DATA_SOURCE=api ve
+EXPO_PUBLIC_API_URL=http://localhost:8000 kullanın. Fiziksel telefonda localhost
+yerine bilgisayarın yerel ağ adresini, Android emülatöründe 10.0.2.2 kullanın.
+Expo'yu yeniden başlatın. Demo için veri kaynağını mock yapın. Anahtar yalnız backend'dedir.
+Kişisel veri içermeyen bir soru sorun. Kaynak adına dokunup belgeyi kontrol edin.
+Ağ kapalıyken uyarı görünmeli, soru düzenlenebilmeli ve yeniden gönderilebilmelidir.
+Mobil klasöründe `node --test tests/asistan.test.cjs` ve `npm run typecheck` çalıştırın.
+
 ## Hazırlık sekmesi (#14)
 
 API modunda mahalle seçip hane bilgilerini onayladıktan sonra Hazırlık → Kişisel planımı oluştur

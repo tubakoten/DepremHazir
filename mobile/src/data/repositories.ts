@@ -135,7 +135,31 @@ const mockAsistan: AsistanRepository = {
 };
 
 const apiAsistan: AsistanRepository = {
-  sor: (soru, profil) => http.post<AsistanCevap>('/asistan/sor', { soru, profil }),
+  async sor(soru, profil) {
+    try {
+      const yanit = await http.post<AsistanCevap>('/asistan/sor', { soru, profil }, 65000);
+      // TypeScript, ağdan gelen JSON verisini çalışma anında doğrulamaz.
+      if (
+        typeof yanit?.cevap !== 'string' || !yanit.cevap.trim() ||
+        yanit.demo !== false || !Array.isArray(yanit.kaynaklar) ||
+        (yanit.kaynaktaVar !== undefined && yanit.kaynaktaVar !== (yanit.kaynaklar.length > 0)) ||
+        !yanit.kaynaklar.every((k) =>
+          k?.kurum === 'AFAD' && typeof k.baslik === 'string' && k.baslik.trim() &&
+          (k.id === undefined || typeof k.id === 'string') &&
+          (k.sayfa === undefined || (Number.isInteger(k.sayfa) && k.sayfa > 0)) &&
+          (k.url == null || typeof k.url === 'string')
+        )
+      ) {
+        throw new ApiError('Geçersiz asistan yanıtı. Lütfen tekrar deneyin.', 502);
+      }
+      return yanit;
+    } catch (error) {
+      if (error instanceof ApiError && !error.status) {
+        throw new ApiError('Asistan internet bağlantısı gerektirir');
+      }
+      throw error;
+    }
+  },
 };
 
 /* ---------------- Dışa aktarım ---------------- */
@@ -150,7 +174,7 @@ const API_HAZIR = {
   risk: true, // GET /mahalleler/{id}/risk                                    (issue #7)
   toplanma: true, // GET /mahalleler/{id}/toplanma-alanlari (#8)
   hane: true, // POST /hane/cikar → llm/extract.py (qwen2.5:3b)      (issue #12)
-  asistan: false, // POST /asistan/sor
+  asistan: true, // POST /asistan/sor
 } as const;
 
 const api = DATA_SOURCE === 'api';

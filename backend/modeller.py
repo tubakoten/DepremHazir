@@ -195,6 +195,28 @@ class Saglik(BaseModel):
     riskVerisiOlanMahalle: int
 
 
+class AsistanIstek(BaseModel):
+    model_config = {"str_strip_whitespace": True, "extra": "forbid"}
+    soru: str = Field(min_length=1, max_length=500)
+    profil: HouseholdProfile | None = None
+
+
+class AsistanKaynak(BaseModel):
+    id: str
+    baslik: str
+    kurum: Literal["AFAD"]
+    sayfa: int = Field(gt=0)
+    url: str | None
+
+
+class AsistanCevap(BaseModel):
+    cevap: str
+    kaynaklar: list[AsistanKaynak]
+    kaynaktaVar: bool
+    demo: Literal[False] = False
+    aramaYontemi: str
+
+
 class PlanProfili(HouseholdProfile):
     model_config = {"extra": "forbid", "strict": True}
     household_size: int | None = Field(ge=1)
