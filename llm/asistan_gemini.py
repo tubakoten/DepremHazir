@@ -87,6 +87,10 @@ def yanitla(veri):
     ve birlikte kullanılan parçaları kapsa. Üst başlıkların alt maddeleri nasıl
     nitelediğini koru. Özellik ve seçim sorularında ilgili ölçütleri birlikte belirt.
     Soruyla ilgisiz yan tavsiyeleri çıkar. İsteğe bağlı bir örneği zorunlu tutma.
+    ek_ihtiyaclar hanede bulunan genel ihtiyaç adlarıdır; sorunun konusunu değiştirmez.
+    Önce soruyu herkes için geçerli haliyle yanıtla. Sonra parçalarda bu ihtiyaçlar
+    için açıkça yazan maddeler varsa bunları ayrı bir cümleyle ekle. Parçalarda
+    yazmıyorsa ek ihtiyaçlardan hiç söz etme.
     Koşul ve olumsuzlukları koru. Metni alıntı olarak yeniden yazma.
     Her kaynak için bolumler listesine yalnız o parçanın cevabı destekleyen
     bölüm numaralarını tam sayı olarak yaz. Birden çok bölüm seçebilirsin.

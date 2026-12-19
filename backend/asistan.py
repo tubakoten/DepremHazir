@@ -67,12 +67,20 @@ def konu(soru, profil):
                         (len(k) >= 3 and kelime.startswith(k))), "")
         if eslesen:
             terimler.append(ESLEME.get(eslesen, eslesen))
-    if profil and "çanta" in terimler:
-        for var, ad in [(profil.has_infant, "bebek"), (profil.has_child, "çocuk"),
-                        (profil.pets, "evcil hayvan")]:
-            if var and ad not in terimler:
-                terimler.append(ad)
     return " ".join(terimler)
+
+
+def profil_ekleri(terimler, profil):
+    """Çanta sorularında hanenin genel ihtiyaç adları (sağlık ayrıntısı yok).
+
+    Bunlar soruya karıştırılmaz: karıştırılınca "çantaya ne koymalıyım?" sorusu
+    "evcil hayvan için çantaya ne koymalıyım?" gibi anlaşılıyor ve genel liste
+    kayboluyordu. Gemini'ye ayrı alan olarak gider.
+    """
+    if not profil or "çanta" not in terimler:
+        return []
+    return [ad for var, ad in [(profil.has_infant, "bebek"), (profil.has_child, "çocuk"),
+                               (profil.pets, "evcil hayvan")] if var and ad not in terimler]
 
 
 def liste_devami(adaylar, konular):
@@ -161,7 +169,8 @@ engelli işitme tekerlekli protez evcil karne iletişim
 
 
 def sor(istek):
-    sorgu = konu(istek.soru, istek.profil)
+    sorgu = konu(istek.soru, None)
+    ekler = profil_ekleri(sorgu.split(), istek.profil)
     yok = dict(cevap=UYARI, kaynaklar=[], kaynaktaVar=False, aramaYontemi="yok")
     # AFAD hazırlık belgelerinden kişisel bina ve gelecek tahmini çıkarılamaz.
     konular = set(sorgu.split())
@@ -181,13 +190,23 @@ def sor(istek):
         adaylar = arama["parcalar"]
         yok["aramaYontemi"] = arama["aramaYontemi"]
     afad = [p for p in adaylar if p["kurum"] == "AFAD" and not p["ekipNotu"]]
+    if ekler and afad:
+        # Genel sorunun parçaları önce gelir; hanenin ihtiyacı için en iyi
+        # yeni parça yalnız son sıranın yerine girer (toplam 4 parça kalır).
+        ek = kaynaklar.ara(sorgu + " " + " ".join(ekler), k=4)["parcalar"]
+        var = {p["id"] for p in afad}
+        yeni = next((p for p in ek if p["kurum"] == "AFAD" and not p["ekipNotu"]
+                     and p["id"] not in var), None)
+        if yeni:
+            afad = afad[:3] + [yeni]
     parcalar = {p["id"]: p for p in liste_devami(afad, konular)}
     if not parcalar:
         return yok
-    veri = {"soru": sorgu, "parcalar": [
+    veri = {"soru": sorgu, "ek_ihtiyaclar": ekler, "parcalar": [
         dict(id=p["id"], belge=p["belge"], sayfa=p["sayfa"], bolumler=bolumler(p["metin"]))
         for p in parcalar.values()]}
-    sonuc = kontrol(gemini.yanitla(veri), parcalar, sorgu)
+    denetim = sorgu + (f" (hane için ayrıca: {', '.join(ekler)})" if ekler else "")
+    sonuc = kontrol(gemini.yanitla(veri), parcalar, denetim)
     if not sonuc:
         return yok
     return dict(cevap=sonuc[0], kaynaklar=sonuc[1], kaynaktaVar=True,

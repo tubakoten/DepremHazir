@@ -33,7 +33,9 @@ def test_gercek_rag(monkeypatch):
     def model(veri):
         assert len(veri["parcalar"]) == 4
         assert "555" not in str(veri) and "sentetik" not in str(veri)
-        assert "bebek" in veri["soru"] and "medication" not in str(veri)
+        # Profil soruya karışmaz, ayrı alan olarak gider (genel liste kaybolmasın).
+        assert veri["ek_ihtiyaclar"] == ["bebek"] and "bebek" not in veri["soru"]
+        assert "medication" not in str(veri)
         return ornek(veri)
     profil = dict.fromkeys(HouseholdProfile.model_fields)
     profil.update(has_infant=True, takes_medication=True)
@@ -275,3 +277,30 @@ def test_konu_yoksa_dis_servise_gitmez(monkeypatch, soru):
     assert yanit.status_code == 200
     assert yanit.json() == dict(cevap=asistan.UYARI, kaynaklar=[], kaynaktaVar=False,
                                 aramaYontemi="yok", demo=False)
+
+
+def test_profil_genel_soruyu_bozmaz(monkeypatch):
+    """Telefonda bulundu: evcil hayvanlı hanede "çantaya ne koymalıyım?" yalnız
+    evcil hayvan için yanıtlanıyordu. Genel parçalar önce gelmeli."""
+    gorulen = {}
+
+    def model(veri):
+        gorulen.update(veri)
+        return ornek(veri)
+    profil = dict.fromkeys(HouseholdProfile.model_fields)
+    profil.update(pets=["cat"])
+    genel = asistan.kaynaklar.ara(asistan.konu("Deprem çantasına ne koymalıyım?", None), k=4)
+    monkeypatch.setattr(gemini, "yanitla", model)
+    monkeypatch.setattr(gemini, "destekli_mi", lambda *a: True)
+    assert sor("Deprem çantasına ne koymalıyım?", profil).json()["kaynaktaVar"]
+    assert gorulen["soru"] == "deprem çanta ne koymalıyım"
+    assert gorulen["ek_ihtiyaclar"] == ["evcil hayvan"]
+    ilk = [p["id"] for p in genel["parcalar"] if p["kurum"] == "AFAD" and not p["ekipNotu"]][:3]
+    assert [p["id"] for p in gorulen["parcalar"]][:3] == ilk
+    assert len(gorulen["parcalar"]) <= 4
+
+
+def test_profilsiz_ek_yok():
+    assert asistan.profil_ekleri(["deprem", "çanta"], None) == []
+    profil = HouseholdProfile(**dict.fromkeys(HouseholdProfile.model_fields))
+    assert asistan.profil_ekleri(["evde", "sabitle"], profil) == []
