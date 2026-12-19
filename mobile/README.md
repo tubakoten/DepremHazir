@@ -73,3 +73,11 @@ Expo'yu yeniden başlatın. Demo için veri kaynağını mock yapın. Anahtar ya
 Kişisel veri içermeyen bir soru sorun. Kaynak adına dokunup belgeyi kontrol edin.
 Ağ kapalıyken uyarı görünmeli, soru düzenlenebilmeli ve yeniden gönderilebilmelidir.
 Mobil klasöründe `node --test tests/asistan.test.cjs` ve `npm run typecheck` çalıştırın.
+
+## Hazırlık sekmesi (#14)
+
+API modunda mahalle seçip hane bilgilerini onayladıktan sonra Hazırlık → Kişisel planımı oluştur
+düğmesine dokunun. Plan telefonun belleğinde tutulur. Hane veya mahalle değişince yeniden oluşturun.
+Sunucuya ulaşılamazsa yeniden deneyebilir, adım takibini ve çanta listesini kullanabilirsiniz.
+Geliştirme ortamında yalnızca sentetik profil kullanın. Bağlantı testi için
+`node --test tests/kisiselPlan.test.cjs` çalıştırın.

@@ -201,3 +201,28 @@ python llm/evaluate_asistan.py --rapor /tmp/asistan-olcum-13 --excel
 gösterir. Tamamlandığında ilk uyumu ve farklı etiketlerin gerekçelerini listeler.
 İkinci komut ayrıca insan kararıyla doldurulmuş nihai.json gerektirir.
 Araç Excel dosyalarını ve ilk kararları değiştirmez.
+
+## Kişisel hazırlık planı (#14)
+
+`POST /plan` için gövdede üç alan zorunludur.
+
+- `profil` onaylı HouseholdProfile nesnesidir. Bilinmeyen alanları null bırakın.
+- `uavtKodu` mahalle listesindeki metin biçimli koddur.
+- `onaylandi` yalnızca kullanıcının onayından sonra true olmalıdır.
+
+İstek onaysızsa 422, mahalle bilinmiyorsa 404, gerekli AFAD kanıtı eksikse 503 döner.
+Risk eşleşmesi yoksa sınıf null kalır. 4 ve 5 sınıflarında ev içi güvenlik önce gösterilir.
+Bu sıralama bir uygulama tercihidir. Bina güvenliği veya hasar tahmini üretmez.
+
+Repo kökündeki Git dışı `.env` dosyasında `GEMINI_API_KEY` ve isteğe bağlı
+`GEMINI_MODEL` (varsayılan gemini-3.1-flash-lite) kullanılır. Anahtarı mobil ortama eklemeyin.
+Genel ihtiyaçların tamamı için yerel BM25 araması yapılır. Gemini aynı AFAD parçalarına
+dayalı iki kısa ifadeden birini seçer. Profil, konum ve kullanıcı metni Gemini'ye gitmez.
+Süreç belleğindeki ortak seçimler bütün haneler için tekrar kullanılır. Sunucu profil saklamaz.
+Model metni veya kaynak üretmez. Seçim yoksa ilgili parçayla eşleşen ilk yerel ifade kullanılır.
+Yanıttaki `yontem` alanı gemini, karma veya yerel olur. İlaç, doz veya tedavi önerilmez.
+Gebelik ve ayrıntısı bilinmeyen ihtiyaçlar genel özel ihtiyaç hazırlığıyla sınırlıdır.
+Kaynak sayfaları projedeki PDF'lerin fiziksel sayfalarıdır.
+
+[Beş sentetik örnek](../belgeler/kisisel_plan_ornekleri.md) aynı genel seçimlerden üretilmiştir.
+Otomatik kontroller için kökten `python -m pytest backend/tests/test_kisisel_plan.py` çalıştırın.

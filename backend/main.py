@@ -18,6 +18,7 @@ import kaynaklar
 import asistan
 import veri
 import yuruyus
+from llm import kisisel_plan
 from modeller import (
     AsistanIstek, AsistanCevap,
     Coordinate,
@@ -29,6 +30,8 @@ from modeller import (
     Mahalle,
     MahalleRisk,
     MahalleSiniri,
+    PlanIstek,
+    PlanSonucu,
     Saglik,
     RotaIstek,
     RotaSonucu,
@@ -307,3 +310,17 @@ def asistan_sor(istek: AsistanIstek):
         raise HTTPException(e.status, detail=e.mesaj) from None
     except asistan.gemini.ServisHatasi as e:
         raise HTTPException(e.status, detail="Asistan şu anda yanıt veremiyor. Lütfen tekrar deneyin.") from None
+
+
+@app.post("/plan", response_model=PlanSonucu, tags=["plan"])
+def kisisel_plan_uret(istek: PlanIstek):
+    """Onaylanan profili ve mahalle riskini yalnız sunucuda eşleştirir."""
+    if not istek.onaylandi:
+        raise HTTPException(422, detail="Önce hane profilinizi onaylayın.")
+    m = next((m for m in DB.mahalleler.values() if m.uavtKodu == istek.uavtKodu), None)
+    if not m:
+        raise HTTPException(404, detail="Mahalle bulunamadı.")
+    try:
+        return kisisel_plan.olustur(istek.profil, DB.riskler.get(m.id))
+    except (OSError, ValueError, KeyError):
+        raise HTTPException(503, detail="AFAD kaynakları doğrulanamadı.") from None

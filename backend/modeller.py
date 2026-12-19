@@ -215,3 +215,34 @@ class AsistanCevap(BaseModel):
     kaynaktaVar: bool
     demo: Literal[False] = False
     aramaYontemi: str
+
+
+class PlanProfili(HouseholdProfile):
+    model_config = {"extra": "forbid", "strict": True}
+    household_size: int | None = Field(ge=1)
+    floor: int | None = Field(ge=-3, le=60)
+
+
+class PlanIstek(BaseModel):
+    model_config = {"extra": "forbid", "strict": True}
+    profil: PlanProfili
+    uavtKodu: str = Field(pattern=r"^[0-9]{1,12}$")
+    onaylandi: bool = Field(description="Hane profilinin kullanıcı tarafından onaylandığı bilgisi")
+
+
+class PlanMaddesi(BaseModel):
+    metin: str
+    kaynakId: str
+    belge: str
+    sayfa: int = Field(ge=1)
+
+
+class PlanBolumu(BaseModel):
+    baslik: str
+    maddeler: list[PlanMaddesi] = Field(min_length=1)
+
+
+class PlanSonucu(BaseModel):
+    bolumler: list[PlanBolumu] = Field(min_length=4, max_length=4)
+    riskSinifi: int | None
+    yontem: Literal["gemini", "karma", "yerel"]
