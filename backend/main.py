@@ -14,6 +14,7 @@ from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 
 import hane
+import risk_explain
 import kaynaklar
 import veri
 import yuruyus
@@ -130,6 +131,14 @@ def mahalle_riski(mahalleId: str):
             detail=f"{m.ad} için İBB 2020 senaryo kaydı UAVT koduyla eşleşmedi; senaryo verisi gösterilemiyor.",
         )
     return r
+
+@app.get("/mahalleler/{mahalleId}/risk/aciklama", tags=["risk"])
+def mahalle_risk_aciklama(mahalleId: str):
+    r = mahalle_riski(mahalleId)
+    aciklama = risk_explain.risk_explain(
+        r.model_dump(mode="json")
+    )
+    return {"aciklama": aciklama}
 
 
 def mesafe_m(a: Coordinate, b: Coordinate) -> float:
