@@ -15,7 +15,7 @@ kiraya belge rapor sağlam risk güvenli mahalle istanbul fay hat büyüklü bek
 olacak geçiyor görebilir en kaç kat hasarlı gir çık koş kapı asansör merdiven
 pencere balkon cam yatak masa alt üst altında yan duvar kolon çök kapan tutun
 kaçış tahliye dışarı sokak araç araba otobüs metro tren in dur deniz açık alan
-toplanma yol ulaş öğren bul git önceden özellik önemli yakın yardım ses duyur
+toplanma buluşma yol ulaş öğren bul git önceden özellik önemli yakın yardım ses duyur
 düdük telefon acil iletişim haber elektrik gaz doğalgaz su vana yangın söndür
 çanta malzeme koy ekle hazırla sakla tut gerekli yiyecek gıda içecek miktar
 pil fener radyo battaniye kıyafet hijyen ilk ilaç bebek çocuk yaşlı evcil hayvan
@@ -39,7 +39,7 @@ planla düşün hangi mümkün gerekir zorunlu sakın sadece olmadan
 ESLEME = {"bebe": "bebek", "çant": "çanta", "sabit": "sabitle", "büyüklü": "büyüklük",
           "ogren": "öğren", "kapi": "kapı", "canta": "çanta", "ogr": "öğren",
           "alan": "alan", "yiyece": "yiyecek", "sağlamlığ": "sağlamlık", "dayanıklılığ": "dayanıklılık",
-          "gerec": "gereç", "değil": "değil"}
+          "gerec": "gereç", "değil": "değil", "buluş": "buluşma", "bulus": "buluşma"}
 
 
 SOZLUK = sorted(set(KONULAR).union(ESLEME), key=len, reverse=True)
@@ -150,7 +150,7 @@ def kontrol(sonuc, parcalar, sorgu):
 # model eksik sorunun konusunu AFAD parçalarından tahmin etmemeli.
 AFET_KONULARI = frozenset("""
 deprem afet sarsıntı artçı enkaz sel yangın tsunami tatbikat tahliye kaçış
-hazırlık çanta toplanma acil yardım kurtarma sıkış çök kapan tutun
+hazırlık çanta toplanma buluşma acil yardım kurtarma sıkış çök kapan tutun
 bina apartman hasarlı hasar dayanıklılık sağlamlık fay zemin kolon yönetmelik
 asansör merdiven metro otobüs tren araç balkon kapı pencere yatak
 mobilya sabitle sabitlen dolap televizyon raf eşya kitap sprey

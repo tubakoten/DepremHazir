@@ -165,6 +165,9 @@ def test_kanit_yerelde_alinir(monkeypatch):
     ("Evde neleri sabitlemeliyim?", "evde neler sabitle"),
     ("Çantaya neler koymalıyım?", "çanta neler koymalıyım"),
     ("Depremde neyi yapmalıyım?", "deprem neyi yapmalıyım"),
+    # "buluşma" sözlükte yoktu; soru afet konusu sayılmayıp hiç aranmıyordu.
+    ("Buluşma noktasını nasıl seçerim?", "buluşma nokta nasıl seç"),
+    ("Ailece nerede buluşacağız?", "aile nerede buluşma"),
 ])
 def test_niyet(soru, beklenen):
     assert asistan.konu(soru, None) == beklenen
