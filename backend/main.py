@@ -130,11 +130,14 @@ def mahalle_riski(mahalleId: str):
             404,
             detail=f"{m.ad} için İBB 2020 senaryo kaydı UAVT koduyla eşleşmedi; senaryo verisi gösterilemiyor.",
         )
-    return r
+    return r.model_copy(update=mahalle_risk_aciklama(mahalleId))
 
 @app.get("/mahalleler/{mahalleId}/risk/aciklama", tags=["risk"])
 def mahalle_risk_aciklama(mahalleId: str):
-    r = mahalle_riski(mahalleId)
+    _mahalle(mahalleId)
+    r = DB.riskler.get(mahalleId)
+    if r is None:
+        raise HTTPException(404, detail="Risk kaydi bulunamadi.")
 
     puanlar = [
         kayit.riskPuani

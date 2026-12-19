@@ -96,7 +96,13 @@ export function RiskCard({ mahalleAdi, risk, loading, error }: Props) {
         </AppText>
       )}
 
-      <View style={styles.grid}>
+      {risk.aciklama ? (
+          <AppText variant="bodySm" color={colors.textMuted} style={{ marginTop: spacing.sm }}>
+            {risk.aciklama}
+          </AppText>
+        ) : null}
+
+        <View style={styles.grid}>
         <Stat label="Ağır / çok ağır hasarlı bina" value={sayiYazi(agirToplam)} />
         <Stat label="Geçici barınma ihtiyacı" value={`${sayiYazi(g.geciciBarinma)} hane`} />
         <Stat label="Hastanede tedavi" value={sayiYazi(g.hastanedeTedavi)} />

@@ -106,7 +106,7 @@ def _generate_cached(
             "Content-Type": "application/json"
         },
         json=payload,
-        timeout=10
+        timeout=60
     )
 
     response.raise_for_status()
@@ -137,7 +137,7 @@ def risk_explain(
 
         model = os.environ.get(
             "GEMINI_MODEL",
-            "gemini-2.5-flash"
+            "gemini-flash-lite-latest"
         )
 
         data = {
