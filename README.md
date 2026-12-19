@@ -70,3 +70,9 @@ Ana ölçütler: **dolu alan doğruluğu** (beklenen değeri olan alanlardan ka�
 - Rabia Güler
 - İrem Ceran
 - Begüm Karakoç
+## AI Asistan (#13)
+
+[Backend kurulumu ve 30 soruluk değerlendirme](backend/README.md#asistan-13) · [Mobil bağlantı](mobile/README.md#asistan-13)
+
+Asistan, dört AFAD parçasından yanıt üretir ve kullanılan belge ile sayfayı gösterir.
+Gemini anahtarı yalnız sunucuda tutulur. Gerçek kişisel bilgileri soruya yazmayın.

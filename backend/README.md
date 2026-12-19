@@ -119,7 +119,85 @@ Kimlikler (`id`) Türkçe karakterleri sadeleştirilmiş adlardır: `kadikoy`, `
 4. Telefon ve bilgisayar aynı Wi-Fi'da olmalı. Telefonun tarayıcısında
    `http://192.168.1.34:8000/` açılıyorsa bağlantı tamamdır.
 
-API modunda konum, risk, hane çıkarma ve toplanma alanları sunucudan gelir. Asistan ucu (#13) henüz
-yazılmadı; sahte veride kalır (`mobile/src/data/repositories.ts` → `API_HAZIR`). Asistan `kaynaklar.ara()`'yı
-backend içinden çağırmalı; `/kaynaklar/ara` ucu deneme ve kişisel plan için.
+API modunda asistan, konum, risk, hane ve toplanma alanları sunucudan gelir.
 Hane çıkarma hata verirse mobilde "Formla doldur" seçeneği çıkar (yapay zekâsız aynı form).
+
+## Asistan 13
+
+Proje kökünde Python 3.12 ortamıyla çalışın. Mevcut .env dosyanızı koruyun.
+Yoksa .env.example dosyasını .env adıyla kopyalayın. GEMINI_API_KEY değerini
+yalnız yerelde doldurun. GEMINI_MODEL için hesabınızda erişilebilir,
+yapılandırılmış JSON destekli bir üretim modeli seçin. Varsayılan gemini-3.6-flash.
+Anahtarı mobil ayarlara veya Git'e eklemeyin.
+
+```sh
+python -m pip install -r backend/requirements-dev.txt -r rag/requirements.txt
+python -m pytest backend/tests rag/tests -q
+python -m uvicorn main:app --app-dir backend --host 127.0.0.1 --port 8000
+```
+
+Arama için RAG_BACKEND=bm25 yerel çalışır. Gemini ile cevap üretimi yine anahtar
+ve internet ister. Varsayılan embedding araması için model erişimini kontrol edip
+önceden `python rag/search.py --indeks` çalıştırın. İndeks yoksa BM25 devreye girer.
+Fiziksel cihazda yalnız güvenilir yerel ağda sunucuyu 0.0.0.0 adresinde dinletin.
+
+`POST /asistan/sor` örnek gövdesi `{"soru":"Deprem sırasında asansöre binebilir miyim?", "profil":null}`.
+Soru 1–500 karakterdir. Profil varsa HouseholdProfile biçimindedir.
+Yanıtta cevap, kaynaklar (id, baslik, kurum, sayfa, url), kaynaktaVar, demo ve
+aramaYontemi bulunur. Yetersiz kanıt boş kaynak listesi ve sabit uyarı döndürür.
+422 geçersiz girdi, 502 doğrulanamayan çıktı, 503 yapılandırma veya servis sorunu,
+504 zaman aşımıdır.
+
+Sunucu ham soruyu ve profili Google'a iletmez. Sabit sözlükten seçilen terimler
+ve çanta sorularında genel bebek, çocuk veya evcil hayvan konuları kullanılır.
+Sözlük, belirsizlik ifadelerini ve tanınan fiillerin soru, gereklilik ve
+olumsuzluk eklerini korur. Tanınmayan ifadeler hâlâ anlam kaybına yol açabilir.
+Kişisel bilgi girmeyin. Liste sorularında ilk üç parçadan biri yarım kalmışsa
+ve bir sonraki AFAD parçası aynı PDF sayfasında metinsel olarak örtüşüyorsa
+bu parça dördüncü sırayı alabilir. Arama motoru ve ortak indeks değişmez.
+Ekip notunun yerine sıradaki AFAD parçası alınır. Model, her parçada numaralandırılmış bölümlerden seçim yapar.
+Sunucu kimliği, belgeyi, sayfayı ve seçilen bölüm numaralarını denetler.
+Alıntılar özgün AFAD metninden alınır. Geçersiz seçimler 502 döndürür. İlk çağrıda model kaynağın başlık ve koşullarını belirler. İkinci çağrı
+kanıt desteğini denetler. Denetimde bir sorun listelenmesi veya destek
+onayının verilmemesi durumunda kullanıcıya bilgi yokluğu uyarısı gösterilir. Aynı model iki aşamada
+da yanılabilir. Bu kontroller insan değerlendirmesinin yerini tutmaz.
+
+### Ölçüm
+
+```sh
+python llm/evaluate_asistan.py
+python llm/evaluate_asistan.py --canli /tmp/asistan-olcum-13
+python llm/evaluate_asistan.py --rapor /tmp/asistan-olcum-13
+```
+
+İlk komut yalnız seti kontrol eder. İkinci komut yeni bir dizin ister, API kotası
+kullanır ve aynı servis fonksiyonunu profilsiz çağırır. Kural gereği yerelde
+reddedilen sorular Gemini'ye gitmez. Model, kaynak özeti ve her yanıttaki arama
+yöntemi kaydedilir. Kesilen koşu eksik bırakılır, hatayı giderip yeni dizinle
+tekrarlayın. Sabit arama yöntemi kullanın. Beklenen yanıtlar modele gönderilmez.
+
+[Ölçütlere](../belgeler/asistan_puanlama.md) göre 1–30 JSON yanıtlarını ve
+orijinal çalışma kitabını iki kişiye ayrı ayrı verin. Her biri yalnız kendi boş
+bir.json veya iki.json kopyasını doldursun. Etiketler Doğru, Kısmen doğru,
+Yanlış, Uydurma. Her karara gerekçe ekleyin. İlk dosyaları koruyun. Uyuşmazlıkları
+kaynak üzerinden inceleyin, gerekirse üçüncü kişi karar versin. nihai.json
+içinde her kararın gerekçesini ve değişiklik nedenini belirtin. Son komut üç
+tam dosya olmadan puan vermez. Sayısal ölçek ekip onayına tabidir.
+
+### Bağımsız Excel formları
+
+İlk iki JSON dosyası yerine aynı koşunun Degerlendirici-1.xlsx ve
+Degerlendirici-2.xlsx dosyalarını kullanabilirsiniz. İki kişi ayrı kopyalarda
+Kararlar sayfasının G ve H sütunlarına etiket ve gerekçe girer. Dosyaları
+birbirleriyle paylaşmadan değerlendirme sorumlusuna teslim ederler.
+Yanıt JSON dosyalarıyla aynı dizinde orijinal adlarıyla saklayın.
+
+```sh
+python llm/evaluate_asistan.py --karsilastir /tmp/asistan-olcum-13
+python llm/evaluate_asistan.py --rapor /tmp/asistan-olcum-13 --excel
+```
+
+İlk komut iki form tamamlanana kadar yalnız ilerlemeyi ve eksik soru numaralarını
+gösterir. Tamamlandığında ilk uyumu ve farklı etiketlerin gerekçelerini listeler.
+İkinci komut ayrıca insan kararıyla doldurulmuş nihai.json gerektirir.
+Araç Excel dosyalarını ve ilk kararları değiştirmez.
