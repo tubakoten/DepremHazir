@@ -161,6 +161,10 @@ def test_kanit_yerelde_alinir(monkeypatch):
     ("Bina dayanıklılığından şüphe duyuyorum", "bina dayanıklılık şüphe"),
     ("Bina sağlam mı?", "bina sağlam mı"),
     ("Sentetik 555-1234 örnek@example.org ne yapmalıyım?", "ne yapmalıyım"),
+    # Telefonda gerçek kullanıcı sorusu: "neleri" atılınca Gemini'ye yalnız "evde sabitle" gidiyordu.
+    ("Evde neleri sabitlemeliyim?", "evde neler sabitle"),
+    ("Çantaya neler koymalıyım?", "çanta neler koymalıyım"),
+    ("Depremde neyi yapmalıyım?", "deprem neyi yapmalıyım"),
 ])
 def test_niyet(soru, beklenen):
     assert asistan.konu(soru, None) == beklenen

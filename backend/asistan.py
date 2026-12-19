@@ -21,7 +21,7 @@ düdük telefon acil iletişim haber elektrik gaz doğalgaz su vana yangın sön
 pil fener radyo battaniye kıyafet hijyen ilk ilaç bebek çocuk yaşlı evcil hayvan
 karne özel ihtiyaç erişilebilir engelli işitme cihaz görme tekerlekli sandalye
 not kişi eşya mobilya dolap televizyon kitap raf ağır sabitle nokta böcek sprey
-ne nasıl neden nerede nereye nerden nereden hangi neyle zaman yap
+ne neler neyi nasıl neden nerede nereye nerden nereden hangi neyle zaman yap
 bin kullan kal bırak korun doğru yanlış öner yasak gerekir gerekli mi mı mu mü
 çıkış park köprü tünel araç sür durdur duvar baca soba çatı mutfak banyo
 depola stok kaçın sabitlen gaz kes vanayı kapat sıkış kurtarma yıkıl hasar
