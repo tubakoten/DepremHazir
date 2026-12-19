@@ -135,9 +135,24 @@ def mahalle_riski(mahalleId: str):
 @app.get("/mahalleler/{mahalleId}/risk/aciklama", tags=["risk"])
 def mahalle_risk_aciklama(mahalleId: str):
     r = mahalle_riski(mahalleId)
-    aciklama = risk_explain.risk_explain(
-        r.model_dump(mode="json")
+
+    puanlar = [
+        kayit.riskPuani
+        for kayit in DB.riskler.values()
+        if kayit.ibbKaydi.ilce == r.ibbKaydi.ilce
+        and kayit.riskPuani is not None
+    ]
+
+    ilce_ortalamasi = (
+        sum(puanlar) / len(puanlar)
+        if puanlar else None
     )
+
+    aciklama = risk_explain.risk_explain(
+        r.model_dump(mode="json"),
+        ilce_ortalamasi
+    )
+
     return {"aciklama": aciklama}
 
 
