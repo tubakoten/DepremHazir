@@ -127,7 +127,8 @@ Hane çıkarma hata verirse mobilde "Formla doldur" seçeneği çıkar (yapay ze
 Proje kökünde Python 3.12 ortamıyla çalışın. Mevcut .env dosyanızı koruyun.
 Yoksa .env.example dosyasını .env adıyla kopyalayın. GEMINI_API_KEY değerini
 yalnız yerelde doldurun. GEMINI_MODEL için hesabınızda erişilebilir,
-yapılandırılmış JSON destekli bir üretim modeli seçin. Varsayılan gemini-3.6-flash.
+yapılandırılmış JSON destekli bir üretim modeli seçin. Önerilen: `GEMINI_MODEL=gemini-3.1-flash-lite`
+(boş bırakılırsa kullanılan gemini-3.6-flash yavaş kalıp 504 hatasına yol açabiliyor).
 Anahtarı mobil ayarlara veya Git'e eklemeyin.
 
 ```sh

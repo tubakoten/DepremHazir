@@ -12,7 +12,7 @@ mahalle risk haritası, haneye özel AFAD temelli hazırlık planı, toplanma al
 |---|---|
 | Mobil | React Native / Expo |
 | Backend | Python / FastAPI |
-| Veritabanı | PostgreSQL / PostGIS |
+| Veri | CSV / GeoJSON, açılışta belleğe okunur (PostgreSQL / PostGIS geçişi COME 492'de planlı) |
 | Veri işleme | pandas, GeoPandas, OSMnx |
 | Hane profili çıkarma | Açık kaynak LLM, Ollama (qwen2.5:3b) |
 | Kişisel plan + soru-cevap | Gemini, AFAD kaynaklarıyla RAG |
@@ -30,6 +30,97 @@ data/scripts/ Veri işleme: merge_ibb_tuik.py (İBB+TÜİK birleştirme), risk_s
 data/processed/ Scriptlerin çıktıları (backend bunları okur)
 belgeler/     Yöntem belgeleri (risk_yontemi.md)
 ```
+
+## Çalıştırma (demo kurulumu)
+
+Uygulama üç parçadan oluşur: **backend** (FastAPI), **Ollama** (hane profili için yerel LLM) ve **mobil uygulama** (Expo Go).
+Hepsi aynı bilgisayarda çalışır; telefon bu bilgisayara aynı ağ üzerinden bağlanır.
+
+Gereken: Python 3.12, Node.js (LTS), [Ollama](https://ollama.com), telefonda Expo Go, Gemini API anahtarı ([Google AI Studio](https://aistudio.google.com)).
+
+### 1. Ortam ve anahtar (bir kez)
+
+Repo kökünde:
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate              # Windows: .venv\Scripts\activate
+pip install -r backend/requirements.txt -r rag/requirements.txt
+cp .env.example .env
+```
+
+`.env` içinde `GEMINI_API_KEY` değerini doldurun ve modeli yazın:
+
+```
+GEMINI_MODEL=gemini-3.1-flash-lite
+```
+
+Model boş kalırsa daha yavaş bir varsayılan model kullanılır ve asistan zaman aşımına düşebilir.
+`.env` Git'e girmez; anahtarı hiçbir dosyaya, mesaja veya commit'e yazmayın.
+
+Ollama modeli (bir kez):
+
+```bash
+ollama pull qwen2.5:3b
+```
+
+### 2. Backend
+
+Ollama uygulaması açıkken, repo kökünde:
+
+```bash
+source .venv/bin/activate
+python -m uvicorn main:app --app-dir backend --host 0.0.0.0 --port 8000
+```
+
+`--host 0.0.0.0` telefonun bağlanabilmesi için gereklidir. Açılışta terminalde
+`Veri yüklendi: ...` ve `Ollama hazır: qwen2.5:3b ...` satırları görünmelidir.
+Belgeler ve deneme ekranı: http://localhost:8000/docs
+
+### 3. Mobil uygulama
+
+Bilgisayarın IP adresini bulun (Mac: `ipconfig getifaddr en0`). `mobile/.env` dosyasını
+`mobile/.env.example`'dan kopyalayıp şunları yazın:
+
+```
+EXPO_PUBLIC_DATA_SOURCE=api
+EXPO_PUBLIC_API_URL=http://<bilgisayarın-ip-adresi>:8000
+```
+
+```bash
+cd mobile
+npm install
+npx expo start -c
+```
+
+Telefonda Expo Go ile QR kodu okutun. Telefon ve bilgisayar aynı ağda olmalıdır.
+Telefonun tarayıcısında `http://<bilgisayarın-ip-adresi>:8000/` açılıyorsa bağlantı tamamdır.
+
+### İnternet gereksinimi
+
+| Özellik | İnternet |
+|---|---|
+| Risk puanı, toplanma alanları, yürüyüş rotası | Gerekmez (veri bilgisayarda) |
+| Harita altlığı (sokaklar) | Gerekir |
+| Hane profili çıkarma | Gerekmez (Ollama yerel) |
+| Asistan, kişisel plan, risk açıklaması | Gerekir (Gemini) |
+
+Gemini'ye ulaşılamazsa risk kartı açıklamasız gösterilir (en fazla 8 sn beklenir).
+
+### Sunum günü için not
+
+Okul ağında cihazlar birbirini göremeyebilir. Telefonun kişisel erişim noktasını (hotspot) açıp
+bilgisayarı ona bağlayın; IP adresi değişeceği için `mobile/.env`'yi güncelleyip `npx expo start -c` ile yeniden başlatın.
+
+### Testler
+
+```bash
+pip install -r backend/requirements-dev.txt
+python -m pytest backend/tests rag/tests -q
+cd mobile && npm run typecheck && node --test tests/*.test.cjs
+```
+
+Ayrıntılar: [backend/README.md](backend/README.md) · [mobile/README.md](mobile/README.md)
 
 ## LLM testi (llm/)
 
@@ -70,6 +161,7 @@ Ana ölçütler: **dolu alan doğruluğu** (beklenen değeri olan alanlardan ka�
 - Rabia Güler
 - İrem Ceran
 - Begüm Karakoç
+
 ## AI Asistan (#13)
 
 [Backend kurulumu ve 30 soruluk değerlendirme](backend/README.md#asistan-13) · [Mobil bağlantı](mobile/README.md#asistan-13)

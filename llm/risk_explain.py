@@ -14,6 +14,10 @@ GEMINI_URL = (
     "https://generativelanguage.googleapis.com/v1beta"
 )
 
+# Risk kartı bu cevabı bekler. Gemini yavaşsa kart açıklamasız gösterilir
+# (risk_explain None döner); kullanıcıyı 8 saniyeden fazla bekletmeyiz.
+ZAMAN_ASIMI_S = 8
+
 UYARI = (
     "Bu bilgi İBB 2020 deprem senaryosuna (gece) "
     "dayanır, deprem tahmini değildir."
@@ -106,7 +110,7 @@ def _generate_cached(
             "Content-Type": "application/json"
         },
         json=payload,
-        timeout=60
+        timeout=ZAMAN_ASIMI_S
     )
 
     response.raise_for_status()
