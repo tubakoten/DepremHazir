@@ -2,7 +2,7 @@
 
 İlk sürüm: veritabanı yok. `data/raw/` içindeki İBB ve TÜİK CSV'leri açılışta belleğe okunur
 (PostGIS'e geçince `veri.py` değişecek, uçlar aynı kalacak). Hane profili çıkarma `llm/extract.py`'yi
-(hibrit v3), AFAD kaynaklarında arama `rag/search.py`'yi olduğu gibi çağırır.
+(hibrit v4; v3 için DEPREMHAZIR_HANE_YONTEM=hybrid), AFAD kaynaklarında arama `rag/search.py`'yi olduğu gibi çağırır.
 
 ## Çalıştırma
 

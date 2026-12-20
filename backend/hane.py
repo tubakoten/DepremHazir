@@ -26,9 +26,9 @@ import extract  # noqa: E402  (llm/extract.py)
 log = logging.getLogger("uvicorn.error")
 
 MODEL = os.environ.get("DEPREMHAZIR_MODEL", extract.DEFAULT_MODEL)
-# hybrid = v3 (ölçülmüş, varsayılan). hybrid_v4 = v3 + pets/floor/special_diet kuralları (#25); yeni ayrılmış setle
-# doğrulanınca varsayılan olacak. Denemek için .env: DEPREMHAZIR_HANE_YONTEM=hybrid_v4
-YONTEM = os.environ.get("DEPREMHAZIR_HANE_YONTEM", "hybrid")
+# hybrid_v4 (varsayılan) = v3 + pets/floor/special_diet kuralları (#25); ikinci ayrılmış sette doğrulandı
+# (%70,7 dolu alan, belgeler/hane_profili_sonuclari.md). v3'e dönmek için .env: DEPREMHAZIR_HANE_YONTEM=hybrid
+YONTEM = os.environ.get("DEPREMHAZIR_HANE_YONTEM", "hybrid_v4")
 if YONTEM not in extract.HYBRID_MODES:
     raise ValueError(f"DEPREMHAZIR_HANE_YONTEM {extract.HYBRID_MODES} içinden biri olmalı: {YONTEM}")
 ZAMAN_ASIMI_SN = int(os.environ.get("DEPREMHAZIR_LLM_TIMEOUT", "20"))
