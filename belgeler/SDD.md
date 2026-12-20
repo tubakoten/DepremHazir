@@ -6,7 +6,7 @@
 **Grup:** 37  
 **Danışman:** Elif Erçelik  
 **Ekip:** Tuba Köten, Fatma Işıl Belek, Rabia Güler, İrem Ceran, Begüm Karakoç  
-**Belge sürümü:** 0.2 — Güncellenmiş, ekip incelemesine açık taslak  
+**Belge sürümü:** 0.2 — Ekip incelemesine açık tasarım belgesi  
 **Tarih:** 20 Aralık 2026  
 **İlgili görev:** Issue #27 — SDD
 
@@ -14,18 +14,11 @@
 
 DepremHazır İstanbul, İstanbul'da yaşayan hanelerin deprem öncesi hazırlıklarını planlamalarına yardımcı olan bir mobil uygulama prototipidir. Sistem mahalleye ilişkin göreli deprem senaryosu göstergelerini sunar, toplanma alanlarını ve mevcutsa yaya rotalarını gösterir, hane ihtiyaçlarını yapılandırılmış bir profile dönüştürür ve hazırlık adımlarını takip eder. API modunda AFAD kaynaklı soru-cevap, kaynaklı kişisel plan ve göreli risk açıklaması da sunulur; canlı hizmetler ilgili yapılandırma ve bağlantıya bağlıdır.
 
-Bu belge Issue #27 kapsamındaki tasarımı, 20.12.2026 tarihinde paylaşılan `DepremHazir-main (1).zip` arşivinin Git revizyonu `d8947f0112cf82c9afff291913478cfc35e763df` ve kayıtlı proje ölçümlerine göre günceller. Önceki v0.1, 19.12.2026 tarihli incelemeyi yansıtır. Üniversitenin paylaşılan `Project Evaluation Rules.docx` belgesindeki Software Design ve Database Design beklentileri doğrultusunda geliştirme yaklaşımı, kullanım durumu, uygulama öncesi ve sonrası sınıf modelleri ile anahtarları gösteren mantıksal ERD eklenmiştir. SDD için ayrı zorunlu şablon/dil/tarih bilgisi belgelerde bulunmamıştır; 2021 tez yazım kılavuzu nihai rapor için İngilizce ister. Nihai RAD ve gerçek tarihsel uygulama öncesi UML dosyaları bu arşivde bulunmadığından kavramsal model ekip teyidine açıktır. Gerçek uygulama ekranları henüz paylaşılmamıştır.
+Bu belge Issue #27 kapsamındaki sistem mimarisini, alt sistem tasarımını, veri modelini, API sözleşmelerini, yapay zekâ bileşenlerini, risk ve rota yöntemlerini, kullanıcı arayüzünü ve doğrulama stratejisini tanımlar. Tasarım, 20.12.2026 tarihli proje kodu (Git revizyonu `d8947f0112cf82c9afff291913478cfc35e763df`) ve ekip tarafından kaydedilen ölçümler temelinde açıklanır. Uygulama öncesi kavramsal sınıf modeli, nihai RAD ve ekip tarafından teyit edilmelidir. Gerçek uygulama ekranları Bölüm 8.3'te gösterilecek alanlara eklenecektir.
 
-Bu revizyonda kaynak kodu, CSV/JSONL sayımları ve sonuç raporları incelenmiştir; canlı Ollama/Gemini çağrısı, Expo cihaz testi, ağ dosyası üretimi veya tüm test paketlerinin yeni çalıştırması yapılmamıştır.
+Belgede kayıtlı deney sonuçları ile inceleme sırasında yapılan kaynak kodu ve veri sayımı kontrolleri ayrı tutulur. Canlı model, cihaz ve güncel rota testleri doğrulama planında yer alır; bu testlerin yeniden gerçekleştirildiği iddia edilmez.
 
 **Kapsam dışı:** Deprem zamanının veya kesin büyüklüğünün tahmini, tekil bina güvenliği teşhisi, afet sonrası güncel yol güvenliğinin doğrulanması, gerçek acil durum yönetimi, gerçek hesap doğrulama ve sunucuda kişisel profil saklama.
-
-### Sürüm geçmişi
-
-| Sürüm | Tarih | Değişiklik |
-|---|---|---|
-| 0.1 | 19.12.2026 | İlk tasarım, önceki arşiv ve kayıtlı ölçümler |
-| 0.2 | 20.12.2026 | Güncel 14 API ucu, asistan/plan/risk açıklaması, heldout2, koordinatlar, UML ve anahtarlı ERD; doğrulanmamış işler ayrı listelendi |
 
 ### İçindekiler
 
@@ -785,7 +778,7 @@ Hibrit v3, aynı 20 hanede daha yüksek dolu alan doğruluğu ve daha düşük u
 - Rapor, v4 kodunun set yazılmadan önce `b44175b` revizyonunda dondurulduğunu bildirir. 20 hanelik sentetik set küçük olduğundan farkın büyüklüğü belirsizdir; farklı ayrılmış setler arasında doğrudan nedensel kıyas yapılamaz.
 - Yaşlı ihtiyacı tespiti %50; kişi sayısı bilinmeyen 5 örneğin 5'inde sayı uydurulmuştur. Belirsiz anlatımlarda doğruluk düşüktür; az örnekli alanlar için genellenebilir başarı çıkarımı yapılamaz. Kullanıcı onayı zorunlu tasarım öğesi olarak kalır.
 
-Kaynak: `belgeler/hane_profili_sonuclari.md`. Yeni ham ölçüm JSON'ları arşivde yer almadığından sayıların özgün çalıştırma bazında bağımsız yeniden hesabı bu revizyonda yapılmamıştır. Test seti alan sayımları JSONL dosyalarından doğrulanmıştır.
+Kaynak: `belgeler/hane_profili_sonuclari.md`. Ham heldout2 ölçüm JSON'ları paylaşılmadığından sayıların özgün çalıştırma bazında bağımsız yeniden hesabı doğrulanamamıştır. Test seti alan sayımları JSONL dosyalarından doğrulanmıştır.
 
 ### 4.5. AFAD kaynak araması (RAG)
 
@@ -944,16 +937,9 @@ Belediye listesi Kadıköy ve Maltepe pilot ilçelerindeki alanları içerir. Ma
 | Kadıköy | 154 | 0 | 81 | 54 | 19 | 74 | 2 |
 | Toplam | 352 | 49 | 145 | 123 | 35 | 272 | 5 |
 
-Önceki raporda 194/352 (%55,11) ham kayıt koordinatlıydı. Güncel işlenmiş CSV'de 123 manuel koordinat eklenmiş ve **317/352 (%90,06)** ham kayıt koordinatlı hale gelmiştir. Beş tekrar işaretlenmiştir: 347 benzersiz kayıt; 312 koordinatlı ve tekrarsız kayıt. Bu sayılar `data/processed/toplanma_alanlari.csv` satırlarından doğrulanmıştır. Üç alan kendi mahallesinin dışında görünmektedir; kullanıcı notları koordinatları doğru kabul etmiş olsa da mahalle uyuşmazlığı sürmektedir. 35 koordinatsız kayıt ve alan/mahalle uyuşmazlıkları kullanıcıya erişim garantisi olarak sunulmamalıdır.
+İşlenmiş CSV'de 123 manuel koordinat ve toplam **317/352 (%90,06)** koordinatlı ham kayıt bulunmaktadır. Beş tekrar işaretlenmiştir: 347 benzersiz kayıt; 312 koordinatlı ve tekrarsız kayıt. Bu sayılar `data/processed/toplanma_alanlari.csv` satırlarından doğrulanmıştır. Üç alan kendi mahallesinin dışında görünmektedir; kullanıcı notları koordinatları doğru kabul etmiş olsa da mahalle uyuşmazlığı sürmektedir. 35 koordinatsız kayıt ve alan/mahalle uyuşmazlıkları kullanıcıya erişim garantisi olarak sunulmamalıdır.
 
-| Ölçüt | 13.12.2026 | 19.12.2026 |
-|---|---:|---:|
-| Ham koordinatlı | 194 | 317 |
-| Ham koordinatsız | 158 | 35 |
-| Benzersiz kayıt | 350 | 347 |
-| Koordinat kapsamı (ham) | %55,11 | %90,06 |
-
-Eski rota ölçümü yeni koordinatlar ile tekrarlanmamıştır; 317 koordinatlı kaydın tamamının yürüyüş ağına bağlanabildiği sonucu çıkarılamaz.
+Rota ölçümü 195 çift üzerinden kaydedilmiştir; güncel koordinat setiyle yeniden ölçüm gereklidir. 317 koordinatlı kaydın tamamının yürüyüş ağına bağlanabildiği sonucu çıkarılamaz.
 
 ### 6.2. OSM eşleştirme kuralları
 
@@ -989,7 +975,7 @@ Başlangıç ve hedef en yakın ağ düğümüne bağlanır. Bağlantı mesafesi
 | Rota bulunamayan çift | 0/195 |
 | Ölçülen karşılaştırmada yürüme birincisinin ilk 5 dışında olduğu mahalle | 0 |
 
-Karar kuralı sağlandığı için yürüme sıralaması tercih edilmiştir. Bu ölçüm mahalle merkezlerinden yapılmıştır; tüm GPS konumları için ilk beş adayın yeterliliğini ispatlamaz. Manuel alanlar 19.12.2026 tarihinde işlenmiştir; buna rağmen güncel arşivdeki rota raporu yine önceki 195 çift ölçümünü içerir. Yeni koordinatlarla ölçüm tekrarlanmalıdır. Önceki rapordaki rota ucu açıklamasının tersine, mevcut `yuruyus.py` kapıdan kapıya tanımını hem liste hem rota için kullanmaktadır.
+Karar kuralı sağlandığı için yürüme sıralaması tercih edilmiştir. Bu ölçüm mahalle merkezlerinden yapılmıştır; tüm GPS konumları için ilk beş adayın yeterliliğini ispatlamaz. Kayıtlı 195 çift ölçümü, 19.12.2026 tarihli koordinat setiyle yeniden yapılmamıştır. Güncel koordinatlarla ölçüm tekrarlanmalıdır. `yuruyus.py` kapıdan kapıya mesafe tanımını hem liste hem rota için kullanır.
 
 Yaya ağı arşivde bulunmadığında oluşturulması gerekir. Rota, normal koşullardaki OSM ağından hesaplanır; hasar, kapalı geçit, enkaz, erişilebilirlik ve olay sonrası güvenliği doğrulamaz.
 
@@ -1121,7 +1107,7 @@ Aşağıdaki liste gerçek uygulama ekranlarının yerleştirilmesi için ayrıl
 
 ### 9.1. Tekrarlanabilirlik ve test stratejisi
 
-Kaynak arşivindeki kayıtlı sonuçlar ve güncel özet raporları belgeye aktarılmış, API uçları ve veri seti/koordinat sayımları statik olarak kontrol edilmiştir. Yeni Ollama/Gemini ölçümü, Expo cihaz testi veya tüm test paketlerinin çalıştırılması bu revizyonda yapılmamıştır. Test komutları aşağıdaki doğrulama planının parçasıdır; çalıştırılmış test sonucu olarak değerlendirilmemelidir.
+Kayıtlı deney raporları, kaynak kodu ve veri seti/koordinat sayımları doğrulama kanıtlarını oluşturur. API uçları ve veri sayımları statik olarak kontrol edilmiştir. Canlı Ollama/Gemini ölçümü, Expo cihaz testi veya tüm test paketlerinin yeniden çalıştırılması beklemektedir. Test komutları aşağıdaki doğrulama planının parçasıdır; çalıştırılmış test sonucu olarak değerlendirilmemelidir.
 
 | Test alanı | Kontrol ve komut |
 |---|---|
@@ -1142,7 +1128,7 @@ Kaynak arşivindeki kayıtlı sonuçlar ve güncel özet raporları belgeye akta
 |---|---|---|
 | İlçe/mahalle, İBB–TÜİK birleşimi | Mevcut | 950 tam UAVT eşleşmesi |
 | Göreli risk puanı | Mevcut | v1 yöntemi ve kaydedilmiş duyarlılık |
-| Pilot toplanma alanları | Güncellenmiş | 317/352 koordinatlı, 312 tekrarsız koordinatlı; 35 koordinatsız ve 3 mahalle uyuşmazlığı |
+| Pilot toplanma alanları | Mevcut | 317/352 koordinatlı, 312 tekrarsız koordinatlı; 35 koordinatsız ve 3 mahalle uyuşmazlığı |
 | Yürüme sıralaması / rota | Kod mevcut, GraphML gerekli | Ağ dosyası arşivde yok; yeni koordinatlarla rota ölçümü tekrarlanmalı |
 | Hibrit hane çıkarımı | v3 varsayılan; v4 kodu ve ikinci ayrılmış set sonucu mevcut | %70,7 dolu doğruluk / %4,8 uydurma raporu; ham heldout2 JSON'ları arşivde yok |
 | Kural tabanlı hazırlık listesi | Mevcut | Ekran ve ihtiyaç kapsama kontrolü |
@@ -1152,15 +1138,15 @@ Kaynak arşivindeki kayıtlı sonuçlar ve güncel özet raporları belgeye akta
 | AI risk açıklaması (#24) | Kod ve mobil entegrasyon mevcut | 5 örnek kontrol; zaman aşımı uyumu ve tavsiye çeşitliliği kontrolü |
 | Çevrimdışı hazırlık | Mevcut prototip | Cihaz testi, kısmi indirme/temizleme |
 | PostgreSQL/PostGIS | Hedef | Veri erişimi hâlâ CSV/GeoJSON; mantıksal ERD fiziksel veritabanı değildir |
-| UML modelleri | Bu revizyonda eklendi | Tarihsel önceki model RAD/ekip ile teyit edilmeli |
+| UML modelleri | Mevcut | Uygulama öncesi kavramsal model RAD/ekip ile teyit edilmeli |
 | Ekran görüntüleri | Bekliyor | 14 gerçek ekran veya birleşik ekran görünümü |
 | Code review | Ayrı inceleme yapıldığı bildirildi | Arşivde özgün GitHub review kayıtları/düzeltme doğrulaması yok; nihai rapor için gerçek kayıtlar teyit edilmeli |
 
 ### 9.3. Issue #27 tamamlanma kontrolü
 
-- [x] Sistem mimarisi, alt sistemler, veri modeli/API, AI, risk, toplanma alanları, gizlilik ve ekran akışı güncellendi.
+- [x] Sistem mimarisi, alt sistemler, veri modeli/API, AI, risk, toplanma alanları, gizlilik ve ekran akışı belgelendi.
 - [x] Üniversitenin istediği geliştirme yaklaşımı, UML Use Case, kavramsal ve güncel Class modelleri, PK/FK içeren mantıksal ERD eklendi.
-- [x] 20.12.2026 tarihli hane, asistan, kişisel plan ve risk açıklaması raporları işlendi; ham sonuçların yokluğu belirtildi.
+- [x] Hane, asistan, kişisel plan ve risk açıklaması raporları belgelendi; ham sonuçların yokluğu belirtildi.
 - [x] Güncel koordinat sayımları işlenmiş CSV ile karşılaştırıldı; 14 API ucu doğrulandı.
 - [ ] 40 hane ve heldout2 için özgün ölçüm JSON'ları teyit edilecek (arşivde özet rapor var).
 - [ ] Gerçek uygulama görüntüleri Bölüm 8.3'e yerleştirilecek; API/mock modu belirtilerek sentetik veri kullanılacak.
@@ -1169,7 +1155,7 @@ Kaynak arşivindeki kayıtlı sonuçlar ve güncel özet raporları belgeye akta
 - [ ] Öğretim elemanından ayrı SDD teslim formatı/dili/tarihi teyit edilecek; final rapor İngilizce yazım kurallarına göre hazırlanacak.
 - [ ] Nihai belge teslim edilecek.
 
-SDD v0.2, güncel arşivde doğrulanabilen tasarım ve sonuçları içerir. Gerçek ekranlar, yeniden ölçümler, ekip ve RAD teyidi tamamlanmadan Issue #27 tamamen kapatılmış olarak gösterilmemelidir.
+SDD, proje tasarımını ve doğrulanabilen ölçüm sonuçlarını içerir. Gerçek ekranlar, yeniden ölçümler, ekip ve RAD teyidi tamamlanmadan Issue #27 tamamen kapatılmış olarak gösterilmemelidir.
 
 ### 9.4. Gereksinim–tasarım izlenebilirliği (RAD ile eşleştirilecek)
 
